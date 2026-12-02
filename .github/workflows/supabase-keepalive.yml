@@ -56,7 +56,7 @@ jobs:
               ;;
           esac
           jwt_status=0
-          python3 -c '
+          python3 - <<'PY' || jwt_status=$?
           import base64, json, os, sys
           parts = os.environ["SUPABASE_ANON_KEY"].split(".")
           if len(parts) != 3:
@@ -69,7 +69,7 @@ jobs:
               sys.exit(0)
           if isinstance(data, dict) and data.get("role") == "service_role":
               sys.exit(3)
-          ' || jwt_status=$?
+          PY
           if [ "$jwt_status" -eq 3 ]; then
             echo "::error::SUPABASE_ANON_KEY must not be a service_role key. Use the anon/publishable key."
             exit 1
@@ -94,8 +94,8 @@ jobs:
             --output "$response_file" \
             --write-out "%{http_code}" \
             --connect-timeout 10 --max-time 30 \
-            --retry 2 --retry-delay 3 \
-            -X GET "${headers[@]}" \
+            --retry 2 --retry-delay 3 --retry-connrefused \
+            "${headers[@]}" \
             "${base_url}/rest/v1/mm_sessions?select=id&limit=1")"
           curl_exit=$?
           set -e
@@ -114,6 +114,8 @@ jobs:
             exit 0
           fi
 
+          # supabase/migrations/20261125000000_mm_survey_storage.sql 에서 anon 테이블 권한을 차단(revoke all)하므로
+          # 유효한 anon 키 요청은 PostgreSQL 42501(insufficient_privilege)을 반환하며 정상 DB 활동으로 집계된다.
           if { [ "$http_code" = "401" ] || [ "$http_code" = "403" ]; } && [ "$pg_code" = "42501" ]; then
             echo "Keep-alive succeeded (HTTP ${http_code}, PostgreSQL 42501: expected anon privilege denial under RLS)"
             exit 0
