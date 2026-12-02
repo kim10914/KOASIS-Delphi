@@ -1,0 +1,128 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # 매주 월·목 09:00 KST / UTC 00:00, 주 2회 실행
+    - cron: "0 0 * * 1,4"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: supabase-keepalive
+  cancel-in-progress: false
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping Supabase REST API
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+
+          # 1. 필수 시크릿 확인 (값은 출력하지 않는다)
+          if [ -z "${SUPABASE_URL:-}" ]; then
+            echo "::error::Missing required secret: SUPABASE_URL"
+            exit 1
+          fi
+          if [ -z "${SUPABASE_ANON_KEY:-}" ]; then
+            echo "::error::Missing required secret: SUPABASE_ANON_KEY"
+            exit 1
+          fi
+
+          # 2. URL 검증 및 후행 슬래시 제거
+          case "$SUPABASE_URL" in
+            https://*) ;;
+            *)
+              echo "::error::SUPABASE_URL must start with https://"
+              exit 1
+              ;;
+          esac
+          base_url="$SUPABASE_URL"
+          while [ "${base_url%/}" != "$base_url" ]; do
+            base_url="${base_url%/}"
+          done
+
+          # 3. 권한이 높은 키는 HTTP 요청 전에 거부
+          case "$SUPABASE_ANON_KEY" in
+            sb_secret_*)
+              echo "::error::SUPABASE_ANON_KEY must not be a secret key (sb_secret_). Use the anon/publishable key."
+              exit 1
+              ;;
+          esac
+          jwt_status=0
+          python3 - <<'PY' || jwt_status=$?
+          import base64, json, os, sys
+          parts = os.environ["SUPABASE_ANON_KEY"].split(".")
+          if len(parts) != 3:
+              sys.exit(0)
+          try:
+              payload = parts[1].replace("-", "+").replace("_", "/")
+              payload += "=" * (-len(payload) % 4)
+              data = json.loads(base64.b64decode(payload))
+          except Exception:
+              sys.exit(0)
+          if isinstance(data, dict) and data.get("role") == "service_role":
+              sys.exit(3)
+          PY
+          if [ "$jwt_status" -eq 3 ]; then
+            echo "::error::SUPABASE_ANON_KEY must not be a service_role key. Use the anon/publishable key."
+            exit 1
+          elif [ "$jwt_status" -ne 0 ]; then
+            echo "::error::Failed to inspect SUPABASE_ANON_KEY (python exit ${jwt_status})."
+            exit 1
+          fi
+
+          # 4. supabase-js 와 동일한 헤더 구성 (publishable 키는 Bearer 로 보내지 않는다)
+          headers=(-H "apikey: ${SUPABASE_ANON_KEY}" -H "Accept: application/json")
+          case "$SUPABASE_ANON_KEY" in
+            sb_publishable_*) ;;
+            *) headers+=(-H "Authorization: Bearer ${SUPABASE_ANON_KEY}") ;;
+          esac
+
+          # 5. 요청 전송
+          response_file="$(mktemp)"
+          trap 'rm -f "$response_file"' EXIT
+
+          set +e
+          http_code="$(curl --silent --show-error \
+            --output "$response_file" \
+            --write-out "%{http_code}" \
+            --connect-timeout 10 --max-time 30 \
+            --retry 2 --retry-delay 3 --retry-connrefused \
+            "${headers[@]}" \
+            "${base_url}/rest/v1/mm_sessions?select=id&limit=1")"
+          curl_exit=$?
+          set -e
+
+          if [ "$curl_exit" -ne 0 ]; then
+            echo "::error::Keep-alive request failed (curl exit ${curl_exit}): network, DNS or TLS error."
+            exit 1
+          fi
+
+          # 6. 응답 검증
+          pg_code="$(jq -r 'if type == "object" then (.code // empty) else empty end' "$response_file" 2>/dev/null || true)"
+          pg_message="$(jq -r 'if type == "object" then (.message // empty) else empty end' "$response_file" 2>/dev/null || true)"
+
+          if [[ "$http_code" =~ ^2[0-9][0-9]$ ]]; then
+            echo "Keep-alive succeeded (HTTP ${http_code})"
+            exit 0
+          fi
+
+          # supabase/migrations/20261125000000_mm_survey_storage.sql 에서 anon 테이블 권한을 차단(revoke all)하므로
+          # 유효한 anon 키 요청은 PostgreSQL 42501(insufficient_privilege)을 반환하며 정상 DB 활동으로 집계된다.
+          if { [ "$http_code" = "401" ] || [ "$http_code" = "403" ]; } && [ "$pg_code" = "42501" ]; then
+            echo "Keep-alive succeeded (HTTP ${http_code}, PostgreSQL 42501: expected anon privilege denial under RLS)"
+            exit 0
+          fi
+
+          echo "::error::Keep-alive failed (HTTP ${http_code}, code=${pg_code:-none}, message=${pg_message:-none})"
+          if [ "$http_code" = "404" ] || [ "$pg_code" = "PGRST205" ]; then
+            echo "Hint: check that the mm_sessions migration (#47) is applied and SUPABASE_URL is correct."
+          fi
+          exit 1
