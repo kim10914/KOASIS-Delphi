@@ -2,6 +2,7 @@ import Link from "next/link";
 import { primaryButtonClassName } from "@/components/Button";
 import { routes } from "@/constants/routes";
 import { splashText } from "@/constants/splash";
+import { markPush } from "@/lib/survey/historyMark";
 
 export default function SplashIntro() {
   return (
@@ -14,7 +15,11 @@ export default function SplashIntro() {
         ))}
       </h1>
       <p className="mt-3 text-base">{splashText.introDescription}</p>
-      <Link href={routes.info} className={`${primaryButtonClassName} mt-8`}>
+      <Link
+        href={routes.info}
+        onClick={markPush}
+        className={`${primaryButtonClassName} mt-8`}
+      >
         {splashText.startLabel}
       </Link>
     </div>

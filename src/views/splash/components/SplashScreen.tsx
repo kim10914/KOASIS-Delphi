@@ -5,6 +5,7 @@ import { splashConfig } from "@/config/survey";
 import { splashSteps, splashText, type SplashStep } from "@/constants/splash";
 import { usePwaInstall } from "@/lib/pwa/usePwaInstall";
 import { clearParticipant, clearResult } from "@/lib/storage/surveySession";
+import { stampHistoryEntry } from "@/lib/survey/historyMark";
 import SplashBackground from "./SplashBackground";
 import SplashBrand from "./SplashBrand";
 import PwaInstallPrompt from "./PwaInstallPrompt";
@@ -15,6 +16,7 @@ export default function SplashScreen() {
   const pwaInstall = usePwaInstall();
 
   useEffect(() => {
+    stampHistoryEntry();
     clearParticipant();
     clearResult();
   }, []);

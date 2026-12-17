@@ -17,6 +17,7 @@ import {
   loadResult,
   subscribeResult,
 } from "@/lib/storage/surveySession";
+import { returnToStart } from "@/lib/survey/historyMark";
 
 const shareNotices = {
   shared: resultText.sharedNotice,
@@ -87,7 +88,11 @@ export default function ResultScreen() {
   function handleRestart() {
     // 공용 기기에서 다음 참여자에게 이전 결과가 남지 않도록 결과 요약을 비운다.
     clearResult();
-    router.replace(routes.splash);
+    // 조사 시작 시점의 스플래시까지 한 번에 돌아가 뒤로가기에 스플래시가 반복되지 않게 한다.
+    // 거리를 알 수 없으면 현재 엔트리를 스플래시로 바꾼다.
+    if (!returnToStart()) {
+      router.replace(routes.splash);
+    }
   }
 
   return (

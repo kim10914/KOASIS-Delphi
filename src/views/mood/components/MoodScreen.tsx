@@ -13,6 +13,7 @@ import {
   moodStep,
 } from "@/constants/mood";
 import type { MoodCell } from "@/constants/mood";
+import { markPush } from "@/lib/survey/historyMark";
 import { routes } from "@/constants/routes";
 import {
   clearParticipant,
@@ -93,6 +94,7 @@ function MoodForm({
     if (phase === "post") {
       router.replace(nextRoute[phase]);
     } else {
+      markPush();
       router.push(nextRoute[phase]);
     }
   }
