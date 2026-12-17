@@ -1,10 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import AppHeader from "@/components/AppHeader";
 import { getImageSrc } from "@/constants/images";
 import { routes } from "@/constants/routes";
+import { testFinishDelayMs } from "@/constants/test";
 import {
   getSessionServerSnapshot,
   loadSession,
@@ -24,7 +25,11 @@ export default function TestScreen() {
   );
   const order = session?.imageOrder ?? [];
   const index = session?.responses.length ?? 0;
-  const currentImageId = order[index] ?? null;
+  // 마지막 응답 후 완료 화면으로 넘어가기 전까지는 마지막 질문을 유지해 버튼 잠금을 보여준다.
+  const [isFinishing, setIsFinishing] = useState(false);
+  const finishTimerRef = useRef<number | null>(null);
+  const currentImageId =
+    order[index] ?? (isFinishing ? (order[order.length - 1] ?? null) : null);
   const nextImageId = order[index + 1] ?? null;
   const isLast = order.length > 0 && index + 1 >= order.length;
   const percent =
@@ -37,12 +42,30 @@ export default function TestScreen() {
     }
   }, [nextImageId]);
 
+  useEffect(
+    () => () => {
+      if (finishTimerRef.current !== null) {
+        window.clearTimeout(finishTimerRef.current);
+      }
+    },
+    [],
+  );
+
   function handleSubmit(input: ImageResponseInput) {
+    // 응답 저장은 이동 전에 확정한다.
     submitImageResponse(input);
-    if (isLast) {
-      // 이전 이미지로 돌아갈 수 없도록 히스토리를 남기지 않는다.
-      router.replace(routes.done);
+    if (!isLast) {
+      return;
     }
+    // 이전 이미지로 돌아갈 수 없도록 히스토리를 남기지 않는다.
+    const goDone = () => router.replace(routes.done);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      goDone();
+      return;
+    }
+    // 진행 바가 100%로 차는 것을 잠시 보여준 뒤 이동한다.
+    setIsFinishing(true);
+    finishTimerRef.current = window.setTimeout(goDone, testFinishDelayMs);
   }
 
   return (
