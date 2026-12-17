@@ -138,7 +138,7 @@ orca orchestration check
 - 리뷰 미실행·실행 실패·요약 코멘트 누락도 `error` 로 체크를 막는다. `error` 도 `failure` 처럼 새 커밋으로 이월되므로 `/claude-review` 재리뷰해야 풀린다(기본 브랜치 미반영으로 인한 `error` 는 아래 관리자 우회 절 참고).
 - 새 커밋을 푸시하면 직전 `success` 는 `pending`("재리뷰 필요")으로 이월되어 `/claude-review` 전까지 머지가 막힌다. 직전 `failure`·`error` 는 그대로 이월된다.
 - 포크 PR 에 구성원이 `/claude-review` 를 달면 리뷰 없이 `error` 로 남아 머지가 막힌다. 사람이 직접 검토한 뒤 관리자가 판단한다.
-- 봇이 연 PR(예: Dependabot)은 시크릿이 없어 자동 리뷰가 `error` 로 남을 수 있다. 구성원이 `/claude-review` 로 시작한다.
+- 봇이 연 PR(예: Dependabot)은 시크릿과 쓰기 토큰이 없어 자동 리뷰가 돌지 않을 수 있다. 이 경우 status 가 없거나 `error` 로 남을 수 있으므로(실제 동작 미검증) 구성원이 `/claude-review` 로 시작한다.
 - `should-fix`·`nit`·`needs-human` 만 있으면 체크는 통과한다. 그래도 `should-fix` 는 이번 PR 에서 고치고, `needs-human` 은 사람이 판단한 뒤 머지한다.
 - 머지는 사용자가 직접 요청했을 때만 한다(`docs/pr-review-guidelines.md` 의 "작성·범위 규칙").
 - 머지 전에는 Vercel Preview 에서 라우팅과 화면 동작을 확인한다(`AGENTS.md` 협업 워크플로우 4).
