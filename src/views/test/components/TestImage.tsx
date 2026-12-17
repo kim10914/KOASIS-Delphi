@@ -60,9 +60,10 @@ export default function TestImage({
   const canRetry = attempt < imageMaxRetries;
 
   return (
+    // 비율은 임시값이다(#36). 세로가 긴 화면에서도 척도와 버튼이 밀려나지 않도록 높이를 뷰포트 비율로 제한한다.
     <div
       aria-busy={state === "loading"}
-      className="relative aspect-[5/4] w-full overflow-hidden rounded-2xl bg-surface-muted"
+      className="relative aspect-[5/4] max-h-[30dvh] w-full overflow-hidden rounded-2xl bg-surface-muted"
     >
       {state !== "error" ? (
         <Image

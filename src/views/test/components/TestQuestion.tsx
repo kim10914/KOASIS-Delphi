@@ -57,7 +57,7 @@ export default function TestQuestion({ imageId, onSubmit }: TestQuestionProps) {
   }
 
   return (
-    <div className="flex flex-col gap-6 pb-6">
+    <div className="flex flex-col gap-4 pb-4">
       <p className="text-xl font-semibold break-keep">{testText.guide}</p>
       <TestImage
         imageId={imageId}
