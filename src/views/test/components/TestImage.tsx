@@ -60,10 +60,11 @@ export default function TestImage({
   const canRetry = attempt < imageMaxRetries;
 
   return (
-    // 비율은 임시값이다(#36). 척도와 버튼이 밀려나지 않도록 높이를 뷰포트 비율로 제한한다. 제한에 걸리면 object-cover 때문에 가장자리가 잘린다(허용 여부 미확정).
+    // 최종 이미지 비율은 미확정이다(#36). 비율을 가정하지 않도록 상자 높이를 뷰포트 비율로 고정하고 폭은 콘텐츠 폭으로 두며,
+    // 이미지는 상자 안에서 잘리지 않게 전체를 보인다. 남는 공간은 배경색으로 채운다.
     <div
       aria-busy={state === "loading"}
-      className="relative aspect-[5/4] max-h-[30dvh] w-full overflow-hidden rounded-2xl bg-surface-muted"
+      className="relative h-[30dvh] w-full overflow-hidden rounded-2xl bg-surface-muted"
     >
       {state !== "error" ? (
         <Image
@@ -73,7 +74,7 @@ export default function TestImage({
           fill
           unoptimized
           sizes="430px"
-          className={`object-cover ${state === "loaded" ? "opacity-100" : "opacity-0"}`}
+          className={`object-contain ${state === "loaded" ? "opacity-100" : "opacity-0"}`}
           onLoad={handleLoad}
           onError={() => setState("error")}
         />
