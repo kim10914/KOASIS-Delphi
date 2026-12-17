@@ -61,6 +61,7 @@ function reachableIndex(
  * 직접 진입한 라우트를 허용할지 판단한다. 허용하면 null, 아니면 이동할 경로를 반환한다.
  * - 필수 상태가 없는 단계로 들어오면 현재 진행 가능한 가장 뒤 단계로 보낸다.
  * - 본조사를 이미 끝냈다면 `/test`는 완료 안내(`/done`)로 보낸다.
+ * - 세션 없이 중간 단계로 들어오거나 본조사 완료 뒤 사전 단계로 돌아오면 스플래시로 보낸다.
  * - 결과가 만들어진 뒤 이전 단계로 들어오면 결과 화면으로 보낸다(세션은 정리된 상태).
  */
 export function resolveRedirect(
@@ -74,8 +75,20 @@ export function resolveRedirect(
   }
   const reachable = reachableIndex(session, result);
   const target = flowOrder.indexOf(route);
+  // 정보 입력 전(세션 없음)에 중간 단계로 들어오면(처음으로 이후 뒤로가기 등) 스플래시로 보낸다.
+  if (target > reachable && reachable === flowOrder.indexOf("info")) {
+    return routes.splash;
+  }
   if (target > reachable) {
     return routes[flowOrder[reachable]];
+  }
+  // 본조사를 끝낸 뒤(결과 전)에는 응답을 고칠 수 있는 앞 단계로 돌아가지 못하게 스플래시로 보낸다.
+  if (
+    session &&
+    isTestComplete(session) &&
+    (route === "moodPre" || route === "ready")
+  ) {
+    return routes.splash;
   }
   if (route === "test" && session && isTestComplete(session)) {
     return routes.done;

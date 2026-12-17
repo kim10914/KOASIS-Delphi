@@ -89,7 +89,12 @@ function MoodForm({
       quadrant: cell.quadrant,
       checkedAt: new Date().toISOString(),
     });
-    router.push(nextRoute[phase]);
+    // 사후 무드미터 이후는 완료 구간이므로 히스토리에 쌓지 않는다.
+    if (phase === "post") {
+      router.replace(nextRoute[phase]);
+    } else {
+      router.push(nextRoute[phase]);
+    }
   }
 
   // 정보 입력 화면과 같은 규칙: 세션 전체를 지우고 처음 단계로 보낸다.
