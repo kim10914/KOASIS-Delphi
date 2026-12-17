@@ -13,5 +13,5 @@ as $$
   select 1;
 $$;
 
-revoke all on function public.keepalive_ping() from public;
+revoke all on function public.keepalive_ping() from public, anon, authenticated;
 grant execute on function public.keepalive_ping() to anon;
