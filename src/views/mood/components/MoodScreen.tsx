@@ -6,10 +6,16 @@ import AppHeader from "@/components/AppHeader";
 import Button from "@/components/Button";
 import MoodGrid from "@/components/MoodGrid";
 import StepIndicator from "@/components/StepIndicator";
-import { findMoodCell, moodScreenText, moodStep } from "@/constants/mood";
+import {
+  findMoodCell,
+  moodRestoredText,
+  moodScreenText,
+  moodStep,
+} from "@/constants/mood";
 import type { MoodCell } from "@/constants/mood";
 import { routes } from "@/constants/routes";
 import {
+  clearParticipant,
   getSessionServerSnapshot,
   loadSession,
   saveMood,
@@ -32,32 +38,50 @@ export default function MoodScreen({ phase }: MoodScreenProps) {
     loadSession,
     getSessionServerSnapshot,
   );
+  // 제출하면 저장값이 바뀌어 MoodForm이 다시 마운트되므로, 제출 상태는 부모에 둔다.
+  const [submitted, setSubmitted] = useState(false);
   const stored = phase === "pre" ? session?.preMood : session?.postMood;
   const storedKey = stored ? `${stored.row}-${stored.col}` : "none";
   const initialCell = stored ? findMoodCell(stored.row, stored.col) : undefined;
 
   // 저장된 선택이 클라이언트에서 확인되면 key가 바뀌어 선택 상태가 그 값으로 다시 시작된다.
   return (
-    <MoodForm key={storedKey} phase={phase} initialCell={initialCell ?? null} />
+    <MoodForm
+      key={storedKey}
+      phase={phase}
+      initialCell={initialCell ?? null}
+      isRestored={initialCell !== undefined}
+      submitted={submitted}
+      onSubmit={() => setSubmitted(true)}
+    />
   );
 }
 
 type MoodFormProps = {
   phase: MoodPhase;
   initialCell: MoodCell | null;
+  isRestored: boolean;
+  submitted: boolean;
+  onSubmit: () => void;
 };
 
-function MoodForm({ phase, initialCell }: MoodFormProps) {
+function MoodForm({
+  phase,
+  initialCell,
+  isRestored,
+  submitted,
+  onSubmit,
+}: MoodFormProps) {
   const router = useRouter();
   const [cell, setCell] = useState<MoodCell | null>(initialCell);
-  const [submitted, setSubmitted] = useState(false);
+  const [isConfirming, setIsConfirming] = useState(false);
   const text = moodScreenText[phase];
 
   function handleSubmit() {
     if (!cell || submitted) {
       return;
     }
-    setSubmitted(true);
+    onSubmit();
     saveMood(phase, {
       row: cell.row,
       col: cell.col,
@@ -66,6 +90,12 @@ function MoodForm({ phase, initialCell }: MoodFormProps) {
       checkedAt: new Date().toISOString(),
     });
     router.push(nextRoute[phase]);
+  }
+
+  // 정보 입력 화면과 같은 규칙: 세션 전체를 지우고 처음 단계로 보낸다.
+  function handleClear() {
+    clearParticipant();
+    router.replace(routes.info);
   }
 
   return (
@@ -83,7 +113,45 @@ function MoodForm({ phase, initialCell }: MoodFormProps) {
             {text.description}
           </p>
         </div>
-        <MoodGrid selected={cell} onSelect={setCell} disabled={submitted} />
+        {isRestored && !submitted && isSameCell(cell, initialCell) ? (
+          <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-[var(--radius-input)] bg-surface-muted px-4 py-2 text-sm text-text-strong">
+            <span className="break-keep">
+              {isConfirming
+                ? moodRestoredText.confirmNotice
+                : moodRestoredText.notice}
+            </span>
+            <div className="ml-auto flex shrink-0 items-center gap-1">
+              {isConfirming ? (
+                <button
+                  type="button"
+                  onClick={() => setIsConfirming(false)}
+                  className="min-h-11 px-1 text-text-muted underline underline-offset-4"
+                >
+                  {moodRestoredText.cancel}
+                </button>
+              ) : null}
+              <button
+                type="button"
+                onClick={
+                  isConfirming ? handleClear : () => setIsConfirming(true)
+                }
+                className="min-h-11 px-1 font-semibold text-text-strong underline underline-offset-4"
+              >
+                {isConfirming
+                  ? moodRestoredText.confirm
+                  : moodRestoredText.clear}
+              </button>
+            </div>
+          </div>
+        ) : null}
+        <MoodGrid
+          selected={cell}
+          onSelect={(next) => {
+            setIsConfirming(false);
+            setCell(next);
+          }}
+          disabled={submitted}
+        />
         {text.selectedSummary ? (
           <p
             aria-live="polite"
@@ -98,4 +166,8 @@ function MoodForm({ phase, initialCell }: MoodFormProps) {
       </div>
     </main>
   );
+}
+
+function isSameCell(a: MoodCell | null, b: MoodCell | null) {
+  return a !== null && b !== null && a.row === b.row && a.col === b.col;
 }
