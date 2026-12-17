@@ -1,10 +1,10 @@
 import SurveyGuard from "@/components/SurveyGuard";
-import ResultStubScreen from "@/views/flow/components/ResultStubScreen";
+import ResultScreen from "@/views/result/components/ResultScreen";
 
 export default function Page() {
   return (
     <SurveyGuard route="result">
-      <ResultStubScreen />
+      <ResultScreen />
     </SurveyGuard>
   );
 }
