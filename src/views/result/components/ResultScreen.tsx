@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, useSyncExternalStore } from "react";
 import AppHeader from "@/components/AppHeader";
 import Button from "@/components/Button";
+import { saveText } from "@/constants/flow";
 import { resultConfig } from "@/config/result";
 import { resultText } from "@/constants/result";
 import { routes } from "@/constants/routes";
@@ -78,11 +79,7 @@ export default function ResultScreen() {
     setNotice("");
     setCapturing(true);
     await waitForPaint();
-    const outcome = await saveResultImage(
-      node,
-      getComputedStyle(node).getPropertyValue("--color-surface-muted").trim() ||
-        "#f0f0f5",
-    );
+    const outcome = await saveResultImage(node);
     setCapturing(false);
     setNotice(imageNotices[outcome]);
   }
@@ -153,7 +150,7 @@ export default function ResultScreen() {
           onClick={handleRestart}
           className="mx-auto min-h-11 px-4 text-base font-medium text-text-muted underline underline-offset-4"
         >
-          {resultText.restartLabel}
+          {saveText.restartLabel}
         </button>
       </div>
     </main>

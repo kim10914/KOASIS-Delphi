@@ -21,13 +21,11 @@ function downloadBlob(blob: Blob) {
  */
 export async function saveResultImage(
   node: HTMLElement,
-  backgroundColor: string,
 ): Promise<SaveImageOutcome> {
   try {
     const { toBlob } = await import("html-to-image");
     const blob = await toBlob(node, {
       pixelRatio: resultConfig.imagePixelRatio,
-      backgroundColor,
       cacheBust: true,
     });
     if (!blob) {
@@ -37,8 +35,10 @@ export async function saveResultImage(
       downloadBlob(blob);
       return "saved";
     }
-    window.open(URL.createObjectURL(blob), "_blank");
-    return "opened";
+    const url = URL.createObjectURL(blob);
+    const opened = window.open(url, "_blank");
+    window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+    return opened ? "opened" : "failed";
   } catch {
     return "failed";
   }
