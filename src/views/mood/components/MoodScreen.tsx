@@ -114,13 +114,13 @@ function MoodForm({
           </p>
         </div>
         {isRestored && !submitted && isSameCell(cell, initialCell) ? (
-          <div className="flex items-center justify-between gap-3 rounded-[var(--radius-input)] bg-surface-muted px-4 py-2 text-sm text-text-strong">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-[var(--radius-input)] bg-surface-muted px-4 py-2 text-sm text-text-strong">
             <span className="break-keep">
               {isConfirming
                 ? moodRestoredText.confirmNotice
                 : moodRestoredText.notice}
             </span>
-            <div className="flex shrink-0 items-center gap-1">
+            <div className="ml-auto flex shrink-0 items-center gap-1">
               {isConfirming ? (
                 <button
                   type="button"
@@ -144,7 +144,14 @@ function MoodForm({
             </div>
           </div>
         ) : null}
-        <MoodGrid selected={cell} onSelect={setCell} disabled={submitted} />
+        <MoodGrid
+          selected={cell}
+          onSelect={(next) => {
+            setIsConfirming(false);
+            setCell(next);
+          }}
+          disabled={submitted}
+        />
         {text.selectedSummary ? (
           <p
             aria-live="polite"
