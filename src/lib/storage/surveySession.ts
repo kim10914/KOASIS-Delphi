@@ -2,6 +2,7 @@ import { moodGridSize } from "@/constants/flow";
 import { genderOptions, regionOptions } from "@/constants/info";
 import type {
   ImageResponse,
+  ImageScaleTotals,
   MoodCheck,
   MoodPhase,
   Participant,
@@ -255,6 +256,33 @@ function parseSession(value: unknown): SurveySession | null {
   };
 }
 
+// 집계값이 올바르지 않거나 없으면(이전 버전 저장값) 본조사 결과 없이 사후 무드만 쓴다.
+function parseImageScale(value: unknown): ImageScaleTotals | null {
+  if (
+    !isRecord(value) ||
+    typeof value.validCount !== "number" ||
+    !Number.isInteger(value.validCount) ||
+    value.validCount < 1 ||
+    typeof value.valenceSum !== "number" ||
+    typeof value.arousalSum !== "number" ||
+    !Number.isFinite(value.valenceSum) ||
+    !Number.isFinite(value.arousalSum)
+  ) {
+    return null;
+  }
+  const min = value.validCount;
+  const max = value.validCount * 7;
+  const inRange = (sum: number) => sum >= min && sum <= max;
+  if (!inRange(value.valenceSum) || !inRange(value.arousalSum)) {
+    return null;
+  }
+  return {
+    validCount: value.validCount,
+    valenceSum: value.valenceSum,
+    arousalSum: value.arousalSum,
+  };
+}
+
 function parseResult(value: unknown): SurveyResultSummary | null {
   if (
     !isRecord(value) ||
@@ -267,6 +295,7 @@ function parseResult(value: unknown): SurveyResultSummary | null {
   return {
     sessionId: value.sessionId,
     participantName: value.participantName,
+    imageScale: parseImageScale(value.imageScale),
     postMood: value.postMood,
   };
 }

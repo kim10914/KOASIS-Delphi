@@ -1,4 +1,5 @@
 import { surveyConfig } from "@/config/survey";
+import { summarizeImageResponses } from "@/lib/result/deriveResult";
 import { surveyRepository } from "@/lib/storage";
 import { SurveySubmissionRejectedError } from "@/lib/storage/supabaseSurveyRepository";
 import {
@@ -62,6 +63,7 @@ export function submitSurvey(): Promise<SubmitSurveyOutcome> {
       saveResult({
         sessionId: session.sessionId,
         participantName: session.participant.name,
+        imageScale: summarizeImageResponses(submission.responses),
         postMood: submission.postMood,
       });
       clearSession();

@@ -38,17 +38,21 @@ export const resultStates: Record<ResultStateId, ResultState> = {
   },
 };
 
-// 임시 규칙(SPEC 3.9): 사후 무드미터의 사분면에 상태 문구를 매핑한다. 발주처 확정 전까지 임시다.
-// 시안은 문구 3종을 모두 보여주지만 사분면은 4개라 1:1 대응이 안 되므로 임시로 아래처럼 나눈다.
+// 사분면별 상태 문구(초안). 낮음·부정은 각성 수준으로 melancholy와 tired를 나누므로 여기에 두지 않는다.
 export const quadrantResultStates: Record<
-  MoodQuadrant,
-  readonly ResultStateId[]
+  Exclude<MoodQuadrant, "lowEnergyNegative">,
+  ResultStateId
 > = {
-  lowEnergyNegative: ["melancholy", "tired"],
-  highEnergyNegative: ["angry"],
-  highEnergyPositive: ["livelyPlaceholder"],
-  lowEnergyPositive: ["calmPlaceholder"],
+  highEnergyNegative: "angry",
+  highEnergyPositive: "livelyPlaceholder",
+  lowEnergyPositive: "calmPlaceholder",
 };
+
+// 두 결과가 다를 때 각 문구 위에 붙이는 라벨
+export const resultSourceLabels = {
+  image: "사진을 볼 때의 마음",
+  mood: "지금 느끼는 기분",
+} as const;
 
 export const resultText = {
   titleWithName: (name: string) => `${name} 님의 테스트 결과`,
