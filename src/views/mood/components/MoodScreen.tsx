@@ -38,6 +38,8 @@ export default function MoodScreen({ phase }: MoodScreenProps) {
     loadSession,
     getSessionServerSnapshot,
   );
+  // 제출하면 저장값이 바뀌어 MoodForm이 다시 마운트되므로, 제출 상태는 부모에 둔다.
+  const [submitted, setSubmitted] = useState(false);
   const stored = phase === "pre" ? session?.preMood : session?.postMood;
   const storedKey = stored ? `${stored.row}-${stored.col}` : "none";
   const initialCell = stored ? findMoodCell(stored.row, stored.col) : undefined;
@@ -49,6 +51,8 @@ export default function MoodScreen({ phase }: MoodScreenProps) {
       phase={phase}
       initialCell={initialCell ?? null}
       isRestored={initialCell !== undefined}
+      submitted={submitted}
+      onSubmit={() => setSubmitted(true)}
     />
   );
 }
@@ -57,19 +61,26 @@ type MoodFormProps = {
   phase: MoodPhase;
   initialCell: MoodCell | null;
   isRestored: boolean;
+  submitted: boolean;
+  onSubmit: () => void;
 };
 
-function MoodForm({ phase, initialCell, isRestored }: MoodFormProps) {
+function MoodForm({
+  phase,
+  initialCell,
+  isRestored,
+  submitted,
+  onSubmit,
+}: MoodFormProps) {
   const router = useRouter();
   const [cell, setCell] = useState<MoodCell | null>(initialCell);
-  const [submitted, setSubmitted] = useState(false);
   const text = moodScreenText[phase];
 
   function handleSubmit() {
     if (!cell || submitted) {
       return;
     }
-    setSubmitted(true);
+    onSubmit();
     saveMood(phase, {
       row: cell.row,
       col: cell.col,
@@ -95,7 +106,7 @@ function MoodForm({ phase, initialCell, isRestored }: MoodFormProps) {
             {text.description}
           </p>
         </div>
-        {isRestored ? (
+        {isRestored && !submitted && isSameCell(cell, initialCell) ? (
           <div className="flex items-center justify-between gap-3 rounded-[var(--radius-input)] bg-surface-muted px-4 py-2 text-sm text-text-strong">
             <span className="break-keep">{moodRestoredText.notice}</span>
             <button
@@ -123,4 +134,8 @@ function MoodForm({ phase, initialCell, isRestored }: MoodFormProps) {
       </div>
     </main>
   );
+}
+
+function isSameCell(a: MoodCell | null, b: MoodCell | null) {
+  return a !== null && b !== null && a.row === b.row && a.col === b.col;
 }
