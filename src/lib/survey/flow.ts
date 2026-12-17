@@ -76,7 +76,7 @@ export function resolveRedirect(
   const reachable = reachableIndex(session, result);
   const target = flowOrder.indexOf(route);
   // 세션이 아예 없는 상태로 중간 단계에 들어오면(처음으로 이후 뒤로가기 등) 스플래시로 보낸다.
-  // 부분 입력 세션은 스플래시가 지우므로 /info로 보내 입력값을 지키지 않는다.
+  // 부분 입력 세션은 스플래시가 지우므로 /info로 보내 입력값을 지킨다.
   if (target > reachable && session === null) {
     return routes.splash;
   }
