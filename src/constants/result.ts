@@ -62,7 +62,6 @@ export const resultText = {
     "결과 문구와 산출 기준은 임시예요. 확정되면 달라질 수 있어요.",
   shareLabel: "공유하기",
   saveImageLabel: "이미지로 저장하기",
-  savingImageLabel: "저장 중",
   // 공유 텍스트에는 결과 내용을 넣지 않는다(결과는 참여자 본인만 보는 개인 정보에 가깝다).
   shareTitle: "마인드 미러",
   shareText: "마인드미러로 오늘 내 마음의 상태를 들여다봤어요.",
