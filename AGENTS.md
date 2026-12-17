@@ -64,7 +64,7 @@ docs/mockups/     화면 시안 18장 (UI 작업 전 해당 화면 시안을 직
 3. PR: 본문에 작업 설명, UI 변경 시 스크린샷 첨부. Label, Assignees, Reviewer 지정
    - PR을 올리기 전 `pr-review-loop` 스킬(`.claude/skills/pr-review-loop/SKILL.md`)로 로컬 리뷰 루프를 돌려 `must-fix`·`should-fix`를 0건으로 만든다
    - 리뷰 기준은 `docs/pr-review-guidelines.md` 하나다
-   - PR 생성 후 Claude 리뷰(`claude-review/must-fix`)가 달리며, 수정 푸시 후에는 PR 코멘트 `/claude-review`로 재리뷰한다
+   - PR 생성 후 Claude 리뷰(`claude-review/must-fix`)가 달리며, 수정 푸시 후에는 처리한 지적마다 인라인 코멘트에 답글(`수정했습니다 (SHA). ...` 또는 `수정하지 않았습니다. 이유`)을 달고 PR 코멘트 `/claude-review`로 재리뷰한다
 4. 최소 1명 Approve 후 머지. 머지 전 Vercel Preview에서 라우팅과 화면 동작 확인
 
 ## 검증 체크리스트
