@@ -3,7 +3,6 @@ import { moodGridSize } from "@/constants/flow";
 import { quadrantResultStates, resultStates } from "@/constants/result";
 import type { ResultState } from "@/constants/result";
 import type {
-  ImageResponse,
   ImageScaleTotals,
   MoodQuadrant,
   SurveyResultSummary,
@@ -15,33 +14,6 @@ export type DerivedResult = {
   source: ResultSource;
   state: ResultState;
 };
-
-/**
- * 본조사 응답을 집계값으로 줄인다. 건너뛴 응답은 제외하고, 유효 응답이 없으면 null이다.
- */
-export function summarizeImageResponses(
-  responses: readonly ImageResponse[],
-): ImageScaleTotals | null {
-  let validCount = 0;
-  let valenceSum = 0;
-  let arousalSum = 0;
-  for (const response of responses) {
-    if (
-      response.skipped ||
-      response.valence === null ||
-      response.arousal === null
-    ) {
-      continue;
-    }
-    validCount += 1;
-    valenceSum += response.valence;
-    arousalSum += response.arousal;
-  }
-  if (validCount === 0) {
-    return null;
-  }
-  return { validCount, valenceSum, arousalSum };
-}
 
 // 합계와 개수로 비교해 평균의 부동소수점 오차 없이 중간값과 견준다(-1 낮음, 0 같음, 1 높음).
 function compareMeanToMidpoint(sum: number, count: number) {

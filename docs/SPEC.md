@@ -78,7 +78,7 @@
   - ② 사후 무드: 선택한 격자 칸의 사분면
   - 문구: 높음·부정 = "화가 나는 날", 높음·긍정과 낮음·긍정은 임시 문구, 낮음·부정은 각성으로 나눈다. ①은 arousal 평균이 기준값(`tiredArousalThreshold`, 초기 2.5) 이하이면 "마음이 지친 날", 아니면 "약간의 우울함이 느껴지는 날"이고, ②는 격자 가장 아래 행이면 "마음이 지친 날", 아니면 "약간의 우울함이 느껴지는 날"이다
   - 표시: ①과 ②의 문구가 같으면 1개만(라벨 없음), 다르면 둘 다 라벨("사진을 볼 때의 마음" / "지금 느끼는 기분")과 함께 보여준다
-  - 위치: 문구·라벨은 `src/constants/result.ts`, 기준값은 `src/config/result.ts`, 산출 함수는 `src/lib/result/deriveResult.ts`. 결과 요약에는 ① 계산용 집계값(유효 응답 수, valence 합, arousal 합)만 남기고 개별 응답은 남기지 않는다
+  - 위치: 문구·라벨은 `src/constants/result.ts`, 기준값은 `src/config/result.ts`, 산출 함수는 `src/lib/result/deriveResult.ts`, 집계 함수는 `src/lib/result/summarizeImageResponses.ts`. 결과 요약에는 ① 계산용 집계값(유효 응답 수, valence 합, arousal 합)만 남기고 개별 응답은 남기지 않는다
   - 긍정 사분면의 문구는 발주처에 없어 우리가 만든 초안이다. 결과 화면의 임시 안내는 표시하지 않는다(`showTemporaryNotice: false`)
 - 공유 텍스트와 저장 이미지에는 참여자 이름을 넣는다(`includeNameInShareText`, `includeNameInImage`). 공유 텍스트에는 결과 내용을 넣지 않는다
 

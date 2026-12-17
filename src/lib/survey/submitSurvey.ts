@@ -1,5 +1,5 @@
 import { surveyConfig } from "@/config/survey";
-import { summarizeImageResponses } from "@/lib/result/deriveResult";
+import { summarizeImageResponses } from "@/lib/result/summarizeImageResponses";
 import { surveyRepository } from "@/lib/storage";
 import { SurveySubmissionRejectedError } from "@/lib/storage/supabaseSurveyRepository";
 import {

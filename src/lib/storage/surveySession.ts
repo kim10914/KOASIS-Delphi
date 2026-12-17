@@ -1,5 +1,6 @@
 import { moodGridSize } from "@/constants/flow";
 import { genderOptions, regionOptions } from "@/constants/info";
+import { scaleValues } from "@/constants/test";
 import type {
   ImageResponse,
   ImageScaleTotals,
@@ -270,8 +271,8 @@ function parseImageScale(value: unknown): ImageScaleTotals | null {
   ) {
     return null;
   }
-  const min = value.validCount;
-  const max = value.validCount * 7;
+  const min = value.validCount * scaleValues[0];
+  const max = value.validCount * scaleValues[scaleValues.length - 1];
   const inRange = (sum: number) => sum >= min && sum <= max;
   if (!inRange(value.valenceSum) || !inRange(value.arousalSum)) {
     return null;
