@@ -40,7 +40,7 @@ export default function ScaleQuestion({
   const { title, low, high } = scaleQuestions[kind];
   const titleId = `scale-${kind}`;
   return (
-    <section aria-labelledby={titleId} className="flex flex-col gap-4">
+    <section aria-labelledby={titleId} className="flex flex-col gap-3">
       <h2 id={titleId} className="text-2xl font-bold break-keep">
         {title}
       </h2>
