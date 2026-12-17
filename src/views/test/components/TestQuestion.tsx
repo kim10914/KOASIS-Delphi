@@ -10,6 +10,7 @@ import TestImage from "./TestImage";
 
 type TestQuestionProps = {
   imageId: string;
+  isLast: boolean;
   onSubmit: (input: ImageResponseInput) => void;
 };
 
@@ -17,7 +18,11 @@ type TestQuestionProps = {
  * 이미지 한 장에 대한 응답 화면. 부모가 imageId를 key로 주므로 이미지마다 새로 마운트되어
  * 선택값과 제출 잠금이 초기화된다.
  */
-export default function TestQuestion({ imageId, onSubmit }: TestQuestionProps) {
+export default function TestQuestion({
+  imageId,
+  isLast,
+  onSubmit,
+}: TestQuestionProps) {
   const [displayed, setDisplayed] = useState(false);
   const [valence, setValence] = useState<ScaleValue | null>(null);
   const [arousal, setArousal] = useState<ScaleValue | null>(null);
@@ -82,7 +87,7 @@ export default function TestQuestion({ imageId, onSubmit }: TestQuestionProps) {
         onChange={setArousal}
       />
       <Button disabled={!canSubmit || submitted} onClick={handleSubmit}>
-        {testText.next}
+        {isLast ? testText.finish : testText.next}
       </Button>
     </div>
   );

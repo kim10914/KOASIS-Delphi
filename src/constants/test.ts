@@ -8,6 +8,7 @@ export const testText = {
   imageRetry: "다시 불러오기",
   imageAlt: "기분을 선택할 사진",
   next: "다음 사진",
+  finish: "테스트 완료",
   skip: "이 사진 건너뛰기",
 } as const;
 

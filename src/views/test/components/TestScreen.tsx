@@ -26,6 +26,7 @@ export default function TestScreen() {
   const index = session?.responses.length ?? 0;
   const currentImageId = order[index] ?? null;
   const nextImageId = order[index + 1] ?? null;
+  const isLast = order.length > 0 && index + 1 >= order.length;
   const percent =
     order.length === 0 ? 0 : Math.round((index / order.length) * 100);
 
@@ -58,6 +59,7 @@ export default function TestScreen() {
             <TestQuestion
               key={currentImageId}
               imageId={currentImageId}
+              isLast={isLast}
               onSubmit={handleSubmit}
             />
           ) : null}
