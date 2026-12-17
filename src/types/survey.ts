@@ -94,6 +94,7 @@ export type SurveySubmission = {
 export type ImageScaleTotals = {
   validCount: number;
   valenceSum: number;
+  // 각성 강도(클수록 각성 높음)로 정규화한 합. 저장된 원값 합이 아니다.
   arousalSum: number;
 };
 

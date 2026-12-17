@@ -12,6 +12,6 @@ export const resultConfig = {
   imageFileName: "mind-mirror-result.png",
   // 7점 척도의 중간값. 본조사 평균이 이보다 크면 긍정·높음, 작으면 부정·낮음이다.
   scaleMidpoint: 4,
-  // 본조사 낮음·부정에서 arousal 평균이 이 값 이하이면 "마음이 지친 날", 크면 "약간의 우울함"(초안)
+  // 본조사 낮음·부정에서 각성 강도(원값 아님, 8-원값으로 정규화한 값) 평균이 이 값 이하이면 "마음이 지친 날", 크면 "약간의 우울함"(초안)
   tiredArousalThreshold: 2.5,
 } as const;
