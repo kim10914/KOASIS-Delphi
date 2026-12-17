@@ -1,7 +1,10 @@
 import { moodGridSize } from "@/constants/flow";
 import { genderOptions, regionOptions } from "@/constants/info";
+import { scaleValues } from "@/constants/test";
+import { convertArousalScale } from "@/lib/survey/arousalScale";
 import type {
   ImageResponse,
+  ImageScaleTotals,
   MoodCheck,
   MoodPhase,
   Participant,
@@ -12,6 +15,9 @@ import type {
 
 // 같은 탭 이어가기에 필요한 최소 상태만 sessionStorage에 둔다. localStorage는 쓰지 않는다.
 const sessionKey = "mindMirror.session";
+
+// 세션 저장 형식 버전. 2부터 arousal 저장값이 OASIS 방향이다.
+const sessionSchemaVersion = 2;
 
 const resultKey = "mindMirror.result";
 
@@ -227,7 +233,13 @@ function parseSession(value: unknown): SurveySession | null {
     value.imageOrder.every((id) => typeof id === "string")
       ? (value.imageOrder as string[])
       : null;
-  const responses = value.responses as ImageResponse[];
+  // 버전 표식이 없거나 낮은 이전 세션의 응답은 화면 방향 arousal이라 저장 방향으로 바꿔 이어간다.
+  const isLegacy = value.schemaVersion !== sessionSchemaVersion;
+  const responses = (value.responses as ImageResponse[]).map((response) =>
+    isLegacy && response.arousal !== null
+      ? { ...response, arousal: convertArousalScale(response.arousal) }
+      : response,
+  );
   // 응답은 이미지 순서의 앞에서부터 차례로 쌓인 것이어야 한다.
   const responsesMatchOrder = responses.every(
     (response, index) =>
@@ -239,6 +251,7 @@ function parseSession(value: unknown): SurveySession | null {
     return null;
   }
   return {
+    schemaVersion: sessionSchemaVersion,
     sessionId: uuidPattern.test(value.sessionId)
       ? value.sessionId
       : createSessionId(),
@@ -255,6 +268,33 @@ function parseSession(value: unknown): SurveySession | null {
   };
 }
 
+// 집계값이 올바르지 않거나 없으면(이전 버전 저장값) 본조사 결과 없이 사후 무드만 쓴다.
+function parseImageScale(value: unknown): ImageScaleTotals | null {
+  if (
+    !isRecord(value) ||
+    typeof value.validCount !== "number" ||
+    !Number.isInteger(value.validCount) ||
+    value.validCount < 1 ||
+    typeof value.valenceSum !== "number" ||
+    typeof value.arousalSum !== "number" ||
+    !Number.isFinite(value.valenceSum) ||
+    !Number.isFinite(value.arousalSum)
+  ) {
+    return null;
+  }
+  const min = value.validCount * scaleValues[0];
+  const max = value.validCount * scaleValues[scaleValues.length - 1];
+  const inRange = (sum: number) => sum >= min && sum <= max;
+  if (!inRange(value.valenceSum) || !inRange(value.arousalSum)) {
+    return null;
+  }
+  return {
+    validCount: value.validCount,
+    valenceSum: value.valenceSum,
+    arousalSum: value.arousalSum,
+  };
+}
+
 function parseResult(value: unknown): SurveyResultSummary | null {
   if (
     !isRecord(value) ||
@@ -267,6 +307,7 @@ function parseResult(value: unknown): SurveyResultSummary | null {
   return {
     sessionId: value.sessionId,
     participantName: value.participantName,
+    imageScale: parseImageScale(value.imageScale),
     postMood: value.postMood,
   };
 }
@@ -366,6 +407,7 @@ export function saveParticipant(
   }
   resultStore.clear();
   sessionStore.save({
+    schemaVersion: sessionSchemaVersion,
     sessionId: createSessionId(),
     startedAt: new Date().toISOString(),
     participant: sanitized,

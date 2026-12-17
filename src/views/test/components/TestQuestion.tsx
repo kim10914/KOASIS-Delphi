@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Button from "@/components/Button";
 import { testText } from "@/constants/test";
 import type { ImageResponseInput } from "@/lib/storage/surveySession";
+import { convertArousalScale } from "@/lib/survey/arousalScale";
 import { useImageTimer } from "@/lib/survey/useImageTimer";
 import type { ScaleValue } from "@/types/survey";
 import ScaleQuestion from "./ScaleQuestion";
@@ -39,7 +40,11 @@ export default function TestQuestion({ imageId, onSubmit }: TestQuestionProps) {
     // 빠른 중복 클릭으로 다음 이미지가 건너뛰어지지 않게 동기 잠금을 건다.
     lockRef.current = true;
     setSubmitted(true);
-    onSubmit({ valence, arousal, responseMs: finish() });
+    onSubmit({
+      valence,
+      arousal: convertArousalScale(arousal),
+      responseMs: finish(),
+    });
   }
 
   function handleSkip() {
