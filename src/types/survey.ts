@@ -63,6 +63,8 @@ export type MoodCheck = MoodMeter & {
 
 // 같은 탭에서 조사를 이어가기 위해 sessionStorage에 보관하는 진행 상태.
 export type SurveySession = {
+  // 저장 형식 버전. 2부터 arousal 저장값이 OASIS 방향이다(1 또는 없음: 화면 방향 값).
+  schemaVersion: number;
   sessionId: string;
   startedAt: string;
   participant: Participant;
@@ -94,7 +96,7 @@ export type SurveySubmission = {
 export type ImageScaleTotals = {
   validCount: number;
   valenceSum: number;
-  // 각성 강도(클수록 각성 높음)로 정규화한 합. 저장된 원값 합이 아니다.
+  // arousal 저장값(OASIS 방향, 클수록 각성 높음)의 합
   arousalSum: number;
 };
 

@@ -9,7 +9,7 @@ export type ResultState = {
   body: string;
 };
 
-// 상태 문구. 앞의 3종은 시안(10. 결과 화면) 문구이고, Placeholder 항목은 시안에 없어 임시로 둔 문구다.
+// 상태 문구. 앞의 3종은 시안(10. 결과 화면) 문구이고, Placeholder 항목은 시안에 없는 초안 문구이며 발주처 피드백을 기다린다.
 export const resultStates: Record<ResultStateId, ResultState> = {
   melancholy: {
     id: "melancholy",
@@ -28,13 +28,13 @@ export const resultStates: Record<ResultStateId, ResultState> = {
   },
   livelyPlaceholder: {
     id: "livelyPlaceholder",
-    title: "기운이 느껴지는 날",
-    body: "오늘 내 마음에는 기운이 느껴져요. 이 기분이 어디에서 왔는지 잠시 떠올려 보세요. 좋았던 순간을 기억해 두면 다음에 마음이 가라앉을 때 도움이 될 수 있어요.",
+    title: "기운이 넘치는 날",
+    body: "오늘 내 마음에는 생기가 가득해요. 작은 일에도 웃음이 나고, 무언가 새로 해 보고 싶은 마음이 들 수 있어요. 이 좋은 에너지를 혼자 간직하기보다, 좋아하는 사람과 나누거나 미뤄 두었던 일을 하나 시작해 보세요. 오늘 무엇이 나를 신나게 했는지 기억해 두면, 마음이 가라앉는 날 꺼내 볼 수 있는 힘이 될 거예요.",
   },
   calmPlaceholder: {
     id: "calmPlaceholder",
     title: "마음이 편안한 날",
-    body: "오늘 내 마음은 비교적 편안해 보여요. 지금의 여유로운 기분을 천천히 느껴 보세요. 나를 편안하게 하는 것이 무엇인지 알아두면 앞으로의 하루에도 도움이 될 거예요.",
+    body: "오늘 내 마음은 잔잔한 호수처럼 고요해요. 서두르지 않아도 괜찮다는 여유가 느껴지고, 평소에는 지나치던 작은 것들이 눈에 들어올 수 있어요. 이 평온함을 그냥 흘려보내기보다, 따뜻한 차 한 잔이나 좋아하는 노래와 함께 조금 더 머물러 보세요. 나를 편안하게 하는 것이 무엇인지 알아 두면, 마음이 바쁜 날 다시 찾아갈 수 있는 쉼터가 될 거예요.",
   },
 };
 

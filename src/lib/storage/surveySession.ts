@@ -1,6 +1,7 @@
 import { moodGridSize } from "@/constants/flow";
 import { genderOptions, regionOptions } from "@/constants/info";
 import { scaleValues } from "@/constants/test";
+import { convertArousalScale } from "@/lib/survey/arousalScale";
 import type {
   ImageResponse,
   ImageScaleTotals,
@@ -14,6 +15,9 @@ import type {
 
 // 같은 탭 이어가기에 필요한 최소 상태만 sessionStorage에 둔다. localStorage는 쓰지 않는다.
 const sessionKey = "mindMirror.session";
+
+// 세션 저장 형식 버전. 2부터 arousal 저장값이 OASIS 방향이다.
+const sessionSchemaVersion = 2;
 
 const resultKey = "mindMirror.result";
 
@@ -229,7 +233,13 @@ function parseSession(value: unknown): SurveySession | null {
     value.imageOrder.every((id) => typeof id === "string")
       ? (value.imageOrder as string[])
       : null;
-  const responses = value.responses as ImageResponse[];
+  // 버전 표식이 없거나 낮은 이전 세션의 응답은 화면 방향 arousal이라 저장 방향으로 바꿔 이어간다.
+  const isLegacy = value.schemaVersion !== sessionSchemaVersion;
+  const responses = (value.responses as ImageResponse[]).map((response) =>
+    isLegacy && response.arousal !== null
+      ? { ...response, arousal: convertArousalScale(response.arousal) }
+      : response,
+  );
   // 응답은 이미지 순서의 앞에서부터 차례로 쌓인 것이어야 한다.
   const responsesMatchOrder = responses.every(
     (response, index) =>
@@ -241,6 +251,7 @@ function parseSession(value: unknown): SurveySession | null {
     return null;
   }
   return {
+    schemaVersion: sessionSchemaVersion,
     sessionId: uuidPattern.test(value.sessionId)
       ? value.sessionId
       : createSessionId(),
@@ -396,6 +407,7 @@ export function saveParticipant(
   }
   resultStore.clear();
   sessionStore.save({
+    schemaVersion: sessionSchemaVersion,
     sessionId: createSessionId(),
     startedAt: new Date().toISOString(),
     participant: sanitized,
