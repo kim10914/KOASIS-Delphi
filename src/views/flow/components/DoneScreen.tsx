@@ -11,7 +11,7 @@ export default function DoneScreen() {
 
   return (
     <FlowNotice title={doneText.title} description={doneText.description}>
-      <Button onClick={() => router.push(routes.moodPost)}>
+      <Button onClick={() => router.replace(routes.moodPost)}>
         {doneText.continueLabel}
       </Button>
     </FlowNotice>

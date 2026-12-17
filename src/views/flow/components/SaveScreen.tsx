@@ -7,6 +7,7 @@ import { saveText } from "@/constants/flow";
 import { resultText } from "@/constants/result";
 import { routes } from "@/constants/routes";
 import { clearResult, clearSession } from "@/lib/storage/surveySession";
+import { returnToStart } from "@/lib/survey/historyMark";
 import { submitSurvey } from "@/lib/survey/submitSurvey";
 import FlowNotice from "@/views/flow/components/FlowNotice";
 
@@ -45,7 +46,9 @@ export default function SaveScreen() {
   function handleRestart() {
     clearResult();
     clearSession();
-    router.replace(routes.splash);
+    if (!returnToStart()) {
+      router.replace(routes.splash);
+    }
   }
 
   useEffect(() => {

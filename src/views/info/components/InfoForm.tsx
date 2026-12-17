@@ -15,6 +15,7 @@ import {
   regionOptions,
 } from "@/constants/info";
 import type { InfoFieldName } from "@/constants/info";
+import { markPush } from "@/lib/survey/historyMark";
 import { routes } from "@/constants/routes";
 import { saveParticipant } from "@/lib/storage/surveySession";
 import {
@@ -86,6 +87,7 @@ export default function InfoForm({
         textVersion: infoPrivacyConsent.textVersion,
       },
     );
+    markPush();
     router.push(routes.moodPre);
   }
 

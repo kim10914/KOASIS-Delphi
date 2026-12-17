@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { flowText } from "@/constants/flow";
 import { loadResult, loadSession } from "@/lib/storage/surveySession";
 import { resolveRedirect } from "@/lib/survey/flow";
+import { stampHistoryEntry } from "@/lib/survey/historyMark";
 import type { SurveyRouteKey } from "@/lib/survey/flow";
 
 type SurveyGuardProps = {
@@ -37,6 +38,10 @@ export default function SurveyGuard({ route, children }: SurveyGuardProps) {
   }
 
   const redirectTo = decision?.redirectTo ?? null;
+
+  useEffect(() => {
+    stampHistoryEntry();
+  }, []);
 
   useEffect(() => {
     if (redirectTo) {

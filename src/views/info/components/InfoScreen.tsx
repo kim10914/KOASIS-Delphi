@@ -22,7 +22,7 @@ const emptyParticipant: Participant = {
 };
 
 export default function InfoScreen() {
-  // 정적 HTML에서도 폼이 바로 렌더링되도록 서버 스냅샷은 빈 값으로 두고, 마운트 후에만 저장 값을 반영한다.
+  // 서버 스냅샷은 빈 값으로 두고, SurveyGuard 검사를 통과해 마운트된 뒤에만 저장 값을 반영한다.
   const savedSession = useSyncExternalStore(
     subscribeSession,
     loadSession,
