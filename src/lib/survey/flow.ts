@@ -83,12 +83,12 @@ export function resolveRedirect(
   if (target > reachable) {
     return routes[flowOrder[reachable]];
   }
-  // 본조사를 끝낸 뒤(결과 전)에는 응답을 고칠 수 있는 앞 단계로 돌아가지 못한다.
+  // 본조사를 끝낸 뒤(결과 전)에는 응답을 고칠 수 있는 앞 단계(/info 포함)로 돌아가지 못한다.
   // 스플래시는 세션을 지우므로 제출 전 응답이 사라지지 않도록 현재 진행 단계로 되돌린다.
   if (
     session &&
     isTestComplete(session) &&
-    (route === "moodPre" || route === "ready")
+    (route === "info" || route === "moodPre" || route === "ready")
   ) {
     return session.postMood ? routes.loading : routes.done;
   }
