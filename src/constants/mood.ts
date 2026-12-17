@@ -119,7 +119,7 @@ export const moodScreenText: Record<MoodPhase, MoodScreenText> = {
     description: "조사 전과 비교해 기분이 어떻게 달라졌는지 선택해 주세요.",
     submitLabel: "감정 기록하기",
     selectedSummary: (emotion) =>
-      `내가 선택한 오늘의 기분은 ‘${emotion}’ 이에요.`,
+      `내가 선택한 오늘의 기분은 ‘${emotion}’이에요.`,
     showStepIndicator: false,
   },
 };
