@@ -1,0 +1,161 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useRef, useState, useSyncExternalStore } from "react";
+import AppHeader from "@/components/AppHeader";
+import Button from "@/components/Button";
+import { resultConfig } from "@/config/result";
+import { resultText } from "@/constants/result";
+import { routes } from "@/constants/routes";
+import { deriveResultStates } from "@/lib/result/deriveResult";
+import { saveResultImage } from "@/lib/result/saveResultImage";
+import { shareResult } from "@/lib/result/shareResult";
+import {
+  clearResult,
+  getResultServerSnapshot,
+  loadResult,
+  subscribeResult,
+} from "@/lib/storage/surveySession";
+
+const shareNotices = {
+  shared: resultText.sharedNotice,
+  copied: resultText.copiedNotice,
+  cancelled: "",
+  failed: resultText.shareFailedNotice,
+} as const;
+
+const imageNotices = {
+  saved: resultText.imageSavedNotice,
+  opened: resultText.imageOpenedNotice,
+  failed: resultText.imageFailedNotice,
+} as const;
+
+function waitForPaint() {
+  return new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  });
+}
+
+/**
+ * 결과지(/result). 사후 무드미터 사분면에 매핑한 임시 규칙으로 상태 문구를 보여준다.
+ * 공용 기기에서 다음 참여자에게 결과가 남지 않도록 "처음으로"에서 결과 요약을 비운다.
+ */
+export default function ResultScreen() {
+  const router = useRouter();
+  const summary = useSyncExternalStore(
+    subscribeResult,
+    loadResult,
+    getResultServerSnapshot,
+  );
+  const captureRef = useRef<HTMLDivElement>(null);
+  const [capturing, setCapturing] = useState(false);
+  const [notice, setNotice] = useState("");
+
+  if (!summary) {
+    return null;
+  }
+
+  const states = deriveResultStates(summary);
+  // 저장 이미지를 만드는 동안에만 설정값에 따라 이름을 뺀다.
+  const showName = !capturing || resultConfig.includeNameInImage;
+  const title = showName
+    ? resultText.titleWithName(summary.participantName)
+    : resultText.titleWithoutName;
+
+  async function handleShare() {
+    if (!summary) {
+      return;
+    }
+    const outcome = await shareResult(summary.participantName);
+    setNotice(shareNotices[outcome]);
+  }
+
+  async function handleSaveImage() {
+    const node = captureRef.current;
+    if (!node || capturing) {
+      return;
+    }
+    setNotice("");
+    setCapturing(true);
+    await waitForPaint();
+    const outcome = await saveResultImage(
+      node,
+      getComputedStyle(node).getPropertyValue("--color-surface-muted").trim() ||
+        "#f0f0f5",
+    );
+    setCapturing(false);
+    setNotice(imageNotices[outcome]);
+  }
+
+  function handleRestart() {
+    // 공용 기기에서 다음 참여자에게 이전 결과가 남지 않도록 결과 요약을 비운다.
+    clearResult();
+    router.replace(routes.splash);
+  }
+
+  return (
+    <main className="pageContainer bg-surface-muted! px-0! pt-[env(safe-area-inset-top)]">
+      <div className="bg-surface pagePaddingX">
+        <AppHeader />
+      </div>
+      <div ref={captureRef} className="flex flex-col gap-4 bg-surface-muted">
+        <section className="pagePaddingX rounded-b-[var(--radius-card)] bg-surface pt-6 pb-8">
+          <h1 className="text-2xl leading-snug font-bold break-keep text-text-strong">
+            {title}
+          </h1>
+          <p className="mt-3 text-base leading-relaxed break-keep whitespace-pre-line text-text-muted">
+            {resultText.description}
+          </p>
+        </section>
+        <section className="pagePaddingX flex flex-col gap-8 rounded-[var(--radius-card)] bg-surface py-8">
+          {states.map((state) => (
+            <article key={state.id} className="flex flex-col gap-3">
+              <h2 className="text-lg leading-snug font-bold break-keep text-text-strong">
+                {state.title}
+              </h2>
+              <p className="text-[15px] leading-relaxed break-keep text-text-muted">
+                {state.body}
+              </p>
+            </article>
+          ))}
+          <article className="flex flex-col gap-3">
+            <h2 className="text-lg leading-snug font-bold break-keep whitespace-pre-line text-text-strong">
+              {resultText.closingTitle}
+            </h2>
+            <p className="text-[15px] leading-relaxed break-keep text-text-muted">
+              {resultText.closingBody}
+            </p>
+          </article>
+        </section>
+      </div>
+      <div className="pagePaddingX flex flex-col gap-3 pt-6 pb-8">
+        {resultConfig.showTemporaryNotice ? (
+          <p className="text-center text-sm break-keep text-text-muted">
+            {resultText.temporaryNotice}
+          </p>
+        ) : null}
+        <div className="flex gap-3">
+          <Button variant="secondary" onClick={handleShare}>
+            {resultText.shareLabel}
+          </Button>
+          <Button onClick={handleSaveImage} loading={capturing}>
+            {resultText.saveImageLabel}
+          </Button>
+        </div>
+        <p
+          role="status"
+          className="min-h-5 text-center text-sm break-keep text-text-muted"
+        >
+          {notice}
+        </p>
+        <button
+          type="button"
+          onClick={handleRestart}
+          className="mx-auto min-h-11 px-4 text-base font-medium text-text-muted underline underline-offset-4"
+        >
+          {resultText.restartLabel}
+        </button>
+      </div>
+    </main>
+  );
+}

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Button from "@/components/Button";
 import { saveText } from "@/constants/flow";
+import { resultText } from "@/constants/result";
 import { routes } from "@/constants/routes";
 import { clearResult, clearSession } from "@/lib/storage/surveySession";
 import { submitSurvey } from "@/lib/survey/submitSurvey";
@@ -100,8 +101,8 @@ export default function SaveScreen() {
     <FlowNotice
       key="saving"
       role="status"
-      title={saveText.savingTitle}
-      description={saveText.savingDescription}
+      title={resultText.preparingTitle}
+      description={resultText.preparingDescription}
       icon={
         <span
           className="size-9 animate-spin rounded-full border-[3px] border-border border-t-text-strong"

@@ -74,6 +74,8 @@
 - 시안에는 상태 문구 3종(약간의 우울함이 느껴지는 날, 화가 나는 날, 마음이 지친 날)과 마무리 문구가 나란히 있다. **어떤 조건에 어떤 문구를 보여줄지 기준은 미확정**
 - 버튼: `공유하기`(Web Share API), `이미지로 저장하기`(결과 영역 캡처)
 - 산출 규칙 확정 전까지는 문구 데이터를 `src/constants`로 분리하고, 임시로 사후 격자의 사분면에 매핑한다
+- **임시 규칙(확정 전)**: 사후 격자 사분면 → 상태 문구 매핑은 `src/constants/result.ts`의 `quadrantResultStates`, 산출 함수는 `src/lib/result/deriveResult.ts`, 표시·공유 설정은 `src/config/result.ts`에 있다. 시안에 없는 사분면(긍정 2종)의 문구는 임시 문구이며, 결과 화면에 임시 안내를 표시한다(`showTemporaryNotice`)
+- 공유 텍스트와 저장 이미지에 참여자 이름을 넣을지는 미확정이다. 기본값은 둘 다 제외(`includeNameInShareText`, `includeNameInImage`)이고 공유 텍스트에는 결과 내용을 넣지 않는다
 
 ### 3.10 공통
 - 헤더: 좌측 로고 + "Mind Mirror", 우측 메뉴 아이콘 (메뉴 내용 미정, 1차는 비활성)
