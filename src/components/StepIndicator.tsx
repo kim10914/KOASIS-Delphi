@@ -13,8 +13,13 @@ export default function StepIndicator({
   return (
     <ol className="flex items-center" aria-label={stepIndicatorText.label}>
       {steps.map((step) => {
-        const reached = step <= currentStep;
         const isCurrent = step === currentStep;
+        const isCompleted = step < currentStep;
+        const circleTone = isCurrent
+          ? "border-text-strong bg-text-strong text-white"
+          : isCompleted
+            ? "border-text-strong bg-surface text-text-strong"
+            : "border-border bg-surface text-text-muted";
         return (
           <li
             key={step}
@@ -28,16 +33,29 @@ export default function StepIndicator({
               aria-hidden="true"
               className={`flex size-8.5 items-center justify-center rounded-full border text-sm font-semibold ${
                 isCurrent ? "animate-step-in motion-reduce:animate-none" : ""
-              } ${
-                reached
-                  ? "border-text-strong bg-text-strong text-white"
-                  : "border-border bg-surface text-text-muted"
-              }`}
+              } ${circleTone}`}
             >
-              {step}
+              {isCompleted ? (
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+              ) : (
+                step
+              )}
             </span>
             <span className="sr-only">
-              {stepIndicatorText.stepLabel(step, totalSteps)}
+              {isCompleted
+                ? stepIndicatorText.completedStepLabel(step, totalSteps)
+                : stepIndicatorText.stepLabel(step, totalSteps)}
             </span>
           </li>
         );
