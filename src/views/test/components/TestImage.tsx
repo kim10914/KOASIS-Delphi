@@ -64,7 +64,7 @@ export default function TestImage({
     // 이미지는 상자 안에서 잘리지 않게 전체를 보인다. 남는 공간은 배경색으로 채운다.
     <div
       aria-busy={state === "loading"}
-      className="relative h-[30dvh] w-full overflow-hidden rounded-2xl bg-surface-muted"
+      className="relative h-[clamp(200px,30dvh,360px)] w-full overflow-hidden rounded-2xl bg-surface-muted"
     >
       {state !== "error" ? (
         <Image
