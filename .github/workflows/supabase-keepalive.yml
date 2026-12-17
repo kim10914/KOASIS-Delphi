@@ -79,24 +79,26 @@ jobs:
           fi
 
           # 4. supabase-js 와 동일한 헤더 구성 (publishable 키는 Bearer 로 보내지 않는다)
-          headers=(-H "apikey: ${SUPABASE_ANON_KEY}" -H "Accept: application/json")
+          headers=(-H "apikey: ${SUPABASE_ANON_KEY}" -H "Accept: application/json" -H "Content-Type: application/json")
           case "$SUPABASE_ANON_KEY" in
             sb_publishable_*) ;;
             *) headers+=(-H "Authorization: Bearer ${SUPABASE_ANON_KEY}") ;;
           esac
 
-          # 5. 요청 전송
+          # 5. keep-alive 전용 RPC 호출 (public.keepalive_ping(), anon 실행 권한만 부여됨)
           response_file="$(mktemp)"
           trap 'rm -f "$response_file"' EXIT
 
           set +e
           http_code="$(curl --silent --show-error \
+            --request POST \
+            --data '{}' \
             --output "$response_file" \
             --write-out "%{http_code}" \
             --connect-timeout 10 --max-time 30 \
             --retry 2 --retry-delay 3 --retry-connrefused \
             "${headers[@]}" \
-            "${base_url}/rest/v1/mm_sessions?select=id&limit=1")"
+            "${base_url}/rest/v1/rpc/keepalive_ping")"
           curl_exit=$?
           set -e
 
@@ -105,24 +107,17 @@ jobs:
             exit 1
           fi
 
-          # 6. 응답 검증
-          pg_code="$(jq -r 'if type == "object" then (.code // empty) else empty end' "$response_file" 2>/dev/null || true)"
-          pg_message="$(jq -r 'if type == "object" then (.message // empty) else empty end' "$response_file" 2>/dev/null || true)"
-
+          # 6. 2xx 만 성공으로 판정한다. 401·403·404 등 그 밖의 응답은 모두 실패다.
           if [[ "$http_code" =~ ^2[0-9][0-9]$ ]]; then
             echo "Keep-alive succeeded (HTTP ${http_code})"
             exit 0
           fi
 
-          # supabase/migrations/20261125000000_mm_survey_storage.sql 에서 anon 테이블 권한을 차단(revoke all)하므로
-          # 유효한 anon 키 요청은 PostgreSQL 42501(insufficient_privilege)을 반환하며 정상 DB 활동으로 집계된다.
-          if { [ "$http_code" = "401" ] || [ "$http_code" = "403" ]; } && [ "$pg_code" = "42501" ]; then
-            echo "Keep-alive succeeded (HTTP ${http_code}, PostgreSQL 42501: expected anon privilege denial under RLS)"
-            exit 0
-          fi
+          pg_code="$(jq -r 'if type == "object" then (.code // empty) else empty end' "$response_file" 2>/dev/null || true)"
+          pg_message="$(jq -r 'if type == "object" then (.message // empty) else empty end' "$response_file" 2>/dev/null || true)"
 
           echo "::error::Keep-alive failed (HTTP ${http_code}, code=${pg_code:-none}, message=${pg_message:-none})"
-          if [ "$http_code" = "404" ] || [ "$pg_code" = "PGRST205" ]; then
-            echo "Hint: check that the mm_sessions migration (#47) is applied and SUPABASE_URL is correct."
+          if [ "$http_code" = "404" ] || [ "$pg_code" = "PGRST202" ]; then
+            echo "Hint: check that the keepalive_ping migration (supabase/migrations/20261217000000_keepalive_ping.sql) is applied and SUPABASE_URL is correct."
           fi
           exit 1
