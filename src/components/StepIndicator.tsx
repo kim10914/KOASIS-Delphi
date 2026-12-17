@@ -15,6 +15,11 @@ export default function StepIndicator({
       {steps.map((step) => {
         const isCurrent = step === currentStep;
         const isCompleted = step < currentStep;
+        const circleTone = isCurrent
+          ? "border-text-strong bg-text-strong text-white"
+          : isCompleted
+            ? "border-text-strong bg-surface text-text-strong"
+            : "border-border bg-surface text-text-muted";
         return (
           <li
             key={step}
@@ -28,13 +33,7 @@ export default function StepIndicator({
               aria-hidden="true"
               className={`flex size-8.5 items-center justify-center rounded-full border text-sm font-semibold ${
                 isCurrent ? "animate-step-in motion-reduce:animate-none" : ""
-              } ${
-                isCurrent
-                  ? "border-text-strong bg-text-strong text-white"
-                  : isCompleted
-                    ? "border-text-strong bg-surface text-text-strong"
-                    : "border-border bg-surface text-text-muted"
-              }`}
+              } ${circleTone}`}
             >
               {isCompleted ? (
                 <svg
