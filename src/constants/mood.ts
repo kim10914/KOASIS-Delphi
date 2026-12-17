@@ -90,8 +90,8 @@ export const moodStep = 2;
 
 // 정보 입력 화면(infoText.restoredNotice, clearSaved)과 같은 규칙의 복원 안내
 export const moodRestoredText = {
-  notice: "이전에 선택한 기분입니다. 다른 참여자라면 지워주세요.",
-  clear: "선택 지우기",
+  notice: "이전에 진행하던 기록입니다. 다른 참여자라면 처음부터 시작해주세요.",
+  clear: "처음부터 시작",
 } as const;
 
 type MoodScreenText = {

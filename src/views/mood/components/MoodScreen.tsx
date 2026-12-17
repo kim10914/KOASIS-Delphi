@@ -15,7 +15,7 @@ import {
 import type { MoodCell } from "@/constants/mood";
 import { routes } from "@/constants/routes";
 import {
-  clearMood,
+  clearParticipant,
   getSessionServerSnapshot,
   loadSession,
   saveMood,
@@ -91,6 +91,12 @@ function MoodForm({
     router.push(nextRoute[phase]);
   }
 
+  // 정보 입력 화면과 같은 규칙: 세션 전체를 지우고 처음 단계로 보낸다.
+  function handleClear() {
+    clearParticipant();
+    router.replace(routes.info);
+  }
+
   return (
     <main className="pageContainer pt-[env(safe-area-inset-top)]">
       <AppHeader />
@@ -111,8 +117,7 @@ function MoodForm({
             <span className="break-keep">{moodRestoredText.notice}</span>
             <button
               type="button"
-              disabled={submitted}
-              onClick={() => clearMood(phase)}
+              onClick={handleClear}
               className="min-h-11 shrink-0 px-1 font-semibold text-text-strong underline underline-offset-4"
             >
               {moodRestoredText.clear}
