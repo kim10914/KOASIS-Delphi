@@ -74,6 +74,7 @@ function MoodForm({
 }: MoodFormProps) {
   const router = useRouter();
   const [cell, setCell] = useState<MoodCell | null>(initialCell);
+  const [isConfirming, setIsConfirming] = useState(false);
   const text = moodScreenText[phase];
 
   function handleSubmit() {
@@ -114,14 +115,33 @@ function MoodForm({
         </div>
         {isRestored && !submitted && isSameCell(cell, initialCell) ? (
           <div className="flex items-center justify-between gap-3 rounded-[var(--radius-input)] bg-surface-muted px-4 py-2 text-sm text-text-strong">
-            <span className="break-keep">{moodRestoredText.notice}</span>
-            <button
-              type="button"
-              onClick={handleClear}
-              className="min-h-11 shrink-0 px-1 font-semibold text-text-strong underline underline-offset-4"
-            >
-              {moodRestoredText.clear}
-            </button>
+            <span className="break-keep">
+              {isConfirming
+                ? moodRestoredText.confirmNotice
+                : moodRestoredText.notice}
+            </span>
+            <div className="flex shrink-0 items-center gap-1">
+              {isConfirming ? (
+                <button
+                  type="button"
+                  onClick={() => setIsConfirming(false)}
+                  className="min-h-11 px-1 text-text-muted underline underline-offset-4"
+                >
+                  {moodRestoredText.cancel}
+                </button>
+              ) : null}
+              <button
+                type="button"
+                onClick={
+                  isConfirming ? handleClear : () => setIsConfirming(true)
+                }
+                className="min-h-11 px-1 font-semibold text-text-strong underline underline-offset-4"
+              >
+                {isConfirming
+                  ? moodRestoredText.confirm
+                  : moodRestoredText.clear}
+              </button>
+            </div>
           </div>
         ) : null}
         <MoodGrid selected={cell} onSelect={setCell} disabled={submitted} />

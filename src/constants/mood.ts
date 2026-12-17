@@ -92,6 +92,9 @@ export const moodStep = 2;
 export const moodRestoredText = {
   notice: "이전에 진행하던 기록입니다. 다른 참여자라면 처음부터 시작해주세요.",
   clear: "처음부터 시작",
+  confirmNotice: "지금까지의 응답이 모두 지워져요. 처음부터 시작할까요?",
+  confirm: "모두 지우고 시작",
+  cancel: "취소",
 } as const;
 
 type MoodScreenText = {
