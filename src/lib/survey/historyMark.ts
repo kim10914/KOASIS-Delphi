@@ -5,7 +5,7 @@ const markKey = "mindMirrorHistoryIndex";
 
 // 현재 문서에서 마지막으로 확인한 엔트리 인덱스. 새로고침해도 history.state 에서 복원된다.
 let currentIndex = 0;
-// 이 문서에서 표식을 한 번이라도 남겼는지. 처음이면 지금 엔트리가 기준(0)이다.
+// 기준(스플래시에서 시작한 엔트리, 인덱스 0)을 정했는지. 스플래시가 아닌 곳에서 시작하면 기준이 없다.
 let hasBase = false;
 // 다음에 생기는 엔트리가 push 로 쌓인 것인지(replace 는 같은 위치)
 let pendingPush = false;
@@ -33,8 +33,11 @@ export function markPush() {
   pendingPush = true;
 }
 
-/** 현재 엔트리에 시작 기준 인덱스 표식을 남긴다. 화면이 마운트될 때 호출한다. */
-export function stampHistoryEntry() {
+/**
+ * 현재 엔트리에 시작 기준 인덱스 표식을 남긴다. 화면이 마운트될 때 호출한다.
+ * 기준(인덱스 0)은 스플래시에서만 만든다. 다른 화면에서 시작하면 기준이 없어 returnToStart 가 false 를 돌려준다.
+ */
+export function stampHistoryEntry(isStart = false) {
   if (!listening) {
     listening = true;
     window.addEventListener("popstate", handlePopState);
@@ -43,6 +46,10 @@ export function stampHistoryEntry() {
   if (existing !== null) {
     currentIndex = existing;
     hasBase = true;
+    pendingPush = false;
+    return;
+  }
+  if (!hasBase && !isStart) {
     pendingPush = false;
     return;
   }

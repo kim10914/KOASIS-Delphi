@@ -16,7 +16,7 @@ export default function SplashScreen() {
   const pwaInstall = usePwaInstall();
 
   useEffect(() => {
-    stampHistoryEntry();
+    stampHistoryEntry(true);
     clearParticipant();
     clearResult();
   }, []);
