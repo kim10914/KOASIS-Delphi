@@ -14,4 +14,6 @@ export const stepIndicatorText = {
   defaultTotalSteps: 2,
   label: "진행 단계",
   stepLabel: (step: number, total: number) => `${total}단계 중 ${step}단계`,
+  completedStepLabel: (step: number, total: number) =>
+    `${total}단계 중 ${step}단계 완료`,
 } as const;
