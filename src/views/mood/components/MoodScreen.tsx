@@ -6,10 +6,16 @@ import AppHeader from "@/components/AppHeader";
 import Button from "@/components/Button";
 import MoodGrid from "@/components/MoodGrid";
 import StepIndicator from "@/components/StepIndicator";
-import { findMoodCell, moodScreenText, moodStep } from "@/constants/mood";
+import {
+  findMoodCell,
+  moodRestoredText,
+  moodScreenText,
+  moodStep,
+} from "@/constants/mood";
 import type { MoodCell } from "@/constants/mood";
 import { routes } from "@/constants/routes";
 import {
+  clearMood,
   getSessionServerSnapshot,
   loadSession,
   saveMood,
@@ -38,16 +44,22 @@ export default function MoodScreen({ phase }: MoodScreenProps) {
 
   // 저장된 선택이 클라이언트에서 확인되면 key가 바뀌어 선택 상태가 그 값으로 다시 시작된다.
   return (
-    <MoodForm key={storedKey} phase={phase} initialCell={initialCell ?? null} />
+    <MoodForm
+      key={storedKey}
+      phase={phase}
+      initialCell={initialCell ?? null}
+      isRestored={initialCell !== undefined}
+    />
   );
 }
 
 type MoodFormProps = {
   phase: MoodPhase;
   initialCell: MoodCell | null;
+  isRestored: boolean;
 };
 
-function MoodForm({ phase, initialCell }: MoodFormProps) {
+function MoodForm({ phase, initialCell, isRestored }: MoodFormProps) {
   const router = useRouter();
   const [cell, setCell] = useState<MoodCell | null>(initialCell);
   const [submitted, setSubmitted] = useState(false);
@@ -83,6 +95,19 @@ function MoodForm({ phase, initialCell }: MoodFormProps) {
             {text.description}
           </p>
         </div>
+        {isRestored ? (
+          <div className="flex items-center justify-between gap-3 rounded-[var(--radius-input)] bg-surface-muted px-4 py-2 text-sm text-text-strong">
+            <span className="break-keep">{moodRestoredText.notice}</span>
+            <button
+              type="button"
+              disabled={submitted}
+              onClick={() => clearMood(phase)}
+              className="min-h-11 shrink-0 px-1 font-semibold text-text-strong underline underline-offset-4"
+            >
+              {moodRestoredText.clear}
+            </button>
+          </div>
+        ) : null}
         <MoodGrid selected={cell} onSelect={setCell} disabled={submitted} />
         {text.selectedSummary ? (
           <p

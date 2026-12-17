@@ -404,6 +404,15 @@ export function saveMood(phase: MoodPhase, mood: MoodCheck) {
   );
 }
 
+// 저장된 무드미터 선택만 지운다. 다른 참여자가 이어받을 때 이전 선택이 남지 않게 한다.
+export function clearMood(phase: MoodPhase) {
+  updateSession((session) =>
+    phase === "pre"
+      ? { ...session, preMood: null }
+      : { ...session, postMood: null },
+  );
+}
+
 // ---- 본조사 ----
 
 // 이미지 순서는 한 번만 확정한다. 이미 있으면(새로고침, 뒤로가기) 그대로 둔다.
