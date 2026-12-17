@@ -4,7 +4,6 @@ export const appHeaderText = {
   logoSrc: brandAssets.logoPath,
   wordmark: "Mind Mirror",
   logoAlt: brandAssets.logoAlt,
-  menuLabel: "메뉴 (준비 중)",
 } as const;
 
 export const buttonText = {
