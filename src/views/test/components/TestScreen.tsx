@@ -39,7 +39,7 @@ export default function TestScreen() {
 
   function handleSubmit(input: ImageResponseInput) {
     submitImageResponse(input);
-    if (index + 1 >= order.length) {
+    if (isLast) {
       // 이전 이미지로 돌아갈 수 없도록 히스토리를 남기지 않는다.
       router.replace(routes.done);
     }
