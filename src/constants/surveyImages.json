@@ -72,6 +72,14 @@
     "quadrant": "lowEnergyNegative"
   },
   {
+    "id": "I20",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I21",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
     "id": "I22",
     "quadrant": "lowEnergyNegative"
   },
@@ -153,6 +161,10 @@
   },
   {
     "id": "I44",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I45",
     "quadrant": "lowEnergyPositive"
   },
   {
@@ -414,6 +426,10 @@
   {
     "id": "I114",
     "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I115",
+    "quadrant": "lowEnergyNegative"
   },
   {
     "id": "I116",
@@ -878,6 +894,10 @@
   {
     "id": "I236",
     "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I237",
+    "quadrant": "lowEnergyPositive"
   },
   {
     "id": "I238",
@@ -2273,6 +2293,14 @@
   },
   {
     "id": "I619",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I620",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I621",
     "quadrant": "lowEnergyPositive"
   },
   {

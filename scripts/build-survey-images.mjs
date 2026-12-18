@@ -156,12 +156,34 @@ const extraLabels = [
   { id: "K4", file: "Animal carcass 10.jpeg", quadrant: "highEnergyNegative" },
 ];
 
+// 시트 행(정규화한 Theme)에 쓸 파일을 직접 지정하는 목록. 파일명으로 추정하지 않고 사용자 확정(2026-12-18, #76)만 둔다.
+// ID 와 사분면은 시트 행의 OASIS 번호·라벨을 그대로 쓴다. 지정한 행은 이름 대응 규칙보다 우선한다.
+const fileOverrides = new Map([
+  ["angry pose 1", "Angry pose1_2.jpeg"],
+  ["angry pose 2", "Angry pose2.jpeg"],
+  ["bar 2", "Bar2.jpeg"],
+  ["car 2", "Car 2.jpg_.jpeg"],
+  // 시트 철자는 Picnic, 파일 철자는 Picinc
+  ["picnic 1", "Picinc 1_.jpeg"],
+  ["picnic 2", "Picinc 2_.jpeg"],
+  // Dirt 2.jpg 는 쓰지 않는다.
+  ["dirt 2", "Dirt 2_.jpg"],
+]);
+for (const [key, file] of fileOverrides) {
+  if (!files.includes(file)) {
+    console.error(`지정 파일이 원본 폴더에 없습니다: ${key} -> ${file}`);
+    process.exit(1);
+  }
+}
+
 const included = [];
 const excluded = [];
 const usedFiles = new Set();
 for (const row of sheetRows) {
   const key = normalizeKey(row.theme);
-  const matchedFiles = filesByKey.get(key) ?? [];
+  const matchedFiles = fileOverrides.has(key)
+    ? [fileOverrides.get(key)]
+    : (filesByKey.get(key) ?? []);
   const sameThemeRows = rowsByKey.get(key) ?? [];
   const quadrant = quadrantByLabel[row.quadrantLabel];
   if (row.status === holdStatus) {
