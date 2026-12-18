@@ -69,15 +69,15 @@ export default function TestScreen() {
   }
 
   return (
-    <div className="min-h-dvh bg-surface-muted">
-      <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col gap-3">
-        <div className="rounded-b-3xl bg-surface pagePaddingX pt-[env(safe-area-inset-top)]">
+    <div className="min-h-dvh bg-surface-muted min-[431px]:px-4 min-[431px]:py-6">
+      <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col gap-3 min-[431px]:min-h-0 min-[431px]:rounded-[var(--radius-card)] min-[431px]:border min-[431px]:border-border min-[431px]:p-4 min-[431px]:shadow-[var(--shadow-card)]">
+        <div className="rounded-b-3xl bg-surface pagePaddingX pt-[env(safe-area-inset-top)] min-[431px]:rounded-3xl">
           <AppHeader />
           <div className="pt-3">
             <TestProgress percent={percent} />
           </div>
         </div>
-        <div className="flex-1 rounded-t-3xl bg-surface pagePaddingX pt-6 pb-[env(safe-area-inset-bottom)]">
+        <div className="flex-1 rounded-t-3xl bg-surface pagePaddingX pt-6 pb-[env(safe-area-inset-bottom)] min-[431px]:rounded-3xl min-[431px]:pb-6">
           {currentImageId ? (
             <TestQuestion
               key={currentImageId}
