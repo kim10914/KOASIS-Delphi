@@ -105,7 +105,8 @@ async function uploadOne(name) {
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     const { error } = await client.storage.from(bucket).upload(name, body, {
       contentType: "image/jpeg",
-      cacheControl: "31536000",
+      // 이미지 교체(#76) 가능성이 있어 1일로 둔다.
+      cacheControl: "86400",
       upsert: overwrite,
     });
     if (!error) {

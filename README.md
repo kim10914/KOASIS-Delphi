@@ -47,7 +47,7 @@ src/
 
 ## 이미지
 
-본조사 이미지는 Supabase Storage 공개 버킷 `survey-images` 의 표시용 사본(`<이미지ID>.jpg`)이다. 상세는 `docs/SPEC.md` 3.5.1.
+본조사 이미지는 Supabase Storage 공개 버킷 `survey-images` 의 표시용 사본(`<이미지ID>.jpg`)이다. 상세는 `docs/SPEC.md` 3.5.1. 버킷 이름·확장자·크기 제한은 `src/config/imageStorage.json` 에서만 바꾼다(앱과 스크립트가 함께 읽는다).
 
 ```bash
 # 1. 매니페스트와 표시용 사본 생성 (원본 폴더는 읽기만 한다)

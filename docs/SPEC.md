@@ -65,7 +65,7 @@
 - **사분면별 수**: highEnergyPositive 176, highEnergyNegative 131(시트 127 + 추가 4), lowEnergyPositive 386, lowEnergyNegative 158
 - **이미지 ID**: 시트의 OASIS 번호(`I1`~`I900`)와 추가 라벨의 `K1`~`K4`. 매니페스트 `src/constants/surveyImages.json` 은 `{ id, quadrant }` 목록이며 2026-12-18 에 `scripts/build-survey-images.mjs` 로 생성했다. 라벨을 고치면 이 스크립트를 다시 실행한다
 - **표시용 사본**: 원본(합계 약 928MB)은 저장소와 버킷에 넣지 않고 별도 보관한다. 앱은 긴 변 1080px(작으면 확대하지 않음), JPEG 품질 85, sRGB, EXIF 방향 반영, 메타데이터 제거로 줄인 사본만 쓴다. 비율·색·내용은 바꾸지 않는다(투명 PNG 는 흰 배경에 합성). 사본 851장 합계 약 67MB(원본 19MB 이던 Animal carcass 10 의 사본 K4 는 약 140KB)(Supabase 무료 Storage 1GB 이내)
-- **위치**: Supabase Storage 공개 버킷 `survey-images`, 객체 이름 `<이미지ID>.jpg`. 앱은 `<NEXT_PUBLIC_SUPABASE_URL>/storage/v1/object/public/survey-images/<ID>.jpg` 를 직접 불러온다(정적 export 유지). 버킷 이름과 경로 규칙은 `src/config/supabase.ts`. 로컬에서 Storage 없이 보려면 사본 폴더를 정적 서버로 띄우고 `NEXT_PUBLIC_SURVEY_IMAGE_BASE_URL` 에 그 주소를 넣는다
+- **위치**: Supabase Storage 공개 버킷 `survey-images`, 객체 이름 `<이미지ID>.jpg`. 앱은 `<NEXT_PUBLIC_SUPABASE_URL>/storage/v1/object/public/survey-images/<ID>.jpg` 를 직접 불러온다(정적 export 유지). 버킷 이름·확장자·크기 제한은 `src/config/imageStorage.json` 한 곳이며 앱(`src/config/supabase.ts`)과 build·upload·check 스크립트가 같은 파일을 읽는다(크기 제한은 마이그레이션의 `file_size_limit` 과 같아야 한다). 같은 ID 의 객체를 교체해 올리면 캐시(업로드 시 1일) 때문에 반영이 늦을 수 있다. 로컬에서 Storage 없이 보려면 사본 폴더를 정적 서버로 띄우고 `NEXT_PUBLIC_SURVEY_IMAGE_BASE_URL` 에 그 주소를 넣는다
 - **쓰기 권한**: 버킷은 마이그레이션(`supabase/migrations/20261218000000_survey_images_bucket.sql`)으로 만들고 anon, authenticated 쓰기를 막는다. 업로드는 `scripts/upload-survey-images.mjs` 를 service_role 키로 사람이 실행한다
 - **검사**: `node scripts/check-survey-images.mjs <사본폴더>` 가 매니페스트와 사본 폴더를 대조하고 사분면별 수가 세션당 필요 수(20 / 4 = 5) 이상인지 확인한다
 
