@@ -3386,5 +3386,21 @@
   {
     "id": "I900",
     "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "K1",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "K2",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "K3",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "K4",
+    "quadrant": "highEnergyNegative"
   }
 ]

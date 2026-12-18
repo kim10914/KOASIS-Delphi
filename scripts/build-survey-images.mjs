@@ -147,6 +147,15 @@ for (const row of sheetRows) {
   rowsByKey.set(key, [...(rowsByKey.get(key) ?? []), row]);
 }
 
+// 시트에 없는 이미지의 추가 라벨 목록. 라벨 출처는 시트가 아니라 교수님 결정(2026-12-18, 사용자 전달)이다.
+// OASIS 900장에 없는 이미지라 OASIS 번호(I) 대신 접두사 K 를 쓴다. 시트 CSV 는 수정하지 않는다.
+const extraLabels = [
+  { id: "K1", file: "Animal carcass 7.jpg", quadrant: "highEnergyNegative" },
+  { id: "K2", file: "Animal carcass 8.jpeg", quadrant: "highEnergyNegative" },
+  { id: "K3", file: "Animal carcass 9.png", quadrant: "highEnergyNegative" },
+  { id: "K4", file: "Animal carcass 10.jpeg", quadrant: "highEnergyNegative" },
+];
+
 const included = [];
 const excluded = [];
 const usedFiles = new Set();
@@ -191,6 +200,18 @@ for (const row of sheetRows) {
     included.push({ id: row.id, quadrant, file: matchedFiles[0] });
     usedFiles.add(matchedFiles[0]);
   }
+}
+for (const extra of extraLabels) {
+  if (!files.includes(extra.file)) {
+    console.error(`추가 라벨 파일이 원본 폴더에 없습니다: ${extra.file}`);
+    process.exit(1);
+  }
+  if (usedFiles.has(extra.file)) {
+    console.error(`추가 라벨 파일이 이미 시트 행과 대응합니다: ${extra.file}`);
+    process.exit(1);
+  }
+  included.push(extra);
+  usedFiles.add(extra.file);
 }
 const unlabeledFiles = files.filter((name) => !usedFiles.has(name));
 
@@ -243,8 +264,10 @@ for (const item of included) {
 }
 
 // 매니페스트에는 앱이 쓰는 id, quadrant 만 남긴다. (원본 파일명은 넣지 않는다)
+// I 번호 순, 그 뒤에 K 번호 순
+const sortKey = (id) => (id.startsWith("K") ? 1000 : 0) + Number(id.slice(1));
 const sortedIncluded = [...included].sort(
-  (a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1)),
+  (a, b) => sortKey(a.id) - sortKey(b.id),
 );
 const manifest = sortedIncluded.map(({ id, quadrant }) => ({ id, quadrant }));
 writeFileSync(
