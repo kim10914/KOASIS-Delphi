@@ -93,7 +93,7 @@ declare
 begin
   select valence_first_ms into v1 from public.mm_image_responses
     where session_id = 'cccccccc-cccc-cccc-cccc-cccccccccccc' and order_index = 0;
-  if v1 <> 1500 then
+  if v1 is distinct from 1500 then
     raise exception 'FAIL: retry overwrote first_ms (%)', v1;
   end if;
   raise notice 'PASS: retry keeps first_ms';
