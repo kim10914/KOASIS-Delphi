@@ -70,7 +70,7 @@ export default function TestScreen() {
 
   return (
     <div className="min-h-dvh bg-surface-muted">
-      <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col gap-3">
+      <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col gap-3 min-[431px]:border-x min-[431px]:border-border min-[431px]:shadow-[var(--shadow-card)]">
         <div className="rounded-b-3xl bg-surface pagePaddingX pt-[env(safe-area-inset-top)]">
           <AppHeader />
           <div className="pt-3">
