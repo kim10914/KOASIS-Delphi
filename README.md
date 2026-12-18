@@ -38,8 +38,27 @@ src/
 
 `src/config/survey.ts` 에서 관리한다.
 
-- 세션당 이미지 수: 20장, 랜덤
+- 세션당 이미지 수: 20장, 사분면 균등 (확정)
 - 본조사 UI: Type 2 (캐릭터 아이콘)
+
+`src/config/result.ts` 에서 결과지 설정(이름 포함 여부, 저장 이미지 배율·파일 이름, 중간값 기준, 임시 안내 표시 등)을 관리한다. 결과지 산출 규칙과 문구는 발주처 피드백 전 초안이다(`src/constants/result.ts`).
+
+`src/config/supabase.ts` 에서 Supabase 공개 값과 이미지 버킷(`survey-images`) 설정을 관리한다.
+
+## 이미지
+
+본조사 이미지는 Supabase Storage 공개 버킷 `survey-images` 의 표시용 사본(`<이미지ID>.jpg`)이다. 상세는 `docs/SPEC.md` 3.5.1.
+
+```bash
+# 1. 매니페스트와 표시용 사본 생성 (원본 폴더는 읽기만 한다)
+node scripts/build-survey-images.mjs <라벨CSV> <원본폴더> <사본출력폴더>
+# 2. 매니페스트와 사본 폴더 대조
+node scripts/check-survey-images.mjs <사본출력폴더>
+# 3. 업로드 (service_role 키는 환경 변수로만 전달한다. 저장소와 클라이언트에 넣지 않는다)
+SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/upload-survey-images.mjs <사본출력폴더>
+```
+
+로컬 개발에서 Storage 없이 보려면 사본 폴더를 정적 서버로 띄우고(`npx serve <사본폴더> -p 3137 --cors`) `.env.local` 에 `NEXT_PUBLIC_SURVEY_IMAGE_BASE_URL=http://localhost:3137` 을 넣는다.
 
 ## 코드 컨벤션
 

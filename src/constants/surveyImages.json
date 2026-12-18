@@ -1,42 +1,3390 @@
 [
-  { "id": "placeholder-001", "quadrant": "highEnergyPositive" },
-  { "id": "placeholder-002", "quadrant": "highEnergyNegative" },
-  { "id": "placeholder-003", "quadrant": "lowEnergyPositive" },
-  { "id": "placeholder-004", "quadrant": "lowEnergyNegative" },
-  { "id": "placeholder-005", "quadrant": "highEnergyPositive" },
-  { "id": "placeholder-006", "quadrant": "highEnergyNegative" },
-  { "id": "placeholder-007", "quadrant": "lowEnergyPositive" },
-  { "id": "placeholder-008", "quadrant": "lowEnergyNegative" },
-  { "id": "placeholder-009", "quadrant": "highEnergyPositive" },
-  { "id": "placeholder-010", "quadrant": "highEnergyNegative" },
-  { "id": "placeholder-011", "quadrant": "lowEnergyPositive" },
-  { "id": "placeholder-012", "quadrant": "lowEnergyNegative" },
-  { "id": "placeholder-013", "quadrant": "highEnergyPositive" },
-  { "id": "placeholder-014", "quadrant": "highEnergyNegative" },
-  { "id": "placeholder-015", "quadrant": "lowEnergyPositive" },
-  { "id": "placeholder-016", "quadrant": "lowEnergyNegative" },
-  { "id": "placeholder-017", "quadrant": "highEnergyPositive" },
-  { "id": "placeholder-018", "quadrant": "highEnergyNegative" },
-  { "id": "placeholder-019", "quadrant": "lowEnergyPositive" },
-  { "id": "placeholder-020", "quadrant": "lowEnergyNegative" },
-  { "id": "placeholder-021", "quadrant": "highEnergyPositive" },
-  { "id": "placeholder-022", "quadrant": "highEnergyNegative" },
-  { "id": "placeholder-023", "quadrant": "lowEnergyPositive" },
-  { "id": "placeholder-024", "quadrant": "lowEnergyNegative" },
-  { "id": "placeholder-025", "quadrant": "highEnergyPositive" },
-  { "id": "placeholder-026", "quadrant": "highEnergyNegative" },
-  { "id": "placeholder-027", "quadrant": "lowEnergyPositive" },
-  { "id": "placeholder-028", "quadrant": "lowEnergyNegative" },
-  { "id": "placeholder-029", "quadrant": "highEnergyPositive" },
-  { "id": "placeholder-030", "quadrant": "highEnergyNegative" },
-  { "id": "placeholder-031", "quadrant": "lowEnergyPositive" },
-  { "id": "placeholder-032", "quadrant": "lowEnergyNegative" },
-  { "id": "placeholder-033", "quadrant": "highEnergyPositive" },
-  { "id": "placeholder-034", "quadrant": "highEnergyNegative" },
-  { "id": "placeholder-035", "quadrant": "lowEnergyPositive" },
-  { "id": "placeholder-036", "quadrant": "lowEnergyNegative" },
-  { "id": "placeholder-037", "quadrant": "highEnergyPositive" },
-  { "id": "placeholder-038", "quadrant": "highEnergyNegative" },
-  { "id": "placeholder-039", "quadrant": "lowEnergyPositive" },
-  { "id": "placeholder-040", "quadrant": "lowEnergyNegative" }
+  {
+    "id": "I1",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I2",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I3",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I4",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I5",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I6",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I7",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I9",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I10",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I11",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I12",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I13",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I14",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I15",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I16",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I17",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I18",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I19",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I22",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I23",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I26",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I27",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I28",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I29",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I30",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I31",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I32",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I33",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I34",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I35",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I36",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I37",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I38",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I39",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I40",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I41",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I42",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I43",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I44",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I47",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I48",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I49",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I50",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I51",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I52",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I53",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I54",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I55",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I59",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I60",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I61",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I62",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I63",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I64",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I65",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I66",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I67",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I68",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I69",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I70",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I71",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I72",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I73",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I74",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I75",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I76",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I77",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I78",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I79",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I80",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I81",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I82",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I83",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I84",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I85",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I86",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I87",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I88",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I89",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I90",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I91",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I92",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I93",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I94",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I95",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I96",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I97",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I98",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I99",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I100",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I101",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I102",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I103",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I104",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I105",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I106",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I107",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I108",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I109",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I110",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I111",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I112",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I113",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I114",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I116",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I117",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I118",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I119",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I120",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I121",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I122",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I123",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I124",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I125",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I126",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I127",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I128",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I129",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I130",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I131",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I132",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I133",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I134",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I135",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I136",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I137",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I138",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I139",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I140",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I141",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I142",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I143",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I144",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I145",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I146",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I147",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I148",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I149",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I151",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I152",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I153",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I154",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I155",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I156",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I157",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I158",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I159",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I160",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I161",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I162",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I163",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I164",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I165",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I166",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I167",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I168",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I169",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I170",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I171",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I172",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I173",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I174",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I175",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I176",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I177",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I178",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I179",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I180",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I181",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I182",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I183",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I184",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I185",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I186",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I187",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I188",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I189",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I190",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I191",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I192",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I193",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I194",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I195",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I196",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I197",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I198",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I199",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I200",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I201",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I202",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I203",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I204",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I205",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I206",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I207",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I211",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I212",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I213",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I214",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I215",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I216",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I217",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I218",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I219",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I220",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I221",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I222",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I223",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I225",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I226",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I227",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I228",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I229",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I230",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I231",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I232",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I233",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I234",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I235",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I236",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I238",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I239",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I240",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I241",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I242",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I243",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I244",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I245",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I246",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I247",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I248",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I249",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I250",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I251",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I252",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I253",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I254",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I255",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I256",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I257",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I258",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I259",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I260",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I261",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I262",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I263",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I264",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I265",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I266",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I267",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I268",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I269",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I270",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I271",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I272",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I273",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I274",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I275",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I276",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I277",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I278",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I279",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I280",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I281",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I282",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I283",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I284",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I285",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I286",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I288",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I289",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I290",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I291",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I292",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I293",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I294",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I295",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I296",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I297",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I298",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I299",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I300",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I301",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I302",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I303",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I304",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I305",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I306",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I307",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I308",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I309",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I310",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I311",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I312",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I313",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I314",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I315",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I316",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I317",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I318",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I319",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I320",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I321",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I322",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I323",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I324",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I325",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I326",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I327",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I329",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I330",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I331",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I332",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I333",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I334",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I335",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I336",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I337",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I338",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I339",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I340",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I341",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I342",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I344",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I345",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I346",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I347",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I348",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I349",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I350",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I351",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I352",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I353",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I354",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I355",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I356",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I357",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I358",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I359",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I360",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I361",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I362",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I363",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I364",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I365",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I366",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I367",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I368",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I369",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I371",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I372",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I373",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I374",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I375",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I376",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I377",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I378",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I379",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I380",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I381",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I382",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I383",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I384",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I385",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I386",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I387",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I388",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I389",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I390",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I391",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I392",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I393",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I394",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I395",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I396",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I397",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I398",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I399",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I400",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I401",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I402",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I403",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I404",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I405",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I406",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I407",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I408",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I409",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I410",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I411",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I412",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I413",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I414",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I415",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I416",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I417",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I418",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I419",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I420",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I421",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I422",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I423",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I424",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I425",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I426",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I427",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I428",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I429",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I430",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I431",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I432",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I433",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I434",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I435",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I436",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I437",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I438",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I439",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I441",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I442",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I443",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I444",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I445",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I446",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I447",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I448",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I449",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I450",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I451",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I452",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I453",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I454",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I455",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I456",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I457",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I458",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I459",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I460",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I461",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I462",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I463",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I464",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I465",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I466",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I467",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I468",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I469",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I470",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I471",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I472",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I473",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I474",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I475",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I476",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I477",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I478",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I479",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I480",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I481",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I482",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I483",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I484",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I485",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I486",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I487",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I488",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I489",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I490",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I491",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I492",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I493",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I494",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I495",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I496",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I497",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I498",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I499",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I500",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I501",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I502",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I503",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I504",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I505",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I506",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I507",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I508",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I509",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I510",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I511",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I512",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I513",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I514",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I515",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I516",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I517",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I519",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I520",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I521",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I522",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I523",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I524",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I525",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I526",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I527",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I528",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I529",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I530",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I533",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I534",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I535",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I536",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I538",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I539",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I541",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I542",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I543",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I544",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I545",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I546",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I548",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I551",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I552",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I553",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I554",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I555",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I556",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I557",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I558",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I560",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I562",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I563",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I564",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I569",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I570",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I574",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I586",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I587",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I588",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I589",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I590",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I591",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I592",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I593",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I594",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I595",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I596",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I597",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I598",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I599",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I600",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I601",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I602",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I603",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I604",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I605",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I606",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I607",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I608",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I609",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I610",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I611",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I612",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I613",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I614",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I615",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I616",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I617",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I618",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I619",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I622",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I623",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I624",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I625",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I626",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I627",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I628",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I629",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I630",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I631",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I632",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I633",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I634",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I635",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I636",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I637",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I638",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I639",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I640",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I641",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I642",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I643",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I644",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I645",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I646",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I647",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I648",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I649",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I650",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I651",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I652",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I653",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I654",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I655",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I656",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I657",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I658",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I659",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I660",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I661",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I662",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I663",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I664",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I665",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I666",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I667",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I668",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I669",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I670",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I671",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I672",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I673",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I674",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I675",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I676",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I677",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I678",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I679",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I680",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I681",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I682",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I683",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I684",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I685",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I686",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I687",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I688",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I689",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I690",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I691",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I692",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I693",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I694",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I695",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I696",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I697",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I698",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I699",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I700",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I701",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I702",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I703",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I704",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I705",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I706",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I707",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I708",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I709",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I710",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I712",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I713",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I714",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I715",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I716",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I717",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I718",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I719",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I720",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I721",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I722",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I723",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I724",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I725",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I726",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I727",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I728",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I729",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I730",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I731",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I732",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I733",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I734",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I735",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I736",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I737",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I738",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I739",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I740",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I741",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I742",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I743",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I744",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I745",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I746",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I747",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I748",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I749",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I750",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I751",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I752",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I753",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I754",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I755",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I756",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I757",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I758",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I759",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I760",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I761",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I762",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I763",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I764",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I765",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I766",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I767",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I768",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I769",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I770",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I771",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I772",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I773",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I774",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I775",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I776",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I777",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I778",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I779",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I780",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I781",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I782",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I783",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I784",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I785",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I786",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I787",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I788",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I789",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I790",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I791",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I792",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I793",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I794",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I795",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I796",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I797",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I798",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I799",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I800",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I801",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I802",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I803",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I804",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I805",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I806",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I807",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I808",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I809",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I810",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I811",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I812",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I813",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I814",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I815",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I816",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I817",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I818",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I819",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I820",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I821",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I822",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I823",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I824",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I825",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I826",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I827",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I828",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I829",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I830",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I831",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I832",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I833",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I834",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I835",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I836",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I837",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I838",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I839",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I840",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I841",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I842",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I843",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I844",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I845",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I846",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I847",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I848",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I849",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I850",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I851",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I852",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I853",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I854",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I855",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I856",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I857",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I858",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I859",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I860",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I861",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I862",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I863",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I864",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I865",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I866",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I867",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I868",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I869",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I870",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I871",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I872",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I873",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I874",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I875",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I876",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I877",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I878",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I879",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I880",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I881",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I882",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I883",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I884",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I885",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I886",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I887",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I888",
+    "quadrant": "highEnergyPositive"
+  },
+  {
+    "id": "I889",
+    "quadrant": "highEnergyNegative"
+  },
+  {
+    "id": "I890",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I891",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I892",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I893",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I894",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I895",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I896",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I897",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I898",
+    "quadrant": "lowEnergyPositive"
+  },
+  {
+    "id": "I899",
+    "quadrant": "lowEnergyNegative"
+  },
+  {
+    "id": "I900",
+    "quadrant": "lowEnergyPositive"
+  }
 ]

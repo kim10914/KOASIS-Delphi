@@ -1,0 +1,260 @@
+// 라벨 시트(CSV)와 원본 이미지 폴더를 대조해 이미지 매니페스트와 표시용 사본을 만든다. (#36)
+// 사용법:
+//   node scripts/build-survey-images.mjs <라벨CSV> <원본폴더> <출력폴더> [--manifest <경로>] [--dry-run]
+//   --manifest: 매니페스트 출력 경로 (기본 src/constants/surveyImages.json)
+//   --dry-run : 대조 결과만 출력하고 파일을 쓰지 않는다
+// 원본 폴더는 읽기만 한다. 표시용 사본은 <출력폴더>/<이미지ID>.jpg 로 저장하며 저장소에 커밋하지 않는다.
+// 사본 규칙: 긴 변 1080px(작으면 확대하지 않음), JPEG 품질 85, sRGB, EXIF 방향 반영, 메타데이터 제거.
+// 필요 패키지: sharp (next 와 함께 설치되어 있다)
+import {
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import { extname, join, resolve } from "node:path";
+
+const quadrantByLabel = {
+  "긍정 - 고각성": "highEnergyPositive",
+  "부정 - 고각성": "highEnergyNegative",
+  "긍정 - 저각성": "lowEnergyPositive",
+  "부정 - 저각성": "lowEnergyNegative",
+};
+const holdStatus = "보류";
+// 명시적 제외 목록(정규화한 Theme). #76 확인 결과에 따라 나중에 비울 수 있도록 한 곳에 둔다.
+// 제외 사유: 시트 한 행에 파일이 둘이라 최종본을 알 수 없다(#76).
+//   Dessert 7: "Dessert 7.jpg", "Dessert 7 (1).jpg"
+//   Flood 3: "Flood 3_.PNG", "Flood 3_(1).png"
+const excludedThemeKeys = new Map([
+  ["dessert 7", "파일 둘, 최종본 불명 (#76)"],
+  ["flood 3", "파일 둘, 최종본 불명 (#76)"],
+]);
+const imageExtensions = [".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif"];
+const longSide = 1080;
+const jpegQuality = 85;
+
+const args = process.argv.slice(2);
+const positional = [];
+let manifestPath = "src/constants/surveyImages.json";
+let dryRun = false;
+for (let index = 0; index < args.length; index += 1) {
+  if (args[index] === "--manifest") {
+    manifestPath = args[index + 1];
+    index += 1;
+  } else if (args[index] === "--dry-run") {
+    dryRun = true;
+  } else {
+    positional.push(args[index]);
+  }
+}
+if (positional.length < 3) {
+  console.error(
+    "사용법: node scripts/build-survey-images.mjs <라벨CSV> <원본폴더> <출력폴더> [--manifest <경로>] [--dry-run]",
+  );
+  process.exit(1);
+}
+const [csvPath, sourceDir, outputDir] = positional.map((value) =>
+  resolve(value),
+);
+
+// 따옴표 안의 쉼표·줄바꿈을 처리하는 CSV 파서
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let inQuotes = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (inQuotes) {
+      if (char === '"' && text[index + 1] === '"') {
+        cell += '"';
+        index += 1;
+      } else if (char === '"') {
+        inQuotes = false;
+      } else {
+        cell += char;
+      }
+    } else if (char === '"') {
+      inQuotes = true;
+    } else if (char === ",") {
+      row.push(cell);
+      cell = "";
+    } else if (char === "\n" || char === "\r") {
+      if (char === "\r" && text[index + 1] === "\n") {
+        index += 1;
+      }
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = "";
+    } else {
+      cell += char;
+    }
+  }
+  if (cell !== "" || row.length > 0) {
+    row.push(cell);
+    rows.push(row);
+  }
+  return rows;
+}
+
+// Theme 과 파일명을 비교하는 키: 확장자 제거, 끝의 _ 제거, 공백 정규화, 대소문자 무시
+function normalizeKey(value) {
+  return value
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/_+$/, "")
+    .trim()
+    .toLowerCase();
+}
+
+function stripExtension(fileName) {
+  return fileName.slice(0, fileName.length - extname(fileName).length);
+}
+
+const csvRows = parseCsv(readFileSync(csvPath, "utf8").replace(/^﻿/, ""));
+// 1~2행은 제목과 헤더다. 열: 번호, 순번, Theme, ..., 상태(12번째), 정서가/각성도(13번째)
+const sheetRows = csvRows
+  .slice(2)
+  .filter((cells) => /^I\d+$/.test((cells[0] ?? "").trim()))
+  .map((cells) => ({
+    id: cells[0].trim(),
+    theme: (cells[2] ?? "").trim(),
+    status: (cells[11] ?? "").trim(),
+    quadrantLabel: (cells[12] ?? "").trim(),
+  }));
+
+const files = readdirSync(sourceDir, { withFileTypes: true })
+  .filter(
+    (entry) =>
+      entry.isFile() &&
+      imageExtensions.includes(extname(entry.name).toLowerCase()),
+  )
+  .map((entry) => entry.name);
+
+const filesByKey = new Map();
+for (const name of files) {
+  const key = normalizeKey(stripExtension(name));
+  filesByKey.set(key, [...(filesByKey.get(key) ?? []), name]);
+}
+const rowsByKey = new Map();
+for (const row of sheetRows) {
+  const key = normalizeKey(row.theme);
+  rowsByKey.set(key, [...(rowsByKey.get(key) ?? []), row]);
+}
+
+const included = [];
+const excluded = [];
+const usedFiles = new Set();
+for (const row of sheetRows) {
+  const key = normalizeKey(row.theme);
+  const matchedFiles = filesByKey.get(key) ?? [];
+  const sameThemeRows = rowsByKey.get(key) ?? [];
+  const quadrant = quadrantByLabel[row.quadrantLabel];
+  if (row.status === holdStatus) {
+    excluded.push({ id: row.id, theme: row.theme, reason: "시트 상태 보류" });
+  } else if (excludedThemeKeys.has(key)) {
+    excluded.push({
+      id: row.id,
+      theme: row.theme,
+      reason: `명시적 제외 목록: ${excludedThemeKeys.get(key)}`,
+    });
+  } else if (!quadrant) {
+    excluded.push({
+      id: row.id,
+      theme: row.theme,
+      reason: `사분면 라벨 없음 (${row.quadrantLabel || "빈 값"})`,
+    });
+  } else if (sameThemeRows.length > 1) {
+    excluded.push({
+      id: row.id,
+      theme: row.theme,
+      reason: "시트에 같은 Theme 행이 둘 이상",
+    });
+  } else if (matchedFiles.length === 0) {
+    excluded.push({
+      id: row.id,
+      theme: row.theme,
+      reason: "대응하는 파일 없음",
+    });
+  } else if (matchedFiles.length > 1) {
+    excluded.push({
+      id: row.id,
+      theme: row.theme,
+      reason: `파일 ${matchedFiles.length}개 대응 (${matchedFiles.join(", ")})`,
+    });
+  } else {
+    included.push({ id: row.id, quadrant, file: matchedFiles[0] });
+    usedFiles.add(matchedFiles[0]);
+  }
+}
+const unlabeledFiles = files.filter((name) => !usedFiles.has(name));
+
+const counts = {};
+for (const item of included) {
+  counts[item.quadrant] = (counts[item.quadrant] ?? 0) + 1;
+}
+console.log(`시트 행 ${sheetRows.length}개, 원본 파일 ${files.length}개`);
+console.log(
+  `포함 ${included.length}장, 시트 행 제외 ${excluded.length}건, 사용되지 않은 파일 ${unlabeledFiles.length}개`,
+);
+console.log(
+  `사분면별: ${Object.entries(counts)
+    .map(([quadrant, count]) => `${quadrant}=${count}`)
+    .join(", ")}`,
+);
+console.log("\n[제외된 시트 행]");
+excluded.forEach((item) =>
+  console.log(`- ${item.id} ${item.theme}: ${item.reason}`),
+);
+console.log("\n[사용되지 않은 원본 파일]");
+unlabeledFiles.forEach((name) => console.log(`- ${name}`));
+
+if (dryRun) {
+  console.log("\n--dry-run: 파일을 쓰지 않았습니다.");
+  process.exit(0);
+}
+
+const { default: sharp } = await import("sharp");
+mkdirSync(outputDir, { recursive: true });
+
+const sizes = [];
+for (const item of included) {
+  const outputPath = join(outputDir, `${item.id}.jpg`);
+  await sharp(join(sourceDir, item.file))
+    // EXIF 방향을 픽셀에 반영한다. (메타데이터는 기본 동작대로 출력에서 제거된다)
+    .rotate()
+    .resize({
+      width: longSide,
+      height: longSide,
+      fit: "inside",
+      withoutEnlargement: true,
+    })
+    // 투명 영역이 있는 PNG 등은 흰 배경에 합성한다.
+    .flatten({ background: "#ffffff" })
+    .toColorspace("srgb")
+    .jpeg({ quality: jpegQuality, mozjpeg: true })
+    .toFile(outputPath);
+  sizes.push(statSync(outputPath).size);
+}
+
+// 매니페스트에는 앱이 쓰는 id, quadrant 만 남긴다. (원본 파일명은 넣지 않는다)
+const sortedIncluded = [...included].sort(
+  (a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1)),
+);
+const manifest = sortedIncluded.map(({ id, quadrant }) => ({ id, quadrant }));
+writeFileSync(
+  resolve(manifestPath),
+  `${JSON.stringify(manifest, null, 2)}\n`,
+  "utf8",
+);
+
+sizes.sort((a, b) => a - b);
+const total = sizes.reduce((sum, value) => sum + value, 0);
+const mb = (value) => `${(value / 1024 / 1024).toFixed(2)}MB`;
+console.log(`\n표시용 사본 ${sizes.length}장 -> ${outputDir}`);
+console.log(
+  `총 ${mb(total)}, 평균 ${mb(total / sizes.length)}, 중간값 ${mb(sizes[Math.floor(sizes.length / 2)])}, 최대 ${mb(sizes[sizes.length - 1])}`,
+);
+console.log(`매니페스트 -> ${resolve(manifestPath)}`);
