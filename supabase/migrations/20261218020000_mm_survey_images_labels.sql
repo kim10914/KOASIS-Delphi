@@ -20,7 +20,7 @@ alter table public.mm_survey_images enable row level security;
 -- 대시보드(postgres)·service_role 전용. 클라이언트 역할에는 조회·쓰기 모두 막는다.
 revoke all on public.mm_survey_images from public, anon, authenticated;
 
--- 총 858장 (과거 세션 조인 보존을 위해 기존 행은 삭제하지 않고 갱신만 한다).
+-- 총 863장 (과거 세션 조인 보존을 위해 기존 행은 삭제하지 않고 갱신만 한다).
 insert into public.mm_survey_images (image_id, quadrant) values
   ('I1', 'lowEnergyPositive'),
   ('I2', 'lowEnergyPositive'),
@@ -29,6 +29,7 @@ insert into public.mm_survey_images (image_id, quadrant) values
   ('I5', 'lowEnergyPositive'),
   ('I6', 'lowEnergyPositive'),
   ('I7', 'lowEnergyPositive'),
+  ('I8', 'lowEnergyPositive'),
   ('I9', 'lowEnergyPositive'),
   ('I10', 'lowEnergyPositive'),
   ('I11', 'lowEnergyPositive'),
@@ -44,6 +45,7 @@ insert into public.mm_survey_images (image_id, quadrant) values
   ('I21', 'lowEnergyNegative'),
   ('I22', 'lowEnergyNegative'),
   ('I23', 'highEnergyNegative'),
+  ('I24', 'highEnergyNegative'),
   ('I26', 'highEnergyNegative'),
   ('I27', 'highEnergyNegative'),
   ('I28', 'lowEnergyPositive'),
@@ -234,6 +236,7 @@ insert into public.mm_survey_images (image_id, quadrant) values
   ('I221', 'lowEnergyPositive'),
   ('I222', 'lowEnergyPositive'),
   ('I223', 'lowEnergyPositive'),
+  ('I224', 'lowEnergyPositive'),
   ('I225', 'lowEnergyPositive'),
   ('I226', 'highEnergyNegative'),
   ('I227', 'highEnergyNegative'),
@@ -336,6 +339,7 @@ insert into public.mm_survey_images (image_id, quadrant) values
   ('I325', 'highEnergyPositive'),
   ('I326', 'highEnergyNegative'),
   ('I327', 'highEnergyNegative'),
+  ('I328', 'highEnergyNegative'),
   ('I329', 'lowEnergyPositive'),
   ('I330', 'lowEnergyPositive'),
   ('I331', 'lowEnergyPositive'),
@@ -350,6 +354,7 @@ insert into public.mm_survey_images (image_id, quadrant) values
   ('I340', 'highEnergyPositive'),
   ('I341', 'highEnergyNegative'),
   ('I342', 'lowEnergyNegative'),
+  ('I343', 'highEnergyNegative'),
   ('I344', 'lowEnergyPositive'),
   ('I345', 'lowEnergyPositive'),
   ('I346', 'lowEnergyPositive'),

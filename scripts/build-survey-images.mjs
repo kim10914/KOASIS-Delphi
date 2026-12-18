@@ -22,14 +22,8 @@ const quadrantByLabel = {
   "부정 - 저각성": "lowEnergyNegative",
 };
 const holdStatus = "보류";
-// 명시적 제외 목록(정규화한 Theme). #76 확인 결과에 따라 나중에 비울 수 있도록 한 곳에 둔다.
-// 제외 사유: 시트 한 행에 파일이 둘이라 최종본을 알 수 없다(#76).
-//   Dessert 7: "Dessert 7.jpg", "Dessert 7 (1).jpg"
-//   Flood 3: "Flood 3_.PNG", "Flood 3_(1).png"
-const excludedThemeKeys = new Map([
-  ["dessert 7", "파일 둘, 최종본 불명 (#76)"],
-  ["flood 3", "파일 둘, 최종본 불명 (#76)"],
-]);
+// 명시적 제외 목록(정규화한 Theme). #76 보류 항목이 모두 확정되어 현재는 비어 있다.
+const excludedThemeKeys = new Map();
 const imageExtensions = [".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif"];
 const { extension } = JSON.parse(
   readFileSync(resolve("src/config/imageStorage.json"), "utf8"),
@@ -168,6 +162,12 @@ const fileOverrides = new Map([
   ["picnic 2", "Picinc 2_.jpeg"],
   // Dirt 2.jpg 는 쓰지 않는다.
   ["dirt 2", "Dirt 2_.jpg"],
+  // 중복 파일 5건 최종본 확정 (2026-12-18, #76: jpg 우선, (1) 있으면 원본)
+  ["alcohol 5", "Alcohol 5.jpg"],
+  ["animal carcass 3", "Animal carcass 3.jpg"],
+  ["fire 11", "Fire 11.jpg"],
+  ["dessert 7", "Dessert 7.jpg"],
+  ["flood 3", "Flood 3_.PNG"],
 ]);
 for (const [key, file] of fileOverrides) {
   if (!files.includes(file)) {

@@ -4,7 +4,7 @@
 
 reset role;
 
--- 1) 이미지 라벨 표 적재 확인 (858장 + 대표 ID)
+-- 1) 이미지 라벨 표 적재 확인 (863장 + 대표 ID)
 do $$
 declare
   v_count int;
@@ -12,15 +12,15 @@ declare
   v_qk1 text;
 begin
   select count(*) into v_count from public.mm_survey_images;
-  if v_count <> 858 then
-    raise exception 'FAIL: mm_survey_images should have 858 rows, got %', v_count;
+  if v_count <> 863 then
+    raise exception 'FAIL: mm_survey_images should have 863 rows, got %', v_count;
   end if;
   select quadrant into v_q1 from public.mm_survey_images where image_id = 'I1';
   select quadrant into v_qk1 from public.mm_survey_images where image_id = 'K1';
   if v_q1 is distinct from 'lowEnergyPositive' or v_qk1 is distinct from 'highEnergyNegative' then
     raise exception 'FAIL: unexpected quadrants (I1=%, K1=%)', v_q1, v_qk1;
   end if;
-  raise notice 'PASS: mm_survey_images loaded 858 rows';
+  raise notice 'PASS: mm_survey_images loaded 863 rows';
 end $$;
 
 -- 2) 뷰에 개인 식별 열(participant_name, birth_date, owner_id)이 없는지 확인
