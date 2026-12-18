@@ -96,8 +96,8 @@ export default function ResultScreen() {
   }
 
   return (
-    <main className="pageContainer bg-surface-muted! px-0! pt-[env(safe-area-inset-top)]">
-      <div className="bg-surface pagePaddingX">
+    <main className="pageContainer bg-surface-muted! px-0! pt-[env(safe-area-inset-top)] min-[431px]:pt-6">
+      <div className="bg-surface pagePaddingX min-[431px]:rounded-t-[var(--radius-card)]">
         <AppHeader />
       </div>
       <div ref={captureRef} className="flex flex-col gap-4 bg-surface-muted">

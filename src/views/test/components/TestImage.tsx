@@ -60,23 +60,23 @@ export default function TestImage({
   const canRetry = attempt < imageMaxRetries;
 
   return (
-    // 최종 이미지 비율은 미확정이다(#36). 비율을 가정하지 않도록 상자 높이를 뷰포트 비율(30svh)로 두고 폭은 콘텐츠 폭으로 두며,
-    // 이미지는 상자 안에서 잘리지 않게 전체를 보인다. 남는 공간은 배경색으로 채운다.
+    // 가로형·세로형 이미지가 섞여 있으므로 상자 높이를 뷰포트 비율(30svh)로 고정해 아래 척도와 버튼 위치가 흔들리지 않게 한다.
     // 하한 200px 은 가로 모드(약 844x390)에서 사진이 너무 작아지는 것을, 상한 360px 은 큰 화면에서 과하게 커지는 것을 막는다.
-    // svh 는 주소창이 접히고 펼쳐져도 값이 변하지 않아 아래 척도와 버튼 위치가 흔들리지 않는다.
+    // svh 는 주소창이 접히고 펼쳐져도 값이 변하지 않는다. 회색 배경은 로딩·오류 상태에만 보여 사진이 팔레트 위에 놓인 듯 보이지 않게 한다.
     <div
       aria-busy={state === "loading"}
-      className="relative h-[clamp(200px,30svh,360px)] w-full overflow-hidden rounded-2xl bg-surface-muted"
+      className={`relative flex h-[clamp(200px,30svh,360px)] w-full items-center justify-center overflow-hidden rounded-2xl ${state === "loaded" ? "bg-transparent" : "bg-surface-muted"}`}
     >
       {state !== "error" ? (
         <Image
           key={attempt}
           src={getImageSrc(imageId)}
           alt={testText.imageAlt}
-          fill
+          width={0}
+          height={0}
           unoptimized
           sizes="430px"
-          className={`object-contain ${state === "loaded" ? "opacity-100" : "opacity-0"}`}
+          className={`h-auto max-h-full w-auto max-w-full rounded-2xl object-contain ${state === "loaded" ? "opacity-100" : "opacity-0"}`}
           onLoad={handleLoad}
           onError={() => setState("error")}
         />
