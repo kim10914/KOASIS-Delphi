@@ -144,6 +144,17 @@ mm_image_responses
 - 클라이언트에서 UPDATE, DELETE는 허용하지 않는다 (연구 데이터 보존)
 - 임시로 Supabase 없이 개발할 수 있도록 저장 계층을 `src/lib/storage`의 인터페이스로 분리하고 로컬(메모리) 구현을 먼저 둔다
 
+### 5.1 연구용 데이터 조회 뷰와 CSV 내보내기 (#82)
+
+응답은 제출 즉시 DB에 누적되므로 매번 내보낼 필요 없이 대시보드에서 언제든 최신 상태를 조회할 수 있다. 연구용 분석·전달·백업을 위해 아래 표와 뷰를 제공한다.
+
+- `mm_survey_images`: `src/constants/surveyImages.json`에서 스크립트(`scripts/generate-image-labels-migration.mjs`)로 생성한 이미지 ID·사분면 라벨 표
+- `mm_research_participants`: 참여자(세션) 단위 뷰(가명 ID `P0001`-, 사전·사후 무드미터, 성별, 연령대, 동의 버전; 이름·정확한 생년월일 제외)
+- `mm_research_trials`: 시행(trial) 단위 long-format 뷰(가명 ID, 시행 순서 1부터, 이미지 ID, 사분면, 기분·각성, 건너뜀 여부, 응답 시간·척도별 첫 선택 시간)
+- 권한: `mm_survey_images`와 두 뷰는 모두 `anon`·`authenticated` 접근을 차단해 Supabase 대시보드와 `service_role`에서만 조회한다
+- 상세 열 정의·단위·측정 기준(각성 방향 `8 - 화면 단계`, 응답 시간 기준, 임시 비식별 기준)은 `docs/research-codebook.md`를 따른다
+- **조회·내보내기 방법**: Supabase 대시보드 **Table Editor**에서 `mm_research_participants` 또는 `mm_research_trials` 뷰를 열어 필터·정렬하거나 우측 상단 Export(CSV)로 내려받는다. 무료 플랜은 자동 백업 내려받기를 지원하지 않으므로, 참여자 모집 시작 후에는 주기적으로(예: 주 1회) 두 뷰를 CSV로 받아 별도 보관하길 권장한다
+
 ## 6. 백엔드와 배포 (결정 대기)
 
 - 이미 Supabase 무료 프로젝트 2개가 있다. 무료 플랜은 활성 프로젝트 수가 제한되므로 새로 만들 수 없을 가능성이 높다 (대시보드에서 확인)
