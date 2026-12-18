@@ -58,7 +58,7 @@ export default function Modal({ open, title, onClose, children }: ModalProps) {
         onCloseRef.current();
       }}
       onClick={handleBackdropClick}
-      className="bg-surface text-text-strong fixed inset-0 mx-auto mt-auto mb-0 w-full max-w-[430px] rounded-t-[var(--radius-card)] border-0 p-0 shadow-[var(--shadow-card)] outline-none backdrop:bg-black/50"
+      className="bg-surface text-text-strong fixed inset-0 mx-auto mt-auto mb-0 max-h-dvh w-full max-w-[430px] overflow-y-auto rounded-t-[var(--radius-card)] border-0 p-0 shadow-[var(--shadow-card)] outline-none backdrop:bg-black/50"
     >
       <div className="px-5 pt-7 pb-[max(24px,env(safe-area-inset-bottom))]">
         <h2 id={titleId} className="text-xl leading-snug font-semibold">

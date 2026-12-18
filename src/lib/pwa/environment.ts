@@ -1,4 +1,4 @@
-import { pwaConfig } from "@/constants/pwaInstall";
+import { pwaConfig, type InAppBrowserKind } from "@/constants/pwaInstall";
 
 type StandaloneNavigator = Navigator & { standalone?: boolean };
 
@@ -20,4 +20,16 @@ export function isStandalone(): boolean {
     window.matchMedia(pwaConfig.standaloneMediaQuery).matches ||
     (navigator as StandaloneNavigator).standalone === true
   );
+}
+
+export function isAndroid(): boolean {
+  return pwaConfig.androidUserAgentPattern.test(navigator.userAgent);
+}
+
+// 카카오톡·인스타그램 등 앱 내장 웹뷰이면 종류를, 아니면 null 을 돌려준다.
+export function detectInAppBrowser(): InAppBrowserKind | null {
+  const match = pwaConfig.inAppBrowserPatterns.find(([, pattern]) =>
+    pattern.test(navigator.userAgent),
+  );
+  return match ? match[0] : null;
 }
