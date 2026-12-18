@@ -41,7 +41,10 @@ export default function TestQuestion({
 
   // 척도를 처음 고른 순간의 누적 표시 시간을 기록한다. 이미 기록된 값은 유지된다.
   function handleScaleChange(kind: "valence" | "arousal", value: ScaleValue) {
-    recordFirstChoiceMs(kind, peek());
+    // 사진이 보이기 전에 고른 선택은 시간 기준이 없으므로 첫 선택 시간을 남기지 않는다.
+    if (displayed) {
+      recordFirstChoiceMs(kind, peek());
+    }
     if (kind === "valence") {
       setValence(value);
     } else {

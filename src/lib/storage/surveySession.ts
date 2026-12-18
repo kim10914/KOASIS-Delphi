@@ -19,6 +19,9 @@ const sessionKey = "mindMirror.session";
 // 세션 저장 형식 버전. 2부터 arousal 저장값이 OASIS 방향이다.
 const sessionSchemaVersion = 2;
 
+// DB 제약(mm_image_responses_first_ms_check)과 같은 상한(1시간)
+const maxFirstChoiceMs = 3_600_000;
+
 const resultKey = "mindMirror.result";
 
 const participantFields: (keyof Participant)[] = [
@@ -180,12 +183,21 @@ function isScaleOrSkipped(value: Record<string, unknown>) {
 }
 
 // 이전 형식 저장값에는 첫 선택 시간이 없으므로 없음(undefined)도 허용한다.
+function isFirstChoiceMs(value: unknown): value is number {
+  return (
+    typeof value === "number" &&
+    Number.isInteger(value) &&
+    value >= 0 &&
+    value <= maxFirstChoiceMs
+  );
+}
+
 function isOptionalElapsedMs(value: unknown) {
-  return value === undefined || value === null || isNonNegativeNumber(value);
+  return value === undefined || value === null || isFirstChoiceMs(value);
 }
 
 function parseElapsedMs(value: unknown) {
-  return isNonNegativeNumber(value) ? value : null;
+  return isFirstChoiceMs(value) ? value : null;
 }
 
 function isImageResponse(value: unknown): value is ImageResponse {
@@ -497,7 +509,7 @@ export function submitImageResponse(input: ImageResponseInput) {
     const firstMs = (value: number | null | undefined) =>
       input.skipped || value === null || value === undefined
         ? null
-        : Math.min(value, responseMs);
+        : Math.min(value, responseMs, maxFirstChoiceMs);
     return {
       ...session,
       responses: [
@@ -531,7 +543,10 @@ export function recordFirstChoiceMs(
     kind === "valence" ? "currentValenceFirstMs" : "currentArousalFirstMs";
   updateSession((session) =>
     session[key] === null || session[key] === undefined
-      ? { ...session, [key]: Math.max(0, Math.round(elapsedMs)) }
+      ? {
+          ...session,
+          [key]: Math.min(Math.max(0, Math.round(elapsedMs)), maxFirstChoiceMs),
+        }
       : session,
   );
 }
