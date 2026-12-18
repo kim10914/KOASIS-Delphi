@@ -75,7 +75,7 @@ export default function SplashScreen() {
       <PwaInstallPrompt
         open={showInstallPrompt}
         isIosDevice={pwaInstall.isIosDevice}
-        hasNativePrompt={pwaInstall.hasNativePrompt}
+        inAppBrowser={pwaInstall.inAppBrowser}
         onInstall={pwaInstall.promptInstall}
         onClose={pwaInstall.dismissPrompt}
       />
