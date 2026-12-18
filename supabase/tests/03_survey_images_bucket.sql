@@ -18,8 +18,9 @@ begin
   if v_bucket.allowed_mime_types is distinct from array['image/jpeg'] then
     raise exception 'FAIL: survey-images allowed_mime_types should be image/jpeg only';
   end if;
-  if v_bucket.file_size_limit is null or v_bucket.file_size_limit > 5242880 then
-    raise exception 'FAIL: survey-images file_size_limit should be set (<= 5MB)';
+  -- src/config/imageStorage.json 의 maxBytes 와 같은 값이어야 한다.
+  if v_bucket.file_size_limit is distinct from 2097152 then
+    raise exception 'FAIL: survey-images file_size_limit should be 2097152 (imageStorage.json maxBytes)';
   end if;
   raise notice 'PASS: survey-images bucket is public with jpeg-only and size limit';
 end $$;
