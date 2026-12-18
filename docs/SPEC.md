@@ -55,9 +55,20 @@
 - 질문 2 "얼마나 자극적으로 느껴지시나요?": 7단계 얼굴 아이콘, 좌 `자극적` ~ 우 `평온한` (값 1~7)
   - 화면의 arousal 단계는 좌 1=자극적 ~ 우 7=평온한이지만, 저장값(세션·제출·DB)은 OASIS 표준 방향(1=낮은 각성, 7=높은 각성)이다. 저장 arousal = 8 - 화면 단계이고 변환은 `src/lib/survey/arousalScale.ts` 한 곳에서만 한다. valence는 화면과 저장이 같다(1=불쾌, 7=유쾌)
 - 두 질문 모두 선택해야 `다음 사진` 활성화. 마지막 장에서는 `/done`으로 이동
-- 이미지 수와 선택 방식은 `surveyConfig`에서 읽는다 (임시: 20장, 사분면 균등(확인 전))
+- 이미지 수와 선택 방식은 `surveyConfig`에서 읽는다 (확정: 세션당 20장, 사분면 균등. 2026-12-17 사용자 확정)
 - 이미지별 응답 시간(ms)을 함께 기록한다
-- K-OASIS 파일 확보 전에는 임시 이미지(플레이스홀더)로 개발한다. 파일명과 순서는 원본 OASIS와 동일하다
+- 이미지는 라벨 시트의 OASIS 번호(`I1`-`I900`, 시트에 없는 추가 4장은 `K1`-`K4`)를 ID로 쓰며, 표시용 사본을 Supabase Storage 공개 버킷에서 불러온다. 위치·라벨 출처·사본 규칙은 3.5.1 참고
+
+### 3.5.1 본조사 이미지 (#36, 2026-12-18 사용자 결정)
+- **포함 대상**: 라벨 시트(OASIS_이미지 검수, 탭 `OASIS.csv`)의 행과 `1차 수정본` 폴더의 파일이 1:1로 대응하는 854장(이름이 달라 사용자가 파일을 직접 지정한 7장 포함)과, 시트에 없는 추가 라벨 4장(Animal carcass 7-10)을 더한 858장만. 시트 상태가 `보류`이거나, Theme 과 파일명(확장자 제거, 끝의 `_` 제거, 공백 정규화, 대소문자 무시)이 정확히 하나씩 대응하지 않는 이미지는 제외한다. 제외·보류 목록과 재포함 절차는 #76 이 관리한다. `Dessert 7`, `Flood 3` 은 시트 한 행에 파일이 둘이라 `scripts/build-survey-images.mjs` 의 명시적 제외 목록에 두었다(#76 확인 후 비운다). 사용자가 2026-12-18 에 파일을 확정한 7행(Angry pose 1, Angry pose 2, Bar 2, Car 2, Picnic 1, Picnic 2, Dirt 2)은 같은 스크립트의 `fileOverrides` 한 곳에 시트 행과 파일명을 지정한다(Picnic 1-2 는 파일 철자가 Picinc, Dirt 2 는 `Dirt 2_.jpg` 만 사용). ID 와 사분면은 시트 행 값을 그대로 쓴다. #76 의 나머지 중복 5건(Alcohol 5, Animal carcass 3, Fire 11, Dessert 7, Flood 3)과 파일 없는 5행은 계속 보류다
+- **라벨**: 시트의 `정서가 / 각성도` 열을 그대로 쓴다. 긍정 - 고각성 = `highEnergyPositive`, 부정 - 고각성 = `highEnergyNegative`, 긍정 - 저각성 = `lowEnergyPositive`, 부정 - 저각성 = `lowEnergyNegative`. 점수로 다시 분류하지 않는다. 시트 상태 유지·변경완료를 최종 라벨로 본다.
+- **추가 라벨(시트 밖)**: 시트에 행이 없던 `Animal carcass 7.jpg`, `Animal carcass 8.jpeg`, `Animal carcass 9.png`, `Animal carcass 10.jpeg` 는 교수님 결정(2026-12-18, 사용자 전달)으로 모두 부정 - 고각성(`highEnergyNegative`)이며 ID 는 `K1`-`K4`(7→K1, 8→K2, 9→K3, 10→K4)이다. OASIS 900장에 없어 OASIS 원본 점수가 없는 이미지이므로 `I` 번호를 붙이지 않고 별도 접두사로 구분한다. 목록(파일명·ID·사분면·출처)은 `scripts/build-survey-images.mjs` 의 `extraLabels` 한 곳에 있고 시트 CSV 는 수정하지 않는다
+- **사분면별 수**: highEnergyPositive 176, highEnergyNegative 131(시트 127 + 추가 4), lowEnergyPositive 390, lowEnergyNegative 161
+- **이미지 ID**: 시트의 OASIS 번호(`I1`-`I900`)와 추가 라벨의 `K1`-`K4`. 매니페스트 `src/constants/surveyImages.json` 은 `{ id, quadrant }` 목록이며 2026-12-18 에 `scripts/build-survey-images.mjs` 로 생성했다. 라벨을 고치면 이 스크립트를 다시 실행한다
+- **표시용 사본**: 원본(합계 약 928MB)은 저장소와 버킷에 넣지 않고 별도 보관한다. 앱은 긴 변 1080px(작으면 확대하지 않음), JPEG 품질 85, sRGB, EXIF 방향 반영, 메타데이터 제거로 줄인 사본만 쓴다. 비율·색·내용은 바꾸지 않는다(투명 PNG 는 흰 배경에 합성). 사본 858장 합계 약 68MB(원본 19MB 이던 Animal carcass 10 의 사본 K4 는 약 140KB)(Supabase 무료 Storage 1GB 이내)
+- **위치**: Supabase Storage 공개 버킷 `survey-images`, 객체 이름 `<이미지ID>.jpg`. 앱은 `<NEXT_PUBLIC_SUPABASE_URL>/storage/v1/object/public/survey-images/<ID>.jpg` 를 직접 불러온다(정적 export 유지). 버킷 이름·확장자·크기 제한은 `src/config/imageStorage.json` 한 곳이며 앱(`src/config/supabase.ts`)과 build·upload·check 스크립트가 같은 파일을 읽는다(크기 제한은 마이그레이션의 `file_size_limit` 과 같아야 한다). 같은 ID 의 객체를 교체해 올리면 캐시(업로드 시 1일) 때문에 반영이 늦을 수 있다. 로컬에서 Storage 없이 보려면 사본 폴더를 정적 서버로 띄우고 `NEXT_PUBLIC_SURVEY_IMAGE_BASE_URL` 에 그 주소를 넣는다
+- **쓰기 권한**: 버킷은 마이그레이션(`supabase/migrations/20261218000000_survey_images_bucket.sql`)으로 만들고 anon, authenticated 쓰기를 막는다. 업로드는 `scripts/upload-survey-images.mjs` 를 service_role 키로 사람이 실행한다
+- **검사**: `node scripts/check-survey-images.mjs <사본폴더>` 가 매니페스트와 사본 폴더를 대조하고 사분면별 수가 세션당 필요 수(20 / 4 = 5) 이상인지 확인한다
 
 ### 3.6 완료 `/done`
 - "수고하셨습니다. 모든 조사를 마쳤습니다." / "작성해 주신 내용으로 마음의 거울을 준비해 볼게요." / `계속하기`
@@ -144,12 +155,11 @@ mm_image_responses
 
 | 항목 | 현재 임시값 | 확인처 |
 |---|---|---|
-| 세션당 이미지 수, 선택 방식 | 20장, 사분면 균등(확인 전) | 발주처 |
 | 결과지 산출 규칙, 문구 세트 | 본조사 평균 + 사후 격자 사분면 초안(3.9) | 발주처 피드백 |
 | 개인정보 비식별 방식, 보관 기간 | 최소 저장 | 발주처 |
 | 성별, 지역 선택지 | 임시 목록 | 발주처 |
 | 개인정보 수집·이용 동의문, 안내 문구 | 임시 텍스트 | 발주처 (#31) |
-| K-OASIS 이미지 파일 | 플레이스홀더 | 발주처 (추후 수령) |
+| 보류 이미지 재포함 (라벨 없음, 파일명 불일치, 파일 중복) | 제외 | 발주처, 이미지 제작 측 (#76) |
 | 로고 원본, Figma 원본 | 시안 추출본(SVG 역추출) | 키네스트 |
 | 백엔드 | 로컬 저장 계층 | 본인 결정 |
 
