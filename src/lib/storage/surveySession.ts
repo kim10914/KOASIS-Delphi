@@ -182,7 +182,7 @@ function isScaleOrSkipped(value: Record<string, unknown>) {
   return isScale(value.valence) && isScale(value.arousal);
 }
 
-// 이전 형식 저장값에는 첫 선택 시간이 없으므로 없음(undefined)도 허용한다.
+// 첫 선택 시간은 DB 제약과 같은 범위의 정수만 인정한다.
 function isFirstChoiceMs(value: unknown): value is number {
   return (
     typeof value === "number" &&
@@ -192,6 +192,7 @@ function isFirstChoiceMs(value: unknown): value is number {
   );
 }
 
+// 이전 형식 저장값에는 첫 선택 시간이 없으므로 없음(undefined)도 허용한다.
 function isOptionalElapsedMs(value: unknown) {
   return value === undefined || value === null || isFirstChoiceMs(value);
 }
