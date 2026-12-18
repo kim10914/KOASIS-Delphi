@@ -31,6 +31,9 @@ const excludedThemeKeys = new Map([
   ["flood 3", "파일 둘, 최종본 불명 (#76)"],
 ]);
 const imageExtensions = [".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif"];
+const { extension } = JSON.parse(
+  readFileSync(resolve("src/config/imageStorage.json"), "utf8"),
+);
 const longSide = 1080;
 const jpegQuality = 85;
 
@@ -221,7 +224,7 @@ mkdirSync(outputDir, { recursive: true });
 
 const sizes = [];
 for (const item of included) {
-  const outputPath = join(outputDir, `${item.id}.jpg`);
+  const outputPath = join(outputDir, `${item.id}.${extension}`);
   await sharp(join(sourceDir, item.file))
     // EXIF 방향을 픽셀에 반영한다. (메타데이터는 기본 동작대로 출력에서 제거된다)
     .rotate()

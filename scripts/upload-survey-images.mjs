@@ -5,11 +5,13 @@
 //   --dry-run: 업로드 대상만 계산하고 아무것도 올리지 않는다. (환경 변수가 없어도 폴더·매니페스트 대조는 한다)
 // service_role 키는 환경 변수에서만 읽고 파일·로그에 남기지 않는다. 클라이언트 번들에 넣지 않는다.
 // 버킷은 supabase/migrations/20261218000000_survey_images_bucket.sql 로 먼저 만들어 둔다.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 
-const bucket = "survey-images";
+const { bucket, extension, maxBytes } = JSON.parse(
+  readFileSync(resolve("src/config/imageStorage.json"), "utf8"),
+);
 const concurrency = 5;
 const maxAttempts = 3;
 const pageSize = 1000;
@@ -39,7 +41,15 @@ if (positional.length < 1) {
 }
 const imageDir = resolve(positional[0]);
 const manifest = JSON.parse(readFileSync(resolve(manifestPath), "utf8"));
-const names = manifest.map((item) => `${item.id}.jpg`);
+const names = manifest.map((item) => `${item.id}.${extension}`);
+
+const oversized = names.filter(
+  (name) => existsSync(join(imageDir, name)) && statSync(join(imageDir, name)).size > maxBytes,
+);
+if (oversized.length > 0) {
+  console.error(`버킷 크기 제한(${maxBytes}바이트)을 넘는 파일 ${oversized.length}개: ${oversized.slice(0, 10).join(", ")}`);
+  process.exit(1);
+}
 
 const missing = names.filter((name) => !existsSync(join(imageDir, name)));
 if (missing.length > 0) {

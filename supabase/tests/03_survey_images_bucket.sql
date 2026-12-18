@@ -24,23 +24,43 @@ begin
   raise notice 'PASS: survey-images bucket is public with jpeg-only and size limit';
 end $$;
 
--- 허용 정책이 있는 다른 버킷이 생겨도 survey-images 쓰기는 막혀야 한다. (restrictive 정책 검증)
-create policy "test_permissive_insert_all"
-  on storage.objects for insert to anon, authenticated with check (true);
+-- 다른 버킷용 허용 정책이 생겨도 survey-images 쓰기는 막혀야 한다. (restrictive 정책 검증)
+create policy "test_permissive_all"
+  on storage.objects for all to anon, authenticated using (true) with check (true);
 
 insert into storage.buckets (id, name) values ('other-bucket', 'other-bucket');
+insert into storage.objects (bucket_id, name) values ('survey-images', 'I1.jpg');
 
+-- 대조군: 다른 버킷에는 허용 정책대로 insert 가 된다.
 set role anon;
+insert into storage.objects (bucket_id, name) values ('other-bucket', 'x.jpg');
 
 do $outer$
 begin
   begin
-    insert into storage.objects (bucket_id, name) values ('survey-images', 'I1.jpg');
+    insert into storage.objects (bucket_id, name) values ('survey-images', 'I2.jpg');
     raise exception 'FAIL: anon INSERT into survey-images should have been blocked';
   exception when insufficient_privilege then
     raise notice 'PASS: anon INSERT into survey-images blocked';
   end;
 end $outer$;
+
+do $$
+declare
+  v_count integer;
+begin
+  update storage.objects set name = 'I9.jpg' where bucket_id = 'survey-images';
+  get diagnostics v_count = row_count;
+  if v_count <> 0 then
+    raise exception 'FAIL: anon UPDATE on survey-images affected % rows', v_count;
+  end if;
+  delete from storage.objects where bucket_id = 'survey-images';
+  get diagnostics v_count = row_count;
+  if v_count <> 0 then
+    raise exception 'FAIL: anon DELETE on survey-images affected % rows', v_count;
+  end if;
+  raise notice 'PASS: anon UPDATE and DELETE on survey-images blocked';
+end $$;
 
 reset role;
 set role authenticated;
@@ -48,7 +68,7 @@ set role authenticated;
 do $outer$
 begin
   begin
-    insert into storage.objects (bucket_id, name) values ('survey-images', 'I1.jpg');
+    insert into storage.objects (bucket_id, name) values ('survey-images', 'I2.jpg');
     raise exception 'FAIL: authenticated INSERT into survey-images should have been blocked';
   exception when insufficient_privilege then
     raise notice 'PASS: authenticated INSERT into survey-images blocked';

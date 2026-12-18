@@ -58,6 +58,8 @@ node scripts/check-survey-images.mjs <사본출력폴더>
 SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/upload-survey-images.mjs <사본출력폴더>
 ```
 
+`NEXT_PUBLIC_SUPABASE_URL` 이 비어 있고 `NEXT_PUBLIC_SURVEY_IMAGE_BASE_URL` 도 없으면 본조사 이미지는 모두 불러오지 못한다(오류 화면). 이미지 확인에는 둘 중 하나가 필요하다. `check:images` 는 사본 폴더 인자가 필요해 CI 에서는 돌리지 않는다(`npm run check:images -- <사본폴더>`).
+
 로컬 개발에서 Storage 없이 보려면 사본 폴더를 정적 서버로 띄우고(`npx serve <사본폴더> -p 3137 --cors`) `.env.local` 에 `NEXT_PUBLIC_SURVEY_IMAGE_BASE_URL=http://localhost:3137` 을 넣는다.
 
 ## 코드 컨벤션

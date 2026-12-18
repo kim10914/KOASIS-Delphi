@@ -1,4 +1,5 @@
 // 이미지 매니페스트와 표시용 사본 폴더를 대조해 검증한다. (#36)
+// (인자가 필요해 CI 에서는 돌리지 않는다. 사본은 저장소 밖에 있으므로 이미지를 올리기 전에 사람이 실행한다.)
 // 사용법: node scripts/check-survey-images.mjs <사본폴더> [매니페스트] [세션당이미지수]
 //   사본폴더: scripts/build-survey-images.mjs 가 만든 <이미지ID>.jpg 폴더
 //   기본값: 매니페스트 src/constants/surveyImages.json, 세션당 이미지 수는 src/config/survey.json 의 imageCount
@@ -11,6 +12,9 @@ const surveyConfig = JSON.parse(
   readFileSync(resolve("src/config/survey.json"), "utf8"),
 );
 const quadrants = surveyConfig.quadrants;
+const { extension, maxBytes } = JSON.parse(
+  readFileSync(resolve("src/config/imageStorage.json"), "utf8"),
+);
 
 if (!process.argv[2]) {
   console.error(
@@ -79,7 +83,7 @@ manifest.forEach((item, index) => {
   }
 
   // 앱(getImageSrc)과 같은 규칙: 객체 이름은 <id>.jpg
-  const expectedFile = `${id}.jpg`;
+  const expectedFile = `${id}.${extension}`;
   if (!fileSet.has(expectedFile)) {
     errors.push(`${id}: 사본이 없습니다. (기대 파일명: ${expectedFile})`);
     return;
@@ -87,6 +91,9 @@ manifest.forEach((item, index) => {
   matchedFiles.add(expectedFile);
   const path = join(imageDir, expectedFile);
   const header = readFileSync(path).subarray(0, 3);
+  if (statSync(path).size > maxBytes) {
+    errors.push(`${expectedFile}: 버킷 크기 제한(${maxBytes}바이트)을 넘습니다.`);
+  }
   if (statSync(path).size === 0 || header[0] !== 0xff || header[1] !== 0xd8) {
     errors.push(`${expectedFile}: JPEG 파일이 아닙니다.`);
   }
