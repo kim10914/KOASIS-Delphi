@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import Button from "@/components/Button";
 import { testText } from "@/constants/test";
-import type { ImageResponseInput } from "@/lib/storage/surveySession";
+import {
+  recordFirstChoiceMs,
+  type ImageResponseInput,
+} from "@/lib/storage/surveySession";
 import { convertArousalScale } from "@/lib/survey/arousalScale";
 import { useImageTimer } from "@/lib/survey/useImageTimer";
 import type { ScaleValue } from "@/types/survey";
@@ -29,12 +32,22 @@ export default function TestQuestion({
   const [submitted, setSubmitted] = useState(false);
   const lockRef = useRef(false);
   // 이미지가 실제로 표시된 뒤부터 시간을 센다.
-  const { finish } = useImageTimer(displayed ? imageId : null);
+  const { finish, peek } = useImageTimer(displayed ? imageId : null);
 
   // 새 이미지가 마운트될 때 맨 위로 돌려 이미지가 화면 밖에 남지 않게 한다.
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  // 척도를 처음 고른 순간의 누적 표시 시간을 기록한다. 이미 기록된 값은 유지된다.
+  function handleScaleChange(kind: "valence" | "arousal", value: ScaleValue) {
+    recordFirstChoiceMs(kind, peek());
+    if (kind === "valence") {
+      setValence(value);
+    } else {
+      setArousal(value);
+    }
+  }
 
   const canSubmit = displayed && valence !== null && arousal !== null;
 
@@ -78,13 +91,13 @@ export default function TestQuestion({
         kind="valence"
         value={valence}
         disabled={submitted}
-        onChange={setValence}
+        onChange={(value) => handleScaleChange("valence", value)}
       />
       <ScaleQuestion
         kind="arousal"
         value={arousal}
         disabled={submitted}
-        onChange={setArousal}
+        onChange={(value) => handleScaleChange("arousal", value)}
       />
       <Button disabled={!canSubmit || submitted} onClick={handleSubmit}>
         {isLast ? testText.finish : testText.next}
