@@ -19,6 +19,9 @@ const sessionKey = "mindMirror.session";
 // 세션 저장 형식 버전. 2부터 arousal 저장값이 OASIS 방향이다.
 const sessionSchemaVersion = 2;
 
+// DB 제약(mm_image_responses_first_ms_check)과 같은 상한(1시간)
+const maxFirstChoiceMs = 3_600_000;
+
 const resultKey = "mindMirror.result";
 
 const participantFields: (keyof Participant)[] = [
@@ -179,6 +182,25 @@ function isScaleOrSkipped(value: Record<string, unknown>) {
   return isScale(value.valence) && isScale(value.arousal);
 }
 
+// 첫 선택 시간은 DB 제약과 같은 범위의 정수만 인정한다.
+function isFirstChoiceMs(value: unknown): value is number {
+  return (
+    typeof value === "number" &&
+    Number.isInteger(value) &&
+    value >= 0 &&
+    value <= maxFirstChoiceMs
+  );
+}
+
+// 이전 형식 저장값에는 첫 선택 시간이 없으므로 없음(undefined)도 허용한다.
+function isOptionalElapsedMs(value: unknown) {
+  return value === undefined || value === null || isFirstChoiceMs(value);
+}
+
+function parseElapsedMs(value: unknown) {
+  return isFirstChoiceMs(value) ? value : null;
+}
+
 function isImageResponse(value: unknown): value is ImageResponse {
   return (
     isRecord(value) &&
@@ -188,6 +210,8 @@ function isImageResponse(value: unknown): value is ImageResponse {
     value.orderIndex >= 0 &&
     isScaleOrSkipped(value) &&
     isNonNegativeNumber(value.responseMs) &&
+    isOptionalElapsedMs(value.valenceFirstMs) &&
+    isOptionalElapsedMs(value.arousalFirstMs) &&
     typeof value.respondedAt === "string"
   );
 }
@@ -264,6 +288,8 @@ function parseSession(value: unknown): SurveySession | null {
     imageOrder,
     responses,
     currentImageElapsedMs: value.currentImageElapsedMs,
+    currentValenceFirstMs: parseElapsedMs(value.currentValenceFirstMs),
+    currentArousalFirstMs: parseElapsedMs(value.currentArousalFirstMs),
     postMood: isMoodCheck(value.postMood) ? value.postMood : null,
   };
 }
@@ -416,6 +442,8 @@ export function saveParticipant(
     imageOrder: null,
     responses: [],
     currentImageElapsedMs: 0,
+    currentValenceFirstMs: null,
+    currentArousalFirstMs: null,
     postMood: null,
   });
 }
@@ -458,6 +486,8 @@ export function startTest(imageOrder: string[]) {
           imageOrder,
           responses: [],
           currentImageElapsedMs: 0,
+          currentValenceFirstMs: null,
+          currentArousalFirstMs: null,
         },
   );
 }
@@ -475,6 +505,12 @@ export function submitImageResponse(input: ImageResponseInput) {
     if (!order || index >= order.length) {
       return session;
     }
+    const responseMs = Math.max(0, Math.round(input.responseMs));
+    // 첫 선택 시간은 건너뛴 응답에는 없고, 응답 시간보다 클 수 없다.
+    const firstMs = (value: number | null | undefined) =>
+      input.skipped || value === null || value === undefined
+        ? null
+        : Math.min(value, responseMs, maxFirstChoiceMs);
     return {
       ...session,
       responses: [
@@ -485,13 +521,35 @@ export function submitImageResponse(input: ImageResponseInput) {
           valence: input.valence,
           arousal: input.arousal,
           ...(input.skipped ? { skipped: true } : {}),
-          responseMs: Math.max(0, Math.round(input.responseMs)),
+          responseMs,
+          valenceFirstMs: firstMs(session.currentValenceFirstMs),
+          arousalFirstMs: firstMs(session.currentArousalFirstMs),
           respondedAt: new Date().toISOString(),
         },
       ],
       currentImageElapsedMs: 0,
+      currentValenceFirstMs: null,
+      currentArousalFirstMs: null,
     };
   });
+}
+
+// 현재 이미지에서 척도를 처음 고른 순간의 누적 표시 시간을 한 번만 기록한다.
+// 이미 기록돼 있으면(바꿔 고르거나 새로고침 후 다시 골라도) 값을 유지한다.
+export function recordFirstChoiceMs(
+  kind: "valence" | "arousal",
+  elapsedMs: number,
+) {
+  const key =
+    kind === "valence" ? "currentValenceFirstMs" : "currentArousalFirstMs";
+  updateSession((session) =>
+    session[key] === null || session[key] === undefined
+      ? {
+          ...session,
+          [key]: Math.min(Math.max(0, Math.round(elapsedMs)), maxFirstChoiceMs),
+        }
+      : session,
+  );
 }
 
 // 새로고침·탭 숨김으로 끊기기 전까지 표시된 시간을 현재 이미지의 누적 시간에 더한다.

@@ -10,6 +10,7 @@ import {
  *   sessionStorage의 currentImageElapsedMs에 더해 둔다.
  * - 새로고침 후에는 저장된 누적값에서 이어서 센다. 새로고침 중 비어 있던 시간은 포함하지 않는다.
  * - finish()는 (저장된 누적값 + 현재 구간)을 반환한다. 이 값을 submitImageResponse의 responseMs로 쓴다.
+ * peek()은 같은 기준의 누적값을 구간을 닫지 않고 읽는다. 척도를 처음 고른 시점(valenceFirstMs, arousalFirstMs) 기록에 쓴다.
  * imageId가 바뀌면(다음 이미지) 구간을 새로 시작한다.
  */
 export function useImageTimer(imageId: string | null) {
@@ -48,15 +49,21 @@ export function useImageTimer(imageId: string | null) {
     };
   }, [imageId, flush]);
 
-  const finish = useCallback(() => {
+  // 지금까지의 누적 표시 시간(저장된 값 + 현재 구간)을 구간을 닫지 않고 읽는다.
+  const peek = useCallback(() => {
     const stored = loadSession()?.currentImageElapsedMs ?? 0;
     const running =
       startedAtRef.current === null ? 0 : Date.now() - startedAtRef.current;
-    // 제출 직후 정리 단계에서 같은 구간이 다음 이미지에 더해지지 않게 막는다.
-    settledRef.current = true;
-    startedAtRef.current = null;
     return stored + running;
   }, []);
 
-  return { finish };
+  const finish = useCallback(() => {
+    const elapsed = peek();
+    // 제출 직후 정리 단계에서 같은 구간이 다음 이미지에 더해지지 않게 막는다.
+    settledRef.current = true;
+    startedAtRef.current = null;
+    return elapsed;
+  }, [peek]);
+
+  return { finish, peek };
 }

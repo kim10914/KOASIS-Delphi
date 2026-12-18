@@ -23,6 +23,10 @@ export type ImageResponse = {
   arousal: ScaleValue | null;
   // 이미지가 화면에 표시된 누적 시간(ms). 새로고침 전후 구간을 합산한다.
   responseMs: number;
+  // 각 척도를 처음 고른 순간의 누적 표시 시간(ms). responseMs와 같은 기준이며 이후 바꿔도 덮어쓰지 않는다.
+  // 건너뛴 응답과 이전 형식 응답은 null 또는 없음이다.
+  valenceFirstMs?: number | null;
+  arousalFirstMs?: number | null;
   respondedAt: string;
   // 이미지를 불러오지 못해 건너뛴 경우 true
   skipped?: boolean;
@@ -74,6 +78,9 @@ export type SurveySession = {
   responses: ImageResponse[];
   // 아직 응답하지 않은 현재 이미지의 누적 표시 시간(ms)
   currentImageElapsedMs: number;
+  // 현재 이미지에서 각 척도를 처음 고른 순간의 누적 표시 시간(ms). 고르기 전에는 null, 이전 형식 세션에는 없다.
+  currentValenceFirstMs?: number | null;
+  currentArousalFirstMs?: number | null;
   postMood: MoodCheck | null;
 };
 
