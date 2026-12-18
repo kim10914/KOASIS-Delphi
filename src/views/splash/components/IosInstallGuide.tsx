@@ -52,14 +52,14 @@ function BrowserBarDiagram({
     <div className="flex flex-1 flex-col items-center gap-1.5">
       <div className="border-border bg-surface-muted relative flex h-28 w-full max-w-[120px] flex-col overflow-hidden rounded-xl border">
         {isBottom ? <div className="flex-1" /> : null}
-        <div className="flex items-center justify-center gap-1 bg-white px-1.5 py-1.5">
+        <div className="flex items-center justify-center gap-1 bg-surface px-1.5 py-1.5">
           <span className="bg-surface-muted h-4 flex-1 rounded-full" />
           {!isBottom ? (
             <ShareIcon className="text-primary ring-primary size-5 shrink-0 rounded-md p-0.5 ring-2" />
           ) : null}
         </div>
         {isBottom ? (
-          <div className="flex items-center justify-around bg-white px-2 pb-2">
+          <div className="flex items-center justify-around bg-surface px-2 pb-2">
             <span className="bg-border size-3 rounded-sm" />
             <span className="bg-border size-3 rounded-sm" />
             <ShareIcon className="text-primary ring-primary size-5 rounded-md p-0.5 ring-2" />

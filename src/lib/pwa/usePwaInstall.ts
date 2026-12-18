@@ -31,7 +31,8 @@ export type PwaInstallState = {
   // 네이티브 설치 프롬프트(beforeinstallprompt)를 쓸 수 있는지
   hasNativePrompt: boolean;
   // 네이티브 프롬프트를 띄웠으면 true. 신호가 짧은 시간 안에 오지 않으면 false (글 안내로 대체)
-  promptInstall: () => Promise<boolean>;
+  // shouldContinue 가 false 를 돌려주면(대기 중 모달이 닫힘 등) 프롬프트를 띄우지 않는다.
+  promptInstall: (shouldContinue?: () => boolean) => Promise<boolean>;
   dismissPrompt: () => void;
 };
 
@@ -142,21 +143,27 @@ export function usePwaInstall(): PwaInstallState {
     [],
   );
 
-  const promptInstall = useCallback(async () => {
-    const promptEvent = await waitForPrompt();
-    if (!promptEvent) {
-      return false;
-    }
-    try {
-      await promptEvent.prompt();
-      await promptEvent.userChoice;
-    } finally {
-      // 프롬프트 이벤트는 한 번만 사용할 수 있다.
-      deferredPromptRef.current = null;
-      setDeferredPrompt(null);
-    }
-    return true;
-  }, [waitForPrompt]);
+  const promptInstall = useCallback(
+    async (shouldContinue: () => boolean = () => true) => {
+      const promptEvent = await waitForPrompt();
+      if (!promptEvent || !shouldContinue()) {
+        return false;
+      }
+      try {
+        await promptEvent.prompt();
+        await promptEvent.userChoice;
+        return true;
+      } catch {
+        // prompt() 거부(사용자 활성화 만료 등) 시 글 안내로 대체할 수 있게 실패로 알린다.
+        return false;
+      } finally {
+        // 프롬프트 이벤트는 한 번만 사용할 수 있다.
+        deferredPromptRef.current = null;
+        setDeferredPrompt(null);
+      }
+    },
+    [waitForPrompt],
+  );
 
   return {
     canPrompt:

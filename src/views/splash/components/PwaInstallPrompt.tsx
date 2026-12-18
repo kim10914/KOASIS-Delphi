@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "@/components/Button";
 import Modal from "@/components/Modal";
 import { pwaInstallText } from "@/constants/pwaInstall";
@@ -12,7 +12,7 @@ type PwaInstallPromptProps = {
   open: boolean;
   isIosDevice: boolean;
   inAppBrowser: InAppBrowserKind | null;
-  onInstall: () => Promise<boolean>;
+  onInstall: (shouldContinue?: () => boolean) => Promise<boolean>;
   onClose: () => void;
 };
 
@@ -25,6 +25,11 @@ export default function PwaInstallPrompt({
 }: PwaInstallPromptProps) {
   const [showGuide, setShowGuide] = useState(false);
   const [isPreparing, setIsPreparing] = useState(false);
+  const openRef = useRef(open);
+
+  useEffect(() => {
+    openRef.current = open;
+  }, [open]);
 
   const handleInstall = async () => {
     if (isIosDevice) {
@@ -34,7 +39,10 @@ export default function PwaInstallPrompt({
     // Android Chrome 은 신호가 늦게 올 수 있어 짧게 기다린 뒤 없으면 글 안내로 넘어간다.
     setIsPreparing(true);
     try {
-      const prompted = await onInstall();
+      const prompted = await onInstall(() => openRef.current);
+      if (!openRef.current) {
+        return;
+      }
       if (prompted) {
         onClose();
         return;

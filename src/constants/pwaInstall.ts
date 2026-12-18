@@ -8,7 +8,7 @@ export const pwaInstallText = {
   confirmLabel: "확인했어요",
   guideTitle: "홈 화면에 추가하는 방법",
   iosSteps: [
-    "Safari 주소창 근처의 공유 버튼을 누르세요.",
+    "주소창 근처의 공유 버튼을 누르세요.",
     '메뉴에서 "홈 화면에 추가"를 선택하세요.',
     '오른쪽 위의 "추가"를 누르면 설치가 끝나요.',
   ],
