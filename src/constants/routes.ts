@@ -8,4 +8,5 @@ export const routes = {
   moodPost: "/mood/post/",
   loading: "/loading/",
   result: "/result/",
+  history: "/history/",
 } as const;

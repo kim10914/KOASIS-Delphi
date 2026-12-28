@@ -33,6 +33,7 @@ export default function InfoScreen() {
   const initialPrivacyAgreed =
     savedSession?.privacyConsent?.agreed === true &&
     savedSession.privacyConsent.textVersion === infoPrivacyConsent.textVersion;
+  const initialDeviceAgreed = savedSession?.saveToDevice === true;
   const formKey = savedParticipant ? "restored" : "empty";
 
   return (
@@ -64,6 +65,7 @@ export default function InfoScreen() {
           key={formKey}
           initialValues={initialValues}
           initialPrivacyAgreed={initialPrivacyAgreed}
+          initialDeviceAgreed={initialDeviceAgreed}
         />
       </div>
     </main>

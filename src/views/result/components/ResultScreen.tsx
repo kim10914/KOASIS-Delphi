@@ -6,6 +6,7 @@ import AppHeader from "@/components/AppHeader";
 import Button from "@/components/Button";
 import { resultConfig } from "@/config/result";
 import { saveText } from "@/constants/flow";
+import { historyText } from "@/constants/history";
 import { emotionReportText } from "@/constants/prism";
 import { resultSourceLabels, resultText } from "@/constants/result";
 import { routes } from "@/constants/routes";
@@ -13,6 +14,11 @@ import { getEmotionById, isPostPrismCheck } from "@/lib/prism/prismRecommend";
 import { deriveResults } from "@/lib/result/deriveResult";
 import { saveResultImage } from "@/lib/result/saveResultImage";
 import { shareResult } from "@/lib/result/shareResult";
+import {
+  getDeviceProfileServerSnapshot,
+  loadDeviceProfile,
+  subscribeDeviceProfile,
+} from "@/lib/storage/deviceHistory";
 import {
   clearResult,
   getResultServerSnapshot,
@@ -51,6 +57,11 @@ export default function ResultScreen() {
     subscribeResult,
     loadResult,
     getResultServerSnapshot,
+  );
+  const deviceProfile = useSyncExternalStore(
+    subscribeDeviceProfile,
+    loadDeviceProfile,
+    getDeviceProfileServerSnapshot,
   );
   const captureRef = useRef<HTMLDivElement>(null);
   const [capturing, setCapturing] = useState(false);
@@ -294,6 +305,15 @@ export default function ResultScreen() {
           >
             {notice}
           </p>
+
+          {deviceProfile ? (
+            <Button
+              variant="secondary"
+              onClick={() => router.push(routes.history)}
+            >
+              {historyText.resultHistoryButtonLabel}
+            </Button>
+          ) : null}
 
           <Button onClick={handleRestart}>
             {prismPost

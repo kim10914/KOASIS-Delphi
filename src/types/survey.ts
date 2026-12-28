@@ -106,6 +106,8 @@ export type PostPrismCheck = {
   checkedAt: string;
 };
 
+export type SessionType = "full" | "quick_mood";
+
 // 사후 응답은 기존 6x6(하위 호환) 또는 신규 8x8 레이어드 프리즘이다.
 export type PostMoodValue = MoodCheck | PostPrismCheck;
 
@@ -114,6 +116,12 @@ export type SurveySession = {
   // 저장 형식 버전. 2부터 arousal 저장값이 OASIS 방향이다(1 또는 없음: 화면 방향 값).
   schemaVersion: number;
   sessionId: string;
+  // 반복 검사 종류. 기본값 'full'(전체 검사), 같은 날 2회차 이후 'quick_mood'(정서 기록).
+  sessionType?: SessionType;
+  // 기기 저장 동의 시 생성·연결되는 기기 무작위 번호(UUID). 미동의는 null.
+  deviceId?: string | null;
+  // 완료 시 이 기기(localStorage)에 기록을 저장할지 여부.
+  saveToDevice?: boolean;
   startedAt: string;
   participant: Participant;
   privacyConsent: PrivacyConsent | null;
@@ -132,12 +140,15 @@ export type SurveySession = {
 // 저장소(Supabase 등)로 보내는 최종 제출 데이터. 모든 항목이 같은 sessionId에 묶인다.
 export type SurveySubmission = {
   sessionId: string;
+  deviceId: string | null;
+  sessionType: SessionType;
+  durationMs: number;
   startedAt: string;
   completedAt: string;
   uiType: string;
   participant: Participant;
   privacyConsent: PrivacyConsent;
-  preMood: MoodCheck;
+  preMood: MoodCheck | null;
   imageOrder: string[];
   responses: ImageResponse[];
   postMood: PostMoodValue;
@@ -154,8 +165,36 @@ export type ImageScaleTotals = {
 // 결과 화면 표시용 최소 요약. 저장 성공 후 진행 상태를 지워도 결과 화면이 쓸 수 있게 남긴다.
 export type SurveyResultSummary = {
   sessionId: string;
+  sessionType?: SessionType;
+  completedAt?: string;
+  durationMs?: number;
   participantName: string;
-  // 본조사 응답 집계. 유효 응답이 없으면 null이다.
+  // 본조사 응답 집계. 유효 응답이 없거나 정서 기록(quick_mood)이면 null이다.
   imageScale: ImageScaleTotals | null;
   postMood: PostMoodValue;
+};
+
+// 기기(localStorage)에 보관하는 완료 검사 1건 요약. 사진별 응답 시간은 저장·표시하지 않는다.
+export type DeviceHistoryEntry = {
+  sessionId: string;
+  completedAt: string;
+  durationMs: number;
+  sessionType: SessionType;
+  quadrant: MoodQuadrant;
+  valenceScore: PrismAxisScore | null;
+  energyScore: PrismAxisScore | null;
+  selectionMethod: PrismSelectionMethod | null;
+  emotionId: string | null;
+  emotion: string | null;
+  customEmotion: string | null;
+};
+
+// 기기 저장에 동의한 참여자의 로컬 프로필 및 지난 기록.
+export type DeviceProfile = {
+  schemaVersion: number;
+  deviceId: string;
+  participant: Participant;
+  privacyConsent: PrivacyConsent;
+  deviceConsentAt: string;
+  history: DeviceHistoryEntry[];
 };

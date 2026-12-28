@@ -14,10 +14,13 @@
 | 열 이름 | 타입 | 단위 / 형식 | 값 범위 / 설명 | 결측(null) 조건 |
 | --- | --- | --- | --- | --- |
 | `participant_id` | text | `P0001`, `P0002`, ... | 세션 생성 시각(`created_at`, 동률 시 `id`) 순 가명 ID. 10,000건 이상은 `P10000` 형태로 확장 | 없음 |
+| `device_code` | text | `D0001`, `D0002`, ... | 기기 저장에 동의한 반복 참여자의 가명 기기 코드(최초 등장 순). 같은 휴대폰의 반복 검사를 묶는 키 | 기기 저장 미동의 또는 기능 도입 전 세션 |
+| `session_type` | text | `full` / `quick_mood` | 검사 종류(`full`: 사전 무드미터+본조사+사후 프리즘, `quick_mood`: 같은 날 2회차 이후 정서 기록) | 없음 |
+| `duration_ms` | integer | ms (0-86400000) | 검사 시작(정보 입력 완료 또는 `다시 측정하기` 클릭)부터 결과 저장까지 총 소요시간(쉬는 시간 포함) | 기능 도입 전 세션 |
 | `session_started_at` | timestamptz | ISO 8601 (UTC) | 조사 세션 시작 시각 | 없음 |
 | `session_completed_at` | timestamptz | ISO 8601 (UTC) | 조사 세션 완료 시각 | 없음 |
 | `ui_type` | text | 문자열 | 본조사 UI 유형(현재 `"type2"`) | 없음 |
-| `image_count` | integer | 장 | 해당 세션에 제출된 이미지 응답 수(현재 20) | 없음 |
+| `image_count` | integer | 장 | 해당 세션에 제출된 이미지 응답 수(전체 검사 20, 정서 기록 0) | 없음 |
 | `gender` | text | 문자열 | 참여자가 선택한 성별 | 없음 |
 | `age_group` | text | 문자열 | **임시 비식별 기준(#31)**: `session_started_at`(KST) 기준 만 나이 연령대(`10대 미만`, `10대`, `20대`, `30대`, `40대`, `50대`, `60대`, `70대 이상`) | 유효하지 않은 달력 날짜이거나 만 나이가 0-130 범위를 벗어날 때 |
 | `job` | text | 문자열 | **임시 포함(#31)**: 참여자가 입력한 직업 | 없음 |
@@ -50,6 +53,8 @@
 | 열 이름 | 타입 | 단위 / 형식 | 값 범위 / 설명 | 결측(null) 조건 |
 | --- | --- | --- | --- | --- |
 | `participant_id` | text | `P0001`, `P0002`, ... | `mm_research_participants.participant_id`와 동일한 가명 ID | 없음 |
+| `device_code` | text | `D0001`, `D0002`, ... | `mm_research_participants.device_code`와 동일한 가명 기기 코드 | 기기 저장 미동의 또는 기능 도입 전 세션 |
+| `session_type` | text | `full` / `quick_mood` | 소속 세션의 검사 종류(본조사 응답이 있는 세션만 행 생성) | 없음 |
 | `session_started_at` | timestamptz | ISO 8601 (UTC) | 소속 세션의 시작 시각 | 없음 |
 | `trial` | integer | 1-100 | 제시 순서(`order_index + 1`, 1부터 시작) | 없음 |
 | `image_id` | text | 문자열 | K-OASIS 이미지 ID(`I1`-`I900`, 추가 4장 `K1`-`K4`) | 없음 |

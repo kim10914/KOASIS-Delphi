@@ -8,6 +8,7 @@ import Input from "@/components/Input";
 import Select from "@/components/Select";
 import {
   genderOptions,
+  infoDeviceConsent,
   infoFields,
   infoPrivacyConsent,
   infoRules,
@@ -17,6 +18,7 @@ import {
 import type { InfoFieldName } from "@/constants/info";
 import { markPush } from "@/lib/survey/historyMark";
 import { routes } from "@/constants/routes";
+import { createDeviceId, loadDeviceProfile } from "@/lib/storage/deviceHistory";
 import { saveParticipant } from "@/lib/storage/surveySession";
 import {
   validateParticipant,
@@ -27,6 +29,7 @@ import type { Participant } from "@/types/survey";
 type InfoFormProps = {
   initialValues: Participant;
   initialPrivacyAgreed: boolean;
+  initialDeviceAgreed: boolean;
 };
 
 type FormErrors = Partial<Record<InfoFieldName, string>>;
@@ -34,13 +37,17 @@ type FormErrors = Partial<Record<InfoFieldName, string>>;
 export default function InfoForm({
   initialValues,
   initialPrivacyAgreed,
+  initialDeviceAgreed,
 }: InfoFormProps) {
   const router = useRouter();
   const privacyDetailsId = useId();
+  const deviceDetailsId = useId();
   const [values, setValues] = useState<Participant>(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isPrivacyAgreed, setIsPrivacyAgreed] = useState(initialPrivacyAgreed);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
+  const [isDeviceAgreed, setIsDeviceAgreed] = useState(initialDeviceAgreed);
+  const [isDeviceOpen, setIsDeviceOpen] = useState(false);
   const isFormValid =
     Object.keys(validateParticipant(values)).length === 0 && isPrivacyAgreed;
 
@@ -75,6 +82,9 @@ export default function InfoForm({
       setErrors(nextErrors);
       return;
     }
+    const deviceId = isDeviceAgreed
+      ? (loadDeviceProfile()?.deviceId ?? createDeviceId())
+      : null;
     saveParticipant(
       {
         ...values,
@@ -85,6 +95,11 @@ export default function InfoForm({
         agreed: true,
         at: new Date().toISOString(),
         textVersion: infoPrivacyConsent.textVersion,
+      },
+      {
+        saveToDevice: isDeviceAgreed,
+        deviceId,
+        sessionType: "full",
       },
     );
     markPush();
@@ -166,6 +181,45 @@ export default function InfoForm({
           }
         >
           {infoPrivacyConsent.details.map((item) => (
+            <li key={item} className="break-keep">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex flex-col gap-2 rounded-[var(--radius-input)] border border-border bg-surface-muted/50 px-4 py-2">
+        <div className="flex items-center justify-between gap-2">
+          <label className="flex min-h-11 flex-1 cursor-pointer items-center gap-2.5 text-sm font-medium text-text-strong">
+            <input
+              type="checkbox"
+              checked={isDeviceAgreed}
+              onChange={(event) => setIsDeviceAgreed(event.target.checked)}
+              className="h-5 w-5 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-strong"
+            />
+            <span className="break-keep">{infoDeviceConsent.label}</span>
+          </label>
+          <button
+            type="button"
+            aria-expanded={isDeviceOpen}
+            aria-controls={deviceDetailsId}
+            onClick={() => setIsDeviceOpen((prev) => !prev)}
+            className="min-h-11 shrink-0 px-2 text-xs font-semibold text-text-muted underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-strong"
+          >
+            {isDeviceOpen
+              ? infoDeviceConsent.toggleHide
+              : infoDeviceConsent.toggleShow}
+          </button>
+        </div>
+        <ul
+          id={deviceDetailsId}
+          hidden={!isDeviceOpen}
+          className={
+            isDeviceOpen
+              ? "flex list-disc flex-col gap-1 pb-2 pl-5 text-sm leading-relaxed text-text-strong"
+              : "hidden"
+          }
+        >
+          {infoDeviceConsent.details.map((item) => (
             <li key={item} className="break-keep">
               {item}
             </li>
