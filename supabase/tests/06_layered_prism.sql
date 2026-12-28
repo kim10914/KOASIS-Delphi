@@ -162,12 +162,29 @@ begin
   raise notice 'PASS: invalid prism payloads rejected';
 end $$;
 
--- 6) 연구용 뷰 권한 유지 확인(authenticated 차단) 및 대시보드 조회 확인
+-- 6) 연구용 뷰·검수 전용 뷰 권한 유지 확인(authenticated·anon 차단) 및 대시보드 조회 확인
 do $$
 begin
   begin
     perform * from public.mm_research_participants limit 1;
     raise exception 'FAIL: authenticated read mm_research_participants after view replace';
+  exception when insufficient_privilege then null;
+  end;
+
+  begin
+    perform * from public.mm_research_custom_emotions_review limit 1;
+    raise exception 'FAIL: authenticated read mm_research_custom_emotions_review';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+
+reset role;
+set role anon;
+do $$
+begin
+  begin
+    perform * from public.mm_research_custom_emotions_review limit 1;
+    raise exception 'FAIL: anon read mm_research_custom_emotions_review';
   exception when insufficient_privilege then null;
   end;
 end $$;
@@ -179,25 +196,49 @@ declare
   v_eng smallint;
   v_eid text;
   v_method text;
-  v_custom text;
+  v_mood_emotion text;
+  v_has_custom boolean;
+  v_custom_len int;
+  v_custom_col_count int;
+  v_review_text text;
+  v_review_consent text;
 begin
-  select post_valence_score, post_energy_score, post_emotion_id, post_selection_method, post_custom_emotion
-  into v_val, v_eng, v_eid, v_method, v_custom
+  -- 비식별 연구용 뷰(mm_research_participants)에는 post_custom_emotion 원문 열이 없어야 한다.
+  select count(*) into v_custom_col_count
+  from information_schema.columns
+  where table_schema = 'public'
+    and table_name = 'mm_research_participants'
+    and column_name = 'post_custom_emotion';
+  if v_custom_col_count <> 0 then
+    raise exception 'FAIL: post_custom_emotion should not be exposed in mm_research_participants';
+  end if;
+
+  select post_valence_score, post_energy_score, post_emotion_id, post_selection_method, post_has_custom_emotion, post_custom_emotion_length
+  into v_val, v_eng, v_eid, v_method, v_has_custom, v_custom_len
   from public.mm_research_participants
   where session_started_at = '2026-12-28T06:10:00Z';
 
-  if v_val <> 4 or v_eng <> 3 or v_eid is distinct from '155' or v_method is distinct from 'search' or v_custom is not null then
-    raise exception 'FAIL: view prism columns mismatch (%, %, %, %, %)', v_val, v_eng, v_eid, v_method, v_custom;
+  if v_val <> 4 or v_eng <> 3 or v_eid is distinct from '155' or v_method is distinct from 'search' or v_has_custom is not false or v_custom_len is not null then
+    raise exception 'FAIL: view prism columns mismatch (%, %, %, %, %, %)', v_val, v_eng, v_eid, v_method, v_has_custom, v_custom_len;
   end if;
 
-  select post_valence_score, post_energy_score, post_emotion_id, post_selection_method, post_custom_emotion
-  into v_val, v_eng, v_eid, v_method, v_custom
+  select post_valence_score, post_energy_score, post_emotion_id, post_selection_method, post_mood_emotion, post_has_custom_emotion, post_custom_emotion_length
+  into v_val, v_eng, v_eid, v_method, v_mood_emotion, v_has_custom, v_custom_len
   from public.mm_research_participants
   where session_started_at = '2026-12-28T06:20:00Z';
 
-  if v_val <> 0 or v_eng <> 0 or v_eid is not null or v_method is distinct from 'custom' or v_custom is distinct from '복잡미묘한 마음' then
-    raise exception 'FAIL: custom prism row mismatch (%, %, %, %, %)', v_val, v_eng, v_eid, v_method, v_custom;
+  if v_val <> 0 or v_eng <> 0 or v_eid is not null or v_method is distinct from 'custom' or v_mood_emotion is not null or v_has_custom is not true or v_custom_len <> 8 then
+    raise exception 'FAIL: custom prism row mismatch (%, %, %, %, %, %, %)', v_val, v_eng, v_eid, v_method, v_mood_emotion, v_has_custom, v_custom_len;
   end if;
 
-  raise notice 'PASS: layered prism storage, constraints, and research view verified';
+  select post_custom_emotion, consent_text_version
+  into v_review_text, v_review_consent
+  from public.mm_research_custom_emotions_review
+  where session_started_at = '2026-12-28T06:20:00Z';
+
+  if v_review_text is distinct from '복잡미묘한 마음' or v_review_consent is distinct from 'v2-temp' then
+    raise exception 'FAIL: custom review view mismatch (%, %)', v_review_text, v_review_consent;
+  end if;
+
+  raise notice 'PASS: layered prism storage, constraints, de-identified view, and custom review view verified';
 end $$;

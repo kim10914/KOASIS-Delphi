@@ -15,6 +15,14 @@ type PrismSearchPanelProps = {
   onBack: () => void;
 };
 
+// 제어문자만 제거하고 연속 공백을 정리한다(정서 표현 단어는 임의로 삭제하지 않는다).
+function sanitizeCustomEmotion(value: string) {
+  return value
+    .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export default function PrismSearchPanel({
   initialEmotion,
   initialCustomText,
@@ -29,7 +37,7 @@ export default function PrismSearchPanel({
   const [customText, setCustomText] = useState(initialCustomText);
 
   const matches = useMemo(() => searchAllEmotions(query), [query]);
-  const trimmedCustom = customText.trim();
+  const sanitizedCustom = sanitizeCustomEmotion(customText);
 
   return (
     <div className="flex flex-1 flex-col gap-5">
@@ -132,8 +140,8 @@ export default function PrismSearchPanel({
               className="h-12 w-full rounded-[var(--radius-input)] border border-border bg-surface px-3 text-base text-text-strong placeholder:text-text-muted focus:border-primary focus:outline-none"
             />
             <Button
-              disabled={trimmedCustom.length === 0}
-              onClick={() => onSaveCustomEmotion(trimmedCustom)}
+              disabled={sanitizedCustom.length === 0}
+              onClick={() => onSaveCustomEmotion(sanitizedCustom)}
             >
               {prismText.saveCustomButton}
             </Button>

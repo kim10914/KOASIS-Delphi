@@ -149,8 +149,11 @@ $$;
 revoke all on function public.save_survey_submission(jsonb) from public, anon;
 grant execute on function public.save_survey_submission(jsonb) to authenticated;
 
--- 연구용 참여자 단위 뷰에 사후 레이어드 프리즘 열을 끝에 추가한다(기존 열 순서·이름 유지).
-create or replace view public.mm_research_participants
+-- 연구용 참여자 단위 뷰: 자유 텍스트(custom_emotion) 원문은 직접 노출하지 않고
+-- 직접 입력 여부(boolean)와 길이만 제공한다. (이미 이전 버전이 적용된 DB에서도 재실행 안전하도록 drop 후 재생성)
+drop view if exists public.mm_research_participants;
+
+create view public.mm_research_participants
 with (security_invoker = true) as
 with ranked_sessions as (
   select
@@ -175,7 +178,7 @@ select
   pre.row_index as pre_mood_row,
   pre.col_index as pre_mood_col,
   pre.checked_at as pre_mood_checked_at,
-  post.emotion as post_mood_emotion,
+  case when post.selection_method = 'custom' then null else post.emotion end as post_mood_emotion,
   post.quadrant as post_mood_quadrant,
   post.row_index as post_mood_row,
   post.col_index as post_mood_col,
@@ -184,7 +187,8 @@ select
   post.energy_score as post_energy_score,
   post.emotion_id as post_emotion_id,
   post.selection_method as post_selection_method,
-  post.custom_emotion as post_custom_emotion
+  coalesce(post.selection_method = 'custom' and post.custom_emotion is not null, false) as post_has_custom_emotion,
+  case when post.selection_method = 'custom' then char_length(post.custom_emotion) else null end as post_custom_emotion_length
 from ranked_sessions s
 left join public.mm_mood_checks pre
   on pre.session_id = s.id and pre.phase = 'pre'
@@ -192,4 +196,33 @@ left join public.mm_mood_checks post
   on post.session_id = s.id and post.phase = 'post'
 order by s.rn;
 
-revoke all on public.mm_research_participants from public, anon, authenticated;
+-- 직접 입력 자유 텍스트 검수 전용 뷰: 연구책임자가 개인정보(이름·연락처·소속 등)를 직접 마스킹한 뒤 반출한다.
+-- 보관·파기 기한은 동의문(consent_text_version)에 명시된 기준과 일치시킨다.
+create or replace view public.mm_research_custom_emotions_review
+with (security_invoker = true) as
+with ranked_sessions as (
+  select
+    s.id,
+    s.started_at,
+    s.consent_text_version,
+    row_number() over (order by s.created_at, s.id) as rn
+  from public.mm_sessions s
+)
+select
+  'P' || case when s.rn < 10000 then lpad(s.rn::text, 4, '0') else s.rn::text end as participant_id,
+  s.started_at as session_started_at,
+  s.consent_text_version,
+  post.quadrant as post_mood_quadrant,
+  post.valence_score as post_valence_score,
+  post.energy_score as post_energy_score,
+  post.custom_emotion as post_custom_emotion,
+  post.checked_at as post_mood_checked_at
+from ranked_sessions s
+join public.mm_mood_checks post
+  on post.session_id = s.id
+  and post.phase = 'post'
+  and post.selection_method = 'custom'
+  and post.custom_emotion is not null
+order by s.rn;
+
+revoke all on public.mm_research_participants, public.mm_research_custom_emotions_review from public, anon, authenticated;
