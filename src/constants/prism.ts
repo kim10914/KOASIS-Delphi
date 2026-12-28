@@ -6,16 +6,69 @@ export const prismAxisScores: readonly PrismAxisScore[] = [
 
 export const prismCustomEmotionMaxLength = 100;
 
+export type HowToUseStep = {
+  stepNumber: number;
+  title: string;
+  description: string;
+  imageSrc: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+};
+
 export const howToUseText = {
   buttonLabel: "사용방법",
   modalTitle: "사용방법",
   closeLabel: "확인",
+  dismissLabel: "닫기",
+  prevLabel: "이전",
+  nextLabel: "다음",
+  stepNavLabel: "사용방법 단계 선택",
+  stepButtonSuffix: "단계 보기",
   steps: [
-    "① 사진을 보기 전, 지금 느끼는 마음을 무드미터에 기록해 주세요.",
-    "② 사진을 보고 화면 안내에 따라 응답해 주세요. 정답은 없어요.",
-    "③ 사진을 본 뒤에는 지금 기분이 얼마나 쾌적한지, 에너지가 얼마나 높은지 각각 0-7점으로 골라 주세요. ‘내 위치 주변 정서 보기’에서 마음에 가까운 말을 선택할 수 있어요. 맞는 말이 없다면 전체 검색이나 직접 입력을 이용해 주세요.",
-    "④ 기록을 저장한 뒤, 안내된 시점에 내가 고른 정서의 설명을 볼 수 있어요.",
-  ],
+    {
+      stepNumber: 1,
+      title: "사전 무드미터",
+      description:
+        "① 사진을 보기 전, 지금 느끼는 마음을 무드미터에 기록해 주세요.",
+      imageSrc: "/images/guide/step-1-pre-mood.jpg",
+      imageAlt: "사전 무드미터에서 현재 감정을 선택하는 화면 예시",
+      imageWidth: 420,
+      imageHeight: 742,
+    },
+    {
+      stepNumber: 2,
+      title: "사진 보고 응답",
+      description:
+        "② 사진을 보고 화면 안내에 따라 응답해 주세요. 정답은 없어요.",
+      imageSrc: "/images/guide/step-2-test.jpg",
+      imageAlt: "예시 이미지와 기분·자극 7점 척도 응답 화면 예시",
+      imageWidth: 420,
+      imageHeight: 855,
+    },
+    {
+      stepNumber: 3,
+      title: "사후 무드미터",
+      description:
+        "③ 사진을 본 뒤에는 지금 기분이 얼마나 쾌적한지, 에너지가 얼마나 높은지 각각 0-7점으로 골라 주세요. ‘내 위치 주변 정서 보기’에서 마음에 가까운 말을 선택할 수 있어요. 맞는 말이 없다면 전체 검색이나 직접 입력을 이용해 주세요.",
+      imageSrc: "/images/guide/step-3-post-prism.jpg",
+      imageAlt:
+        "사후 무드미터에서 기분과 에너지 점수(0-7)를 고르고 8x8 프리즘에서 위치를 확인하는 화면 예시",
+      imageWidth: 420,
+      imageHeight: 889,
+    },
+    {
+      stepNumber: 4,
+      title: "정서리포트 확인",
+      description:
+        "④ 기록을 저장한 뒤, 안내된 시점에 내가 고른 정서의 설명을 볼 수 있어요.",
+      imageSrc: "/images/guide/step-4-report.jpg",
+      imageAlt:
+        "기록 저장 후 선택한 정서의 설명을 확인하는 정서리포트 화면 예시",
+      imageWidth: 420,
+      imageHeight: 757,
+    },
+  ] satisfies readonly HowToUseStep[],
 } as const;
 
 export const prismText = {
