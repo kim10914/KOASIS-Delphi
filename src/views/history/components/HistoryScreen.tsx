@@ -6,7 +6,6 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import AppHeader from "@/components/AppHeader";
 import Button from "@/components/Button";
 import Modal from "@/components/Modal";
-import { repeatConfig } from "@/config/survey";
 import { historyText, repeatSplashText } from "@/constants/history";
 import { emotionReportText } from "@/constants/prism";
 import { routes } from "@/constants/routes";
@@ -116,10 +115,7 @@ export default function HistoryScreen() {
               </h1>
               {deviceProfile ? (
                 <span className="rounded-full bg-surface-muted px-3 py-1 text-xs font-semibold text-text-strong">
-                  {repeatSplashText.todayCountLabel(
-                    todayCount,
-                    repeatConfig.dailyRecommendedCount,
-                  )}
+                  {repeatSplashText.todayCountLabel(todayCount)}
                 </span>
               ) : null}
             </div>
