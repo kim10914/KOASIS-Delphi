@@ -17,9 +17,14 @@ import {
 } from "@/constants/info";
 import type { InfoFieldName } from "@/constants/info";
 import { markPush } from "@/lib/survey/historyMark";
-import { routes } from "@/constants/routes";
-import { createDeviceId, loadDeviceProfile } from "@/lib/storage/deviceHistory";
+import {
+  createDeviceId,
+  loadDeviceProfile,
+  needsReconsent,
+  resolveNextSessionType,
+} from "@/lib/storage/deviceHistory";
 import { saveParticipant } from "@/lib/storage/surveySession";
+import { getFirstStepRoute } from "@/lib/survey/startRemeasure";
 import {
   validateParticipant,
   validateParticipantField,
@@ -82,9 +87,15 @@ export default function InfoForm({
       setErrors(nextErrors);
       return;
     }
+    const deviceProfile = loadDeviceProfile();
     const deviceId = isDeviceAgreed
-      ? (loadDeviceProfile()?.deviceId ?? createDeviceId())
+      ? (deviceProfile?.deviceId ?? createDeviceId())
       : null;
+    // 재동의로 들어온 반복 참여자는 하루 분기(전체 검사/정서 기록)를 그대로 따른다.
+    const sessionType =
+      isDeviceAgreed && needsReconsent(deviceProfile)
+        ? resolveNextSessionType(deviceProfile)
+        : "full";
     saveParticipant(
       {
         ...values,
@@ -99,11 +110,11 @@ export default function InfoForm({
       {
         saveToDevice: isDeviceAgreed,
         deviceId,
-        sessionType: "full",
+        sessionType,
       },
     );
     markPush();
-    router.push(routes.moodPre);
+    router.push(getFirstStepRoute(sessionType));
   }
 
   return (

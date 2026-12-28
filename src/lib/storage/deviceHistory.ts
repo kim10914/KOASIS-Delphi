@@ -1,5 +1,9 @@
 import { repeatConfig } from "@/config/survey";
-import { genderOptions, regionOptions } from "@/constants/info";
+import {
+  genderOptions,
+  infoPrivacyConsent,
+  regionOptions,
+} from "@/constants/info";
 import { prismCustomEmotionMaxLength } from "@/constants/prism";
 import type {
   DeviceHistoryEntry,
@@ -150,6 +154,14 @@ function parseDeviceProfile(value: unknown): DeviceProfile | null {
   };
 }
 
+// 저장된 동의가 현재 동의문 버전과 다르면 다시 동의를 받아야 한다.
+export function needsReconsent(profile: DeviceProfile | null): boolean {
+  return (
+    profile !== null &&
+    profile.privacyConsent.textVersion !== infoPrivacyConsent.textVersion
+  );
+}
+
 export function createDeviceId(): string {
   if (
     typeof crypto !== "undefined" &&
@@ -271,6 +283,7 @@ export function buildHistoryEntryFromPostMood(params: {
 /**
  * 기기 저장에 동의한 검사가 완료되었을 때 로컬 프로필과 기록 목록을 갱신한다.
  * 같은 sessionId 는 중복 추가하지 않고, 완료 시각 최신순으로 정렬한다.
+ * 동의문 버전이 바뀌어 다시 동의했으면 기기 저장 동의 시각도 새 동의 시각으로 바꾼다.
  */
 export function recordCompletedDeviceSession(params: {
   deviceId: string;
@@ -286,12 +299,18 @@ export function recordCompletedDeviceSession(params: {
   const nextHistory = [params.entry, ...filtered].sort(
     (a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt),
   );
+  const hasReconsented =
+    existing !== null &&
+    existing.privacyConsent.textVersion !== params.privacyConsent.textVersion;
+  const deviceConsentAt = hasReconsented
+    ? params.privacyConsent.at
+    : (existing?.deviceConsentAt ?? params.entry.completedAt);
   writeDeviceProfile({
     schemaVersion: deviceProfileSchemaVersion,
     deviceId: existing?.deviceId ?? params.deviceId,
     participant: sanitizeParticipant(params.participant),
     privacyConsent: params.privacyConsent,
-    deviceConsentAt: existing?.deviceConsentAt ?? params.entry.completedAt,
+    deviceConsentAt,
     history: nextHistory,
   });
 }

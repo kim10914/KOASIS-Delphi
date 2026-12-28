@@ -16,8 +16,8 @@ import {
   resolveNextSessionType,
   subscribeDeviceProfile,
 } from "@/lib/storage/deviceHistory";
-import { startRepeatSession } from "@/lib/storage/surveySession";
 import { markPush } from "@/lib/survey/historyMark";
+import { startRemeasure } from "@/lib/survey/startRemeasure";
 import HowToUseModal from "./HowToUseModal";
 
 // 새 탭 열기 등 이 탭에서 이동하지 않는 클릭은 push 로 보지 않는다.
@@ -46,16 +46,9 @@ export default function SplashIntro() {
   const nextSessionType = resolveNextSessionType(deviceProfile);
 
   function handleRemeasure() {
-    if (!deviceProfile) {
-      markPush();
-      router.push(routes.info);
-      return;
-    }
-    startRepeatSession(deviceProfile, nextSessionType);
+    const nextRoute = startRemeasure(deviceProfile);
     markPush();
-    router.push(
-      nextSessionType === "quick_mood" ? routes.moodPost : routes.moodPre,
-    );
+    router.push(nextRoute);
   }
 
   return (
