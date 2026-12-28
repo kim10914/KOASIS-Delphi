@@ -64,6 +64,51 @@ export type MoodCheck = MoodMeter & {
   checkedAt: string;
 };
 
+// 사후 8x8 레이어드 프리즘 두 축 원점수(0-7)
+export type PrismAxisScore = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+
+export type PrismSelectionMethod =
+  "nearby" | "more" | "search" | "custom" | "none";
+
+export type PrismEmotion = {
+  id: string;
+  label: string;
+  rootWords: string[];
+  quadrants: MoodQuadrant[];
+  summary: string;
+  signals: string;
+  situations: string;
+  question: string;
+  action: string;
+  similar: string;
+};
+
+export type PrismPlacement = {
+  placementId: string;
+  emotionId: string;
+  label: string;
+  quadrant: MoodQuadrant;
+  x: number;
+  y: number;
+  gridX: PrismAxisScore;
+  gridY: PrismAxisScore;
+};
+
+// 사후 8x8 레이어드 프리즘 응답. 검색·직접입력·미선택으로 두 축 원점수를 바꾸지 않는다.
+export type PostPrismCheck = {
+  quadrant: MoodQuadrant;
+  valenceScore: PrismAxisScore;
+  energyScore: PrismAxisScore;
+  selectionMethod: PrismSelectionMethod;
+  emotionId: string | null;
+  emotion: string | null;
+  customEmotion: string | null;
+  checkedAt: string;
+};
+
+// 사후 응답은 기존 6x6(하위 호환) 또는 신규 8x8 레이어드 프리즘이다.
+export type PostMoodValue = MoodCheck | PostPrismCheck;
+
 // 같은 탭에서 조사를 이어가기 위해 sessionStorage에 보관하는 진행 상태.
 export type SurveySession = {
   // 저장 형식 버전. 2부터 arousal 저장값이 OASIS 방향이다(1 또는 없음: 화면 방향 값).
@@ -81,7 +126,7 @@ export type SurveySession = {
   // 현재 이미지에서 각 척도를 처음 고른 순간의 누적 표시 시간(ms). 고르기 전에는 null, 이전 형식 세션에는 없다.
   currentValenceFirstMs?: number | null;
   currentArousalFirstMs?: number | null;
-  postMood: MoodCheck | null;
+  postMood: PostMoodValue | null;
 };
 
 // 저장소(Supabase 등)로 보내는 최종 제출 데이터. 모든 항목이 같은 sessionId에 묶인다.
@@ -95,7 +140,7 @@ export type SurveySubmission = {
   preMood: MoodCheck;
   imageOrder: string[];
   responses: ImageResponse[];
-  postMood: MoodCheck;
+  postMood: PostMoodValue;
 };
 
 // 본조사 응답의 집계값. 개별 응답과 이미지 id는 담지 않고, 건너뛴 응답은 제외한 합계만 둔다.
@@ -112,5 +157,5 @@ export type SurveyResultSummary = {
   participantName: string;
   // 본조사 응답 집계. 유효 응답이 없으면 null이다.
   imageScale: ImageScaleTotals | null;
-  postMood: MoodCheck;
+  postMood: PostMoodValue;
 };

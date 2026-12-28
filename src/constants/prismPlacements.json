@@ -1,0 +1,3072 @@
+[
+  {
+    "placementId": "P001",
+    "emotionId": "113",
+    "label": "고독한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.54,
+    "y": -0.5099999999999999,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P002",
+    "emotionId": "114",
+    "label": "고립된",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.64,
+    "y": -0.24000000000000007,
+    "gridX": 1,
+    "gridY": 3
+  },
+  {
+    "placementId": "P003",
+    "emotionId": "001",
+    "label": "가책을 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.4833333333333334,
+    "y": 0.06999999999999999,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P004",
+    "emotionId": "209",
+    "label": "고마운",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.5,
+    "y": -0.07666666666666666,
+    "gridX": 5,
+    "gridY": 3
+  },
+  {
+    "placementId": "P005",
+    "emotionId": "002",
+    "label": "갈등하는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.47000000000000003,
+    "y": 0.27333333333333343,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P006",
+    "emotionId": "115",
+    "label": "고민하는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.4166666666666667,
+    "y": -0.23666666666666666,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P007",
+    "emotionId": "244",
+    "label": "감개무량한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.32333333333333325,
+    "y": 0.27666666666666667,
+    "gridX": 5,
+    "gridY": 4
+  },
+  {
+    "placementId": "P008",
+    "emotionId": "245",
+    "label": "감격한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.47666666666666657,
+    "y": 0.3966666666666668,
+    "gridX": 5,
+    "gridY": 5
+  },
+  {
+    "placementId": "P009",
+    "emotionId": "012",
+    "label": "곤혹스러운",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5800000000000001,
+    "y": 0.42666666666666675,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P010",
+    "emotionId": "246",
+    "label": "감동받은",
+    "quadrant": "highEnergyPositive",
+    "x": 0.4833333333333334,
+    "y": 0.1566666666666666,
+    "gridX": 5,
+    "gridY": 4
+  },
+  {
+    "placementId": "P011",
+    "emotionId": "013",
+    "label": "골이 난",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5833333333333334,
+    "y": 0.4166666666666667,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P012",
+    "emotionId": "247",
+    "label": "감명받은",
+    "quadrant": "highEnergyPositive",
+    "x": 0.42666666666666675,
+    "y": 0.0033333333333332624,
+    "gridX": 5,
+    "gridY": 4
+  },
+  {
+    "placementId": "P013",
+    "emotionId": "210",
+    "label": "공감하는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.35666666666666674,
+    "y": -0.0866666666666666,
+    "gridX": 5,
+    "gridY": 3
+  },
+  {
+    "placementId": "P014",
+    "emotionId": "204",
+    "label": "감미로운",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.5133333333333333,
+    "y": -0.02333333333333328,
+    "gridX": 5,
+    "gridY": 3
+  },
+  {
+    "placementId": "P015",
+    "emotionId": "015",
+    "label": "공포를 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.56,
+    "y": 0.6733333333333332,
+    "gridX": 2,
+    "gridY": 6
+  },
+  {
+    "placementId": "P016",
+    "emotionId": "116",
+    "label": "공허한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.42333333333333334,
+    "y": -0.4833333333333334,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P017",
+    "emotionId": "248",
+    "label": "감탄한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.3700000000000001,
+    "y": 0.34333333333333343,
+    "gridX": 5,
+    "gridY": 5
+  },
+  {
+    "placementId": "P018",
+    "emotionId": "016",
+    "label": "괘씸한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.63,
+    "y": 0.36666666666666653,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P019",
+    "emotionId": "117",
+    "label": "괴로운",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.6900000000000001,
+    "y": -0.04999999999999997,
+    "gridX": 1,
+    "gridY": 3
+  },
+  {
+    "placementId": "P020",
+    "emotionId": "206",
+    "label": "감회가 새로운",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.2233333333333333,
+    "y": -0.006666666666666672,
+    "gridX": 4,
+    "gridY": 3
+  },
+  {
+    "placementId": "P021",
+    "emotionId": "118",
+    "label": "구슬픈",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.4000000000000001,
+    "y": -0.0866666666666666,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P022",
+    "emotionId": "003",
+    "label": "거부감이 드는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.6733333333333333,
+    "y": 0.18000000000000002,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P023",
+    "emotionId": "119",
+    "label": "권태로운",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.44333333333333336,
+    "y": -0.39666666666666667,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P024",
+    "emotionId": "004",
+    "label": "걱정되는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.35333333333333333,
+    "y": -0.020000000000000018,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P025",
+    "emotionId": "120",
+    "label": "귀찮은",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.47333333333333333,
+    "y": -0.12333333333333336,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P026",
+    "emotionId": "005",
+    "label": "겁이 난",
+    "quadrant": "highEnergyNegative",
+    "x": -0.4633333333333334,
+    "y": 0.5199999999999999,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P027",
+    "emotionId": "121",
+    "label": "그리운",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.12333333333333336,
+    "y": -0.27333333333333326,
+    "gridX": 4,
+    "gridY": 3
+  },
+  {
+    "placementId": "P028",
+    "emotionId": "006",
+    "label": "격노한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.6733333333333333,
+    "y": 0.6299999999999999,
+    "gridX": 1,
+    "gridY": 6
+  },
+  {
+    "placementId": "P029",
+    "emotionId": "017",
+    "label": "근심 걱정하는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5466666666666667,
+    "y": 0.12333333333333336,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P030",
+    "emotionId": "122",
+    "label": "근심하는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.5466666666666667,
+    "y": -0.006666666666666672,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P031",
+    "emotionId": "007",
+    "label": "격분한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.63,
+    "y": 0.6066666666666668,
+    "gridX": 1,
+    "gridY": 6
+  },
+  {
+    "placementId": "P032",
+    "emotionId": "211",
+    "label": "긍지를 느끼는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.5800000000000001,
+    "y": -0.04999999999999997,
+    "gridX": 6,
+    "gridY": 3
+  },
+  {
+    "placementId": "P033",
+    "emotionId": "008",
+    "label": "격앙한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5566666666666666,
+    "y": 0.5266666666666667,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P034",
+    "emotionId": "019",
+    "label": "기겁한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.41999999999999993,
+    "y": 0.5566666666666666,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P035",
+    "emotionId": "009",
+    "label": "격정에 휩싸인",
+    "quadrant": "highEnergyNegative",
+    "x": -0.1433333333333334,
+    "y": 0.5333333333333332,
+    "gridX": 3,
+    "gridY": 5
+  },
+  {
+    "placementId": "P036",
+    "emotionId": "018",
+    "label": "기가 막힌",
+    "quadrant": "highEnergyNegative",
+    "x": -0.44333333333333336,
+    "y": 0.2399999999999999,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P037",
+    "emotionId": "010",
+    "label": "경멸하는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.7533333333333333,
+    "y": 0.5299999999999999,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P038",
+    "emotionId": "253",
+    "label": "기쁜",
+    "quadrant": "highEnergyPositive",
+    "x": 0.6466666666666668,
+    "y": 0.5199999999999999,
+    "gridX": 6,
+    "gridY": 5
+  },
+  {
+    "placementId": "P039",
+    "emotionId": "011",
+    "label": "경악한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.6166666666666667,
+    "y": 0.6766666666666667,
+    "gridX": 1,
+    "gridY": 6
+  },
+  {
+    "placementId": "P040",
+    "emotionId": "123",
+    "label": "기가 죽은",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.49666666666666676,
+    "y": -0.35333333333333333,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P041",
+    "emotionId": "208",
+    "label": "경외심이 드는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.11333333333333329,
+    "y": -0.05666666666666664,
+    "gridX": 4,
+    "gridY": 3
+  },
+  {
+    "placementId": "P042",
+    "emotionId": "020",
+    "label": "긴장한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.25333333333333324,
+    "y": 0.33000000000000007,
+    "gridX": 3,
+    "gridY": 5
+  },
+  {
+    "placementId": "P043",
+    "emotionId": "250",
+    "label": "경쾌한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.6166666666666666,
+    "y": 0.42666666666666675,
+    "gridX": 6,
+    "gridY": 5
+  },
+  {
+    "placementId": "P044",
+    "emotionId": "124",
+    "label": "꺼림직한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.5166666666666666,
+    "y": -0.08000000000000007,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P045",
+    "emotionId": "132",
+    "label": "떨떠름한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.44333333333333336,
+    "y": -0.32666666666666666,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P046",
+    "emotionId": "125",
+    "label": "낙담한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.6633333333333334,
+    "y": -0.25666666666666665,
+    "gridX": 1,
+    "gridY": 3
+  },
+  {
+    "placementId": "P047",
+    "emotionId": "126",
+    "label": "낙망한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.6900000000000001,
+    "y": -0.3166666666666667,
+    "gridX": 1,
+    "gridY": 2
+  },
+  {
+    "placementId": "P048",
+    "emotionId": "127",
+    "label": "낙심한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.61,
+    "y": -0.2666666666666666,
+    "gridX": 1,
+    "gridY": 3
+  },
+  {
+    "placementId": "P049",
+    "emotionId": "133",
+    "label": "막막한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.52,
+    "y": -0.16,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P050",
+    "emotionId": "216",
+    "label": "만족한",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.5466666666666665,
+    "y": -0.006666666666666672,
+    "gridX": 5,
+    "gridY": 3
+  },
+  {
+    "placementId": "P051",
+    "emotionId": "214",
+    "label": "마음이 놓이는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.3266666666666668,
+    "y": -0.5733333333333334,
+    "gridX": 5,
+    "gridY": 1
+  },
+  {
+    "placementId": "P052",
+    "emotionId": "134",
+    "label": "망설이는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.34333333333333327,
+    "y": -0.06333333333333331,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P053",
+    "emotionId": "021",
+    "label": "낯뜨거운",
+    "quadrant": "highEnergyNegative",
+    "x": -0.37333333333333335,
+    "y": 0.43666666666666654,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P054",
+    "emotionId": "135",
+    "label": "망연자실한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.6133333333333333,
+    "y": -0.05666666666666664,
+    "gridX": 1,
+    "gridY": 3
+  },
+  {
+    "placementId": "P055",
+    "emotionId": "257",
+    "label": "매혹된",
+    "quadrant": "highEnergyPositive",
+    "x": 0.27999999999999997,
+    "y": 0.19666666666666663,
+    "gridX": 4,
+    "gridY": 4
+  },
+  {
+    "placementId": "P056",
+    "emotionId": "136",
+    "label": "맥이 빠진",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.5,
+    "y": -0.61,
+    "gridX": 2,
+    "gridY": 1
+  },
+  {
+    "placementId": "P057",
+    "emotionId": "137",
+    "label": "멋쩍은",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.2066666666666667,
+    "y": -0.15000000000000005,
+    "gridX": 3,
+    "gridY": 3
+  },
+  {
+    "placementId": "P058",
+    "emotionId": "254",
+    "label": "놀란",
+    "quadrant": "highEnergyPositive",
+    "x": 0.040000000000000036,
+    "y": 0.5566666666666666,
+    "gridX": 4,
+    "gridY": 5
+  },
+  {
+    "placementId": "P059",
+    "emotionId": "138",
+    "label": "무감동한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.27666666666666667,
+    "y": -0.6266666666666666,
+    "gridX": 3,
+    "gridY": 1
+  },
+  {
+    "placementId": "P060",
+    "emotionId": "139",
+    "label": "무덤덤한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.1433333333333334,
+    "y": -0.45999999999999996,
+    "gridX": 3,
+    "gridY": 2
+  },
+  {
+    "placementId": "P061",
+    "emotionId": "140",
+    "label": "무력한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.6033333333333334,
+    "y": -0.63,
+    "gridX": 1,
+    "gridY": 1
+  },
+  {
+    "placementId": "P062",
+    "emotionId": "141",
+    "label": "무료한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.36999999999999994,
+    "y": -0.59,
+    "gridX": 2,
+    "gridY": 1
+  },
+  {
+    "placementId": "P063",
+    "emotionId": "128",
+    "label": "담담한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.15666666666666673,
+    "y": -0.4333333333333333,
+    "gridX": 3,
+    "gridY": 2
+  },
+  {
+    "placementId": "P064",
+    "emotionId": "129",
+    "label": "답답한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.6,
+    "y": -0.11999999999999995,
+    "gridX": 1,
+    "gridY": 3
+  },
+  {
+    "placementId": "P065",
+    "emotionId": "027",
+    "label": "무서운",
+    "quadrant": "highEnergyNegative",
+    "x": -0.47333333333333333,
+    "y": 0.4633333333333332,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P066",
+    "emotionId": "022",
+    "label": "당혹한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.35333333333333333,
+    "y": 0.3000000000000001,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P067",
+    "emotionId": "023",
+    "label": "당황한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.31000000000000005,
+    "y": 0.27666666666666667,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P068",
+    "emotionId": "142",
+    "label": "무안한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.3633333333333333,
+    "y": -0.10333333333333335,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P069",
+    "emotionId": "130",
+    "label": "덤덤한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.08000000000000007,
+    "y": -0.47000000000000003,
+    "gridX": 3,
+    "gridY": 2
+  },
+  {
+    "placementId": "P070",
+    "emotionId": "258",
+    "label": "뭉클한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.16000000000000014,
+    "y": 0.05000000000000012,
+    "gridX": 4,
+    "gridY": 4
+  },
+  {
+    "placementId": "P071",
+    "emotionId": "255",
+    "label": "도취된",
+    "quadrant": "highEnergyPositive",
+    "x": 0.36666666666666653,
+    "y": 0.31333333333333346,
+    "gridX": 5,
+    "gridY": 5
+  },
+  {
+    "placementId": "P072",
+    "emotionId": "028",
+    "label": "미안한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.3633333333333333,
+    "y": 0.0033333333333332624,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P073",
+    "emotionId": "029",
+    "label": "민망한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.3833333333333333,
+    "y": 0.1299999999999999,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P074",
+    "emotionId": "213",
+    "label": "동경하는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.26999999999999985,
+    "y": -0.09000000000000001,
+    "gridX": 4,
+    "gridY": 3
+  },
+  {
+    "placementId": "P075",
+    "emotionId": "026",
+    "label": "마음이 동요된",
+    "quadrant": "highEnergyNegative",
+    "x": -0.19333333333333336,
+    "y": 0.13999999999999999,
+    "gridX": 3,
+    "gridY": 4
+  },
+  {
+    "placementId": "P076",
+    "emotionId": "031",
+    "label": "반감이 드는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.61,
+    "y": 0.49333333333333346,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P077",
+    "emotionId": "259",
+    "label": "반가운",
+    "quadrant": "highEnergyPositive",
+    "x": 0.6366666666666667,
+    "y": 0.43,
+    "gridX": 6,
+    "gridY": 5
+  },
+  {
+    "placementId": "P078",
+    "emotionId": "024",
+    "label": "두려운",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5233333333333333,
+    "y": 0.4400000000000001,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P079",
+    "emotionId": "260",
+    "label": "반한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.31333333333333346,
+    "y": 0.20999999999999996,
+    "gridX": 5,
+    "gridY": 4
+  },
+  {
+    "placementId": "P080",
+    "emotionId": "256",
+    "label": "들뜬",
+    "quadrant": "highEnergyPositive",
+    "x": 0.3266666666666668,
+    "y": 0.4133333333333334,
+    "gridX": 5,
+    "gridY": 5
+  },
+  {
+    "placementId": "P081",
+    "emotionId": "131",
+    "label": "따분한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.41,
+    "y": -0.47000000000000003,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P082",
+    "emotionId": "032",
+    "label": "발끈한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.47666666666666674,
+    "y": 0.5133333333333333,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P083",
+    "emotionId": "033",
+    "label": "배신감을 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.7566666666666667,
+    "y": 0.5733333333333333,
+    "gridX": 1,
+    "gridY": 6
+  },
+  {
+    "placementId": "P084",
+    "emotionId": "143",
+    "label": "번뇌하는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.38999999999999996,
+    "y": -0.10666666666666662,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P085",
+    "emotionId": "144",
+    "label": "번민하는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.5066666666666667,
+    "y": -0.1766666666666666,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P086",
+    "emotionId": "050",
+    "label": "서러운",
+    "quadrant": "highEnergyNegative",
+    "x": -0.49666666666666676,
+    "y": 0.10666666666666676,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P087",
+    "emotionId": "261",
+    "label": "보람찬",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5633333333333335,
+    "y": 0.22000000000000006,
+    "gridX": 5,
+    "gridY": 4
+  },
+  {
+    "placementId": "P088",
+    "emotionId": "148",
+    "label": "서먹한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.44333333333333336,
+    "y": -0.13000000000000003,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P089",
+    "emotionId": "034",
+    "label": "부끄러운",
+    "quadrant": "highEnergyNegative",
+    "x": -0.39333333333333337,
+    "y": 0.22666666666666657,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P090",
+    "emotionId": "149",
+    "label": "서운한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.3866666666666667,
+    "y": -0.27333333333333326,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P091",
+    "emotionId": "035",
+    "label": "분개한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5933333333333333,
+    "y": 0.5433333333333333,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P092",
+    "emotionId": "266",
+    "label": "설레는",
+    "quadrant": "highEnergyPositive",
+    "x": 0.4033333333333333,
+    "y": 0.41999999999999993,
+    "gridX": 5,
+    "gridY": 5
+  },
+  {
+    "placementId": "P093",
+    "emotionId": "036",
+    "label": "분노한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.7200000000000001,
+    "y": 0.7233333333333333,
+    "gridX": 1,
+    "gridY": 6
+  },
+  {
+    "placementId": "P094",
+    "emotionId": "037",
+    "label": "분통이 터지는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.6900000000000001,
+    "y": 0.5033333333333333,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P095",
+    "emotionId": "051",
+    "label": "섬뜩한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.61,
+    "y": 0.47333333333333333,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P096",
+    "emotionId": "038",
+    "label": "분한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5933333333333333,
+    "y": 0.47000000000000003,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P097",
+    "emotionId": "150",
+    "label": "섭섭한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.5099999999999999,
+    "y": -0.05666666666666664,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P098",
+    "emotionId": "039",
+    "label": "불만스러운",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5099999999999999,
+    "y": 0.3099999999999999,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P099",
+    "emotionId": "052",
+    "label": "성난",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5566666666666666,
+    "y": 0.6999999999999998,
+    "gridX": 2,
+    "gridY": 6
+  },
+  {
+    "placementId": "P100",
+    "emotionId": "220",
+    "label": "성취감을 느끼는",
+    "quadrant": "highEnergyPositive",
+    "x": 0.6133333333333333,
+    "y": 0.5,
+    "gridX": 6,
+    "gridY": 5
+  },
+  {
+    "placementId": "P101",
+    "emotionId": "040",
+    "label": "불안한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.49666666666666676,
+    "y": 0.2933333333333333,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P102",
+    "emotionId": "041",
+    "label": "불쾌한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.6233333333333334,
+    "y": 0.48666666666666664,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P103",
+    "emotionId": "151",
+    "label": "소외된",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.6133333333333333,
+    "y": -0.3333333333333333,
+    "gridX": 1,
+    "gridY": 2
+  },
+  {
+    "placementId": "P104",
+    "emotionId": "042",
+    "label": "불편한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.49000000000000005,
+    "y": 0.15000000000000005,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P105",
+    "emotionId": "053",
+    "label": "속상한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.56,
+    "y": 0.16000000000000014,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P106",
+    "emotionId": "043",
+    "label": "불행한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.6133333333333333,
+    "y": 0.06333333333333346,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P107",
+    "emotionId": "267",
+    "label": "속시원한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.47666666666666657,
+    "y": 0.05000000000000012,
+    "gridX": 5,
+    "gridY": 4
+  },
+  {
+    "placementId": "P108",
+    "emotionId": "054",
+    "label": "속이 타는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5,
+    "y": 0.30666666666666664,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P109",
+    "emotionId": "044",
+    "label": "비애를 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.43,
+    "y": 0.13666666666666671,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P110",
+    "emotionId": "045",
+    "label": "비장한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.21333333333333337,
+    "y": 0.40666666666666657,
+    "gridX": 3,
+    "gridY": 5
+  },
+  {
+    "placementId": "P111",
+    "emotionId": "152",
+    "label": "수심에 잠긴",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.47000000000000003,
+    "y": -0.19666666666666663,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P112",
+    "emotionId": "046",
+    "label": "비참한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.6966666666666667,
+    "y": 0.1299999999999999,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P113",
+    "emotionId": "055",
+    "label": "수치스러운",
+    "quadrant": "highEnergyNegative",
+    "x": -0.6133333333333333,
+    "y": 0.25333333333333324,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P114",
+    "emotionId": "047",
+    "label": "비탄에 잠긴",
+    "quadrant": "highEnergyNegative",
+    "x": -0.6266666666666666,
+    "y": 0.34333333333333343,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P115",
+    "emotionId": "048",
+    "label": "비통한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.7333333333333334,
+    "y": 0.36666666666666653,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P116",
+    "emotionId": "153",
+    "label": "슬픈",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.4366666666666667,
+    "y": -0.18666666666666668,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P117",
+    "emotionId": "262",
+    "label": "뿌듯한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5833333333333334,
+    "y": 0.20999999999999996,
+    "gridX": 6,
+    "gridY": 4
+  },
+  {
+    "placementId": "P118",
+    "emotionId": "263",
+    "label": "사랑스러운",
+    "quadrant": "highEnergyPositive",
+    "x": 0.6966666666666667,
+    "y": 0.1733333333333332,
+    "gridX": 6,
+    "gridY": 4
+  },
+  {
+    "placementId": "P119",
+    "emotionId": "154",
+    "label": "시무룩한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.4333333333333333,
+    "y": -0.4566666666666667,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P120",
+    "emotionId": "025",
+    "label": "마음에 사무치는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5033333333333333,
+    "y": 0.26999999999999985,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P121",
+    "emotionId": "155",
+    "label": "시원섭섭한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.036666666666666625,
+    "y": -0.13000000000000003,
+    "gridX": 3,
+    "gridY": 3
+  },
+  {
+    "placementId": "P122",
+    "emotionId": "264",
+    "label": "살맛 나는",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5833333333333334,
+    "y": 0.3866666666666667,
+    "gridX": 6,
+    "gridY": 5
+  },
+  {
+    "placementId": "P123",
+    "emotionId": "156",
+    "label": "시큰둥한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.37333333333333335,
+    "y": -0.2833333333333334,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P124",
+    "emotionId": "145",
+    "label": "상실감을 느끼는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.57,
+    "y": -0.2833333333333334,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P125",
+    "emotionId": "146",
+    "label": "상심한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.5733333333333334,
+    "y": -0.16,
+    "gridX": 1,
+    "gridY": 3
+  },
+  {
+    "placementId": "P126",
+    "emotionId": "056",
+    "label": "신경질이 나는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.6366666666666667,
+    "y": 0.5033333333333333,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P127",
+    "emotionId": "219",
+    "label": "상쾌한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.6633333333333334,
+    "y": 0.3866666666666667,
+    "gridX": 6,
+    "gridY": 5
+  },
+  {
+    "placementId": "P128",
+    "emotionId": "268",
+    "label": "신나는",
+    "quadrant": "highEnergyPositive",
+    "x": 0.6533333333333333,
+    "y": 0.6299999999999999,
+    "gridX": 6,
+    "gridY": 6
+  },
+  {
+    "placementId": "P129",
+    "emotionId": "265",
+    "label": "상큼한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5366666666666667,
+    "y": 0.10666666666666676,
+    "gridX": 5,
+    "gridY": 4
+  },
+  {
+    "placementId": "P130",
+    "emotionId": "269",
+    "label": "신명 나는",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5366666666666667,
+    "y": 0.4533333333333334,
+    "gridX": 5,
+    "gridY": 5
+  },
+  {
+    "placementId": "P131",
+    "emotionId": "049",
+    "label": "샘이 나는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.4166666666666667,
+    "y": 0.3266666666666668,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P132",
+    "emotionId": "270",
+    "label": "신바람 나는",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5733333333333333,
+    "y": 0.5666666666666668,
+    "gridX": 6,
+    "gridY": 5
+  },
+  {
+    "placementId": "P133",
+    "emotionId": "147",
+    "label": "서글픈",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.5566666666666666,
+    "y": -0.06333333333333331,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P134",
+    "emotionId": "157",
+    "label": "실망한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.6033333333333334,
+    "y": -0.2333333333333334,
+    "gridX": 1,
+    "gridY": 3
+  },
+  {
+    "placementId": "P135",
+    "emotionId": "158",
+    "label": "실의에 빠진",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.5633333333333334,
+    "y": -0.1333333333333333,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P136",
+    "emotionId": "173",
+    "label": "애잔한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.18666666666666668,
+    "y": -0.32666666666666666,
+    "gridX": 3,
+    "gridY": 2
+  },
+  {
+    "placementId": "P137",
+    "emotionId": "057",
+    "label": "싫은",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5866666666666666,
+    "y": 0.25333333333333324,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P138",
+    "emotionId": "159",
+    "label": "싫증 나는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.5166666666666666,
+    "y": -0.020000000000000018,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P139",
+    "emotionId": "174",
+    "label": "애증을 느끼는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.4266666666666666,
+    "y": -0.020000000000000018,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P140",
+    "emotionId": "160",
+    "label": "심드렁한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.4000000000000001,
+    "y": -0.2266666666666667,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P141",
+    "emotionId": "058",
+    "label": "심란한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.47000000000000003,
+    "y": 0.0033333333333332624,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P142",
+    "emotionId": "161",
+    "label": "심심한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.22999999999999998,
+    "y": -0.4466666666666666,
+    "gridX": 3,
+    "gridY": 2
+  },
+  {
+    "placementId": "P143",
+    "emotionId": "061",
+    "label": "애가 타는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5166666666666666,
+    "y": 0.35666666666666674,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P144",
+    "emotionId": "063",
+    "label": "애통한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.6433333333333334,
+    "y": 0.27666666666666667,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P145",
+    "emotionId": "162",
+    "label": "싱숭생숭한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.3033333333333334,
+    "y": -0.20999999999999996,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P146",
+    "emotionId": "271",
+    "label": "애틋한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.13666666666666671,
+    "y": 0.05333333333333338,
+    "gridX": 4,
+    "gridY": 4
+  },
+  {
+    "placementId": "P147",
+    "emotionId": "163",
+    "label": "쑥스러운",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.18666666666666668,
+    "y": -0.14666666666666664,
+    "gridX": 3,
+    "gridY": 3
+  },
+  {
+    "placementId": "P148",
+    "emotionId": "164",
+    "label": "쓸쓸한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.48666666666666664,
+    "y": -0.4000000000000001,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P149",
+    "emotionId": "064",
+    "label": "야속한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5466666666666667,
+    "y": 0.18666666666666654,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P150",
+    "emotionId": "165",
+    "label": "씁쓸한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.4533333333333333,
+    "y": -0.30666666666666664,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P151",
+    "emotionId": "065",
+    "label": "약이 오르는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.45999999999999996,
+    "y": 0.3366666666666666,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P152",
+    "emotionId": "221",
+    "label": "아련한",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.010000000000000083,
+    "y": -0.2966666666666667,
+    "gridX": 4,
+    "gridY": 2
+  },
+  {
+    "placementId": "P153",
+    "emotionId": "175",
+    "label": "어이없는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.36999999999999994,
+    "y": -0.06000000000000005,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P154",
+    "emotionId": "166",
+    "label": "아쉬운",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.31000000000000005,
+    "y": -0.14666666666666664,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P155",
+    "emotionId": "066",
+    "label": "억울한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.7000000000000001,
+    "y": 0.13666666666666671,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P156",
+    "emotionId": "067",
+    "label": "언짢은",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5,
+    "y": 0.0433333333333333,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P157",
+    "emotionId": "176",
+    "label": "여한이 남는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.2833333333333334,
+    "y": -0.12333333333333336,
+    "gridX": 3,
+    "gridY": 3
+  },
+  {
+    "placementId": "P158",
+    "emotionId": "167",
+    "label": "아연한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.3666666666666667,
+    "y": -0.25333333333333324,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P159",
+    "emotionId": "068",
+    "label": "역겨운",
+    "quadrant": "highEnergyNegative",
+    "x": -0.7766666666666667,
+    "y": 0.37666666666666665,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P160",
+    "emotionId": "069",
+    "label": "역정이 나는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.32666666666666666,
+    "y": 0.39333333333333326,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P161",
+    "emotionId": "059",
+    "label": "안달 나는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.49333333333333335,
+    "y": 0.3099999999999999,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P162",
+    "emotionId": "177",
+    "label": "연민을 느끼는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.04666666666666671,
+    "y": -0.22000000000000006,
+    "gridX": 3,
+    "gridY": 3
+  },
+  {
+    "placementId": "P163",
+    "emotionId": "222",
+    "label": "안도한",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.26000000000000006,
+    "y": -0.6633333333333334,
+    "gridX": 4,
+    "gridY": 1
+  },
+  {
+    "placementId": "P164",
+    "emotionId": "223",
+    "label": "안락한",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.47000000000000003,
+    "y": -0.7000000000000001,
+    "gridX": 5,
+    "gridY": 1
+  },
+  {
+    "placementId": "P165",
+    "emotionId": "227",
+    "label": "연정을 느끼는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.30666666666666664,
+    "y": -0.12333333333333336,
+    "gridX": 5,
+    "gridY": 3
+  },
+  {
+    "placementId": "P166",
+    "emotionId": "224",
+    "label": "안심이 되는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.3333333333333333,
+    "y": -0.5366666666666666,
+    "gridX": 5,
+    "gridY": 2
+  },
+  {
+    "placementId": "P167",
+    "emotionId": "272",
+    "label": "열광하는",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5066666666666665,
+    "y": 0.8866666666666667,
+    "gridX": 5,
+    "gridY": 7
+  },
+  {
+    "placementId": "P168",
+    "emotionId": "070",
+    "label": "열등감을 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.7133333333333333,
+    "y": 0.2866666666666668,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P169",
+    "emotionId": "225",
+    "label": "안정된",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.3700000000000001,
+    "y": -0.5633333333333334,
+    "gridX": 5,
+    "gridY": 2
+  },
+  {
+    "placementId": "P170",
+    "emotionId": "168",
+    "label": "안타까운",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.3499999999999999,
+    "y": -0.16,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P171",
+    "emotionId": "169",
+    "label": "암담한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.7366666666666667,
+    "y": -0.2233333333333333,
+    "gridX": 1,
+    "gridY": 3
+  },
+  {
+    "placementId": "P172",
+    "emotionId": "178",
+    "label": "염려되는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.4133333333333334,
+    "y": -0.016666666666666607,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P173",
+    "emotionId": "170",
+    "label": "암울한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.6733333333333333,
+    "y": -0.22999999999999998,
+    "gridX": 1,
+    "gridY": 3
+  },
+  {
+    "placementId": "P174",
+    "emotionId": "274",
+    "label": "영광스러운",
+    "quadrant": "highEnergyPositive",
+    "x": 0.6633333333333334,
+    "y": 0.4000000000000001,
+    "gridX": 6,
+    "gridY": 5
+  },
+  {
+    "placementId": "P175",
+    "emotionId": "060",
+    "label": "애가 끓는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.35333333333333333,
+    "y": 0.44333333333333336,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P176",
+    "emotionId": "062",
+    "label": "애달픈",
+    "quadrant": "highEnergyNegative",
+    "x": -0.3499999999999999,
+    "y": 0.006666666666666525,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P177",
+    "emotionId": "179",
+    "label": "외로운",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.5733333333333334,
+    "y": -0.4133333333333334,
+    "gridX": 1,
+    "gridY": 2
+  },
+  {
+    "placementId": "P178",
+    "emotionId": "180",
+    "label": "우려되는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.47000000000000003,
+    "y": -0.016666666666666607,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P179",
+    "emotionId": "071",
+    "label": "우스운",
+    "quadrant": "highEnergyNegative",
+    "x": -0.09333333333333327,
+    "y": 0.1466666666666668,
+    "gridX": 3,
+    "gridY": 4
+  },
+  {
+    "placementId": "P180",
+    "emotionId": "171",
+    "label": "애석한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.44333333333333336,
+    "y": -0.0733333333333334,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P181",
+    "emotionId": "181",
+    "label": "우울한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.5033333333333333,
+    "y": -0.4000000000000001,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P182",
+    "emotionId": "172",
+    "label": "애수에 잠긴",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.02333333333333328,
+    "y": -0.10333333333333335,
+    "gridX": 3,
+    "gridY": 3
+  },
+  {
+    "placementId": "P183",
+    "emotionId": "072",
+    "label": "울분을 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5433333333333333,
+    "y": 0.5800000000000001,
+    "gridX": 2,
+    "gridY": 6
+  },
+  {
+    "placementId": "P184",
+    "emotionId": "182",
+    "label": "울적한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.48,
+    "y": -0.4566666666666667,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P185",
+    "emotionId": "087",
+    "label": "조마조마한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.3466666666666667,
+    "y": 0.42666666666666675,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P186",
+    "emotionId": "073",
+    "label": "원망하는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.7133333333333333,
+    "y": 0.20999999999999996,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P187",
+    "emotionId": "088",
+    "label": "조바심이 나는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.4000000000000001,
+    "y": 0.4033333333333333,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P188",
+    "emotionId": "074",
+    "label": "원통한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.7166666666666667,
+    "y": 0.40666666666666657,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P189",
+    "emotionId": "282",
+    "label": "좋은",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5133333333333333,
+    "y": 0.37666666666666665,
+    "gridX": 5,
+    "gridY": 5
+  },
+  {
+    "placementId": "P190",
+    "emotionId": "075",
+    "label": "원한이 맺힌",
+    "quadrant": "highEnergyNegative",
+    "x": -0.71,
+    "y": 0.5366666666666667,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P191",
+    "emotionId": "089",
+    "label": "좌절한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.71,
+    "y": -0.09999999999999994,
+    "gridX": 1,
+    "gridY": 3
+  },
+  {
+    "placementId": "P192",
+    "emotionId": "076",
+    "label": "위압감을 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.56,
+    "y": 0.3266666666666668,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P193",
+    "emotionId": "187",
+    "label": "죄송스러운",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.43999999999999995,
+    "y": -0.036666666666666625,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P194",
+    "emotionId": "183",
+    "label": "위축된",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.4833333333333334,
+    "y": -0.11000000000000003,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P195",
+    "emotionId": "188",
+    "label": "죄스러운",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.6,
+    "y": -0.020000000000000018,
+    "gridX": 1,
+    "gridY": 3
+  },
+  {
+    "placementId": "P196",
+    "emotionId": "077",
+    "label": "위화감이 드는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.45,
+    "y": 0.18666666666666654,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P197",
+    "emotionId": "090",
+    "label": "죄의식을 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.6566666666666667,
+    "y": 0.040000000000000036,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P198",
+    "emotionId": "078",
+    "label": "유감스러운",
+    "quadrant": "highEnergyNegative",
+    "x": -0.4266666666666666,
+    "y": 0.05333333333333338,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P199",
+    "emotionId": "091",
+    "label": "죄책감을 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.6233333333333334,
+    "y": 0.023333333333333428,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P200",
+    "emotionId": "275",
+    "label": "유쾌한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5266666666666667,
+    "y": 0.4566666666666667,
+    "gridX": 5,
+    "gridY": 5
+  },
+  {
+    "placementId": "P201",
+    "emotionId": "189",
+    "label": "주눅 든",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.5666666666666668,
+    "y": -0.4033333333333333,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P202",
+    "emotionId": "184",
+    "label": "음울한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.6433333333333334,
+    "y": -0.30666666666666664,
+    "gridX": 1,
+    "gridY": 2
+  },
+  {
+    "placementId": "P203",
+    "emotionId": "283",
+    "label": "즐거운",
+    "quadrant": "highEnergyPositive",
+    "x": 0.6299999999999999,
+    "y": 0.5133333333333333,
+    "gridX": 6,
+    "gridY": 5
+  },
+  {
+    "placementId": "P204",
+    "emotionId": "185",
+    "label": "의기소침한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.49666666666666676,
+    "y": -0.4033333333333333,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P205",
+    "emotionId": "276",
+    "label": "의기양양한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.30666666666666664,
+    "y": 0.4133333333333334,
+    "gridX": 5,
+    "gridY": 5
+  },
+  {
+    "placementId": "P206",
+    "emotionId": "093",
+    "label": "증오하는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.75,
+    "y": 0.6166666666666666,
+    "gridX": 1,
+    "gridY": 6
+  },
+  {
+    "placementId": "P207",
+    "emotionId": "190",
+    "label": "지겨운",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.49666666666666676,
+    "y": -0.2666666666666666,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P208",
+    "emotionId": "079",
+    "label": "의심이 드는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5566666666666666,
+    "y": 0.09999999999999994,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P209",
+    "emotionId": "080",
+    "label": "의아한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.2333333333333334,
+    "y": 0.033333333333333215,
+    "gridX": 3,
+    "gridY": 4
+  },
+  {
+    "placementId": "P210",
+    "emotionId": "191",
+    "label": "지루한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.4533333333333333,
+    "y": -0.62,
+    "gridX": 2,
+    "gridY": 1
+  },
+  {
+    "placementId": "P211",
+    "emotionId": "081",
+    "label": "자괴감을 느끼는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.5766666666666667,
+    "y": -0.06000000000000005,
+    "gridX": 1,
+    "gridY": 3
+  },
+  {
+    "placementId": "P212",
+    "emotionId": "094",
+    "label": "진저리 나는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.6433333333333334,
+    "y": 0.2233333333333333,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P213",
+    "emotionId": "229",
+    "label": "자긍심을 느끼는",
+    "quadrant": "highEnergyPositive",
+    "x": 0.4566666666666667,
+    "y": 0.16000000000000014,
+    "gridX": 5,
+    "gridY": 4
+  },
+  {
+    "placementId": "P214",
+    "emotionId": "095",
+    "label": "질겁한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5166666666666666,
+    "y": 0.47000000000000003,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P215",
+    "emotionId": "082",
+    "label": "자기혐오를 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.7033333333333335,
+    "y": 0.2666666666666666,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P216",
+    "emotionId": "192",
+    "label": "질린",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.57,
+    "y": -0.020000000000000018,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P217",
+    "emotionId": "277",
+    "label": "자랑스러운",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5733333333333333,
+    "y": 0.3266666666666668,
+    "gridX": 6,
+    "gridY": 5
+  },
+  {
+    "placementId": "P218",
+    "emotionId": "096",
+    "label": "질투하는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.47333333333333333,
+    "y": 0.4166666666666667,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P219",
+    "emotionId": "278",
+    "label": "자신만만한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.42666666666666675,
+    "y": 0.4400000000000001,
+    "gridX": 5,
+    "gridY": 5
+  },
+  {
+    "placementId": "P220",
+    "emotionId": "231",
+    "label": "자족하는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.3700000000000001,
+    "y": -0.036666666666666625,
+    "gridX": 5,
+    "gridY": 3
+  },
+  {
+    "placementId": "P221",
+    "emotionId": "284",
+    "label": "찡한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.029999999999999954,
+    "y": 0.2233333333333333,
+    "gridX": 4,
+    "gridY": 4
+  },
+  {
+    "placementId": "P222",
+    "emotionId": "083",
+    "label": "자책하는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5866666666666666,
+    "y": 0.06666666666666672,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P223",
+    "emotionId": "193",
+    "label": "착잡한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.38999999999999996,
+    "y": -0.38999999999999996,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P224",
+    "emotionId": "279",
+    "label": "재미있는",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5733333333333333,
+    "y": 0.26333333333333336,
+    "gridX": 6,
+    "gridY": 4
+  },
+  {
+    "placementId": "P225",
+    "emotionId": "194",
+    "label": "참담한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.8266666666666667,
+    "y": -0.24666666666666673,
+    "gridX": 1,
+    "gridY": 3
+  },
+  {
+    "placementId": "P226",
+    "emotionId": "097",
+    "label": "창피한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.48666666666666664,
+    "y": 0.06666666666666672,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P227",
+    "emotionId": "186",
+    "label": "적적한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.35333333333333333,
+    "y": -0.21666666666666665,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P228",
+    "emotionId": "195",
+    "label": "처량한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.49666666666666676,
+    "y": -0.39666666666666667,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P229",
+    "emotionId": "196",
+    "label": "처연한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.3833333333333333,
+    "y": -0.3133333333333333,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P230",
+    "emotionId": "085",
+    "label": "절망한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.6966666666666667,
+    "y": -0.04666666666666671,
+    "gridX": 1,
+    "gridY": 3
+  },
+  {
+    "placementId": "P231",
+    "emotionId": "086",
+    "label": "절박한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5766666666666667,
+    "y": 0.42666666666666675,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P232",
+    "emotionId": "197",
+    "label": "체념한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.5099999999999999,
+    "y": -0.2833333333333334,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P233",
+    "emotionId": "232",
+    "label": "정감이 드는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.5199999999999999,
+    "y": -0.18666666666666668,
+    "gridX": 5,
+    "gridY": 3
+  },
+  {
+    "placementId": "P234",
+    "emotionId": "098",
+    "label": "초조한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.41999999999999993,
+    "y": 0.2933333333333333,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P235",
+    "emotionId": "280",
+    "label": "정겨운",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5199999999999999,
+    "y": 0.006666666666666525,
+    "gridX": 5,
+    "gridY": 4
+  },
+  {
+    "placementId": "P236",
+    "emotionId": "285",
+    "label": "충족감을 느끼는",
+    "quadrant": "highEnergyPositive",
+    "x": 0.4233333333333332,
+    "y": 0.05000000000000012,
+    "gridX": 5,
+    "gridY": 4
+  },
+  {
+    "placementId": "P237",
+    "emotionId": "203",
+    "label": "허탈한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.44333333333333336,
+    "y": -0.2666666666666666,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P238",
+    "emotionId": "198",
+    "label": "침울한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.6566666666666667,
+    "y": -0.3833333333333333,
+    "gridX": 1,
+    "gridY": 2
+  },
+  {
+    "placementId": "P239",
+    "emotionId": "105",
+    "label": "혼비백산한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.56,
+    "y": 0.6600000000000001,
+    "gridX": 2,
+    "gridY": 6
+  },
+  {
+    "placementId": "P240",
+    "emotionId": "099",
+    "label": "침통한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.6766666666666667,
+    "y": 0.13666666666666671,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P241",
+    "emotionId": "241",
+    "label": "홀가분한",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.7466666666666667,
+    "y": -0.24666666666666673,
+    "gridX": 6,
+    "gridY": 3
+  },
+  {
+    "placementId": "P242",
+    "emotionId": "106",
+    "label": "화난",
+    "quadrant": "highEnergyNegative",
+    "x": -0.61,
+    "y": 0.6366666666666667,
+    "gridX": 1,
+    "gridY": 6
+  },
+  {
+    "placementId": "P243",
+    "emotionId": "107",
+    "label": "환멸을 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.7633333333333333,
+    "y": 0.54,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P244",
+    "emotionId": "286",
+    "label": "쾌감을 느끼는",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5966666666666667,
+    "y": 0.6366666666666667,
+    "gridX": 6,
+    "gridY": 6
+  },
+  {
+    "placementId": "P245",
+    "emotionId": "288",
+    "label": "환희에 찬",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5733333333333333,
+    "y": 0.5133333333333333,
+    "gridX": 6,
+    "gridY": 5
+  },
+  {
+    "placementId": "P246",
+    "emotionId": "233",
+    "label": "태평스러운",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.18333333333333326,
+    "y": -0.5166666666666666,
+    "gridX": 4,
+    "gridY": 2
+  },
+  {
+    "placementId": "P247",
+    "emotionId": "289",
+    "label": "황공한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.08333333333333333,
+    "y": 0.19000000000000009,
+    "gridX": 4,
+    "gridY": 4
+  },
+  {
+    "placementId": "P248",
+    "emotionId": "108",
+    "label": "황당한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.2333333333333334,
+    "y": 0.30666666666666664,
+    "gridX": 3,
+    "gridY": 5
+  },
+  {
+    "placementId": "P249",
+    "emotionId": "290",
+    "label": "황송한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.023333333333333428,
+    "y": 0.05999999999999991,
+    "gridX": 4,
+    "gridY": 4
+  },
+  {
+    "placementId": "P250",
+    "emotionId": "287",
+    "label": "통쾌한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5966666666666667,
+    "y": 0.57,
+    "gridX": 6,
+    "gridY": 5
+  },
+  {
+    "placementId": "P251",
+    "emotionId": "291",
+    "label": "황홀한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5733333333333333,
+    "y": 0.3799999999999999,
+    "gridX": 6,
+    "gridY": 5
+  },
+  {
+    "placementId": "P252",
+    "emotionId": "100",
+    "label": "통한을 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.6133333333333333,
+    "y": 0.31333333333333346,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P253",
+    "emotionId": "101",
+    "label": "패배감을 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.79,
+    "y": 0.06666666666666672,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P254",
+    "emotionId": "109",
+    "label": "회한이 남는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5033333333333333,
+    "y": 0.13666666666666671,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P255",
+    "emotionId": "234",
+    "label": "편안한",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.4666666666666668,
+    "y": -0.5566666666666666,
+    "gridX": 5,
+    "gridY": 2
+  },
+  {
+    "placementId": "P256",
+    "emotionId": "242",
+    "label": "후련한",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.44333333333333336,
+    "y": -0.13000000000000003,
+    "gridX": 5,
+    "gridY": 3
+  },
+  {
+    "placementId": "P257",
+    "emotionId": "235",
+    "label": "편한",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.5133333333333333,
+    "y": -0.4333333333333333,
+    "gridX": 5,
+    "gridY": 2
+  },
+  {
+    "placementId": "P258",
+    "emotionId": "110",
+    "label": "후회되는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5166666666666666,
+    "y": 0.01999999999999987,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P259",
+    "emotionId": "236",
+    "label": "평안한",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.5433333333333333,
+    "y": -0.6466666666666666,
+    "gridX": 5,
+    "gridY": 1
+  },
+  {
+    "placementId": "P260",
+    "emotionId": "243",
+    "label": "흐뭇한",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.49333333333333346,
+    "y": -0.04999999999999997,
+    "gridX": 5,
+    "gridY": 3
+  },
+  {
+    "placementId": "P261",
+    "emotionId": "237",
+    "label": "평온한",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.48666666666666664,
+    "y": -0.5133333333333333,
+    "gridX": 5,
+    "gridY": 2
+  },
+  {
+    "placementId": "P262",
+    "emotionId": "238",
+    "label": "평화로운",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.54,
+    "y": -0.5866666666666666,
+    "gridX": 5,
+    "gridY": 1
+  },
+  {
+    "placementId": "P263",
+    "emotionId": "292",
+    "label": "흡족한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5899999999999999,
+    "y": 0.04666666666666656,
+    "gridX": 6,
+    "gridY": 4
+  },
+  {
+    "placementId": "P264",
+    "emotionId": "199",
+    "label": "풀이 죽은",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.5,
+    "y": -0.4366666666666667,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P265",
+    "emotionId": "293",
+    "label": "흥겨운",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5733333333333333,
+    "y": 0.5,
+    "gridX": 6,
+    "gridY": 5
+  },
+  {
+    "placementId": "P266",
+    "emotionId": "295",
+    "label": "흥이 나는",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5,
+    "y": 0.6666666666666666,
+    "gridX": 5,
+    "gridY": 6
+  },
+  {
+    "placementId": "P267",
+    "emotionId": "103",
+    "label": "한이 맺힌",
+    "quadrant": "highEnergyNegative",
+    "x": -0.7999999999999999,
+    "y": 0.3633333333333333,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P268",
+    "emotionId": "102",
+    "label": "한스러운",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5766666666666667,
+    "y": 0.0433333333333333,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P269",
+    "emotionId": "239",
+    "label": "행복한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.7200000000000001,
+    "y": 0.2333333333333334,
+    "gridX": 6,
+    "gridY": 4
+  },
+  {
+    "placementId": "P270",
+    "emotionId": "200",
+    "label": "허망한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.63,
+    "y": -0.37666666666666665,
+    "gridX": 1,
+    "gridY": 2
+  },
+  {
+    "placementId": "P271",
+    "emotionId": "201",
+    "label": "허무한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.5733333333333334,
+    "y": -0.36000000000000004,
+    "gridX": 1,
+    "gridY": 2
+  },
+  {
+    "placementId": "P272",
+    "emotionId": "296",
+    "label": "희열을 느끼는",
+    "quadrant": "highEnergyPositive",
+    "x": 0.4400000000000001,
+    "y": 0.48000000000000015,
+    "gridX": 5,
+    "gridY": 5
+  },
+  {
+    "placementId": "P273",
+    "emotionId": "202",
+    "label": "허전한",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.3633333333333333,
+    "y": -0.49000000000000005,
+    "gridX": 2,
+    "gridY": 2
+  },
+  {
+    "placementId": "P274",
+    "emotionId": "297",
+    "label": "희희낙락하는",
+    "quadrant": "highEnergyPositive",
+    "x": 0.23666666666666666,
+    "y": 0.2666666666666666,
+    "gridX": 4,
+    "gridY": 4
+  },
+  {
+    "placementId": "P275",
+    "emotionId": "205",
+    "label": "감사하는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.74,
+    "y": -0.41000000000000003,
+    "gridX": 6,
+    "gridY": 2
+  },
+  {
+    "placementId": "P276",
+    "emotionId": "207",
+    "label": "감흥을 느끼는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.36250000000000004,
+    "y": -0.135,
+    "gridX": 5,
+    "gridY": 3
+  },
+  {
+    "placementId": "P277",
+    "emotionId": "004",
+    "label": "걱정되는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.41000000000000003,
+    "y": 0.15749999999999997,
+    "gridX": 2,
+    "gridY": 4
+  },
+  {
+    "placementId": "P278",
+    "emotionId": "249",
+    "label": "경이로운",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5925,
+    "y": 0.2749999999999999,
+    "gridX": 6,
+    "gridY": 4
+  },
+  {
+    "placementId": "P279",
+    "emotionId": "251",
+    "label": "경탄한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.32499999999999996,
+    "y": 0.1825000000000001,
+    "gridX": 5,
+    "gridY": 4
+  },
+  {
+    "placementId": "P280",
+    "emotionId": "111",
+    "label": "고뇌하는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.16999999999999993,
+    "y": -0.17999999999999994,
+    "gridX": 3,
+    "gridY": 3
+  },
+  {
+    "placementId": "P281",
+    "emotionId": "121",
+    "label": "그리운",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.10499999999999998,
+    "y": -0.1625000000000001,
+    "gridX": 3,
+    "gridY": 3
+  },
+  {
+    "placementId": "P282",
+    "emotionId": "252",
+    "label": "기대되는",
+    "quadrant": "highEnergyPositive",
+    "x": 0.3474999999999999,
+    "y": 0.25249999999999995,
+    "gridX": 5,
+    "gridY": 4
+  },
+  {
+    "placementId": "P283",
+    "emotionId": "215",
+    "label": "만족스러운",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.6475,
+    "y": -0.4075,
+    "gridX": 6,
+    "gridY": 2
+  },
+  {
+    "placementId": "P284",
+    "emotionId": "217",
+    "label": "보람 있는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.5674999999999999,
+    "y": -0.35250000000000004,
+    "gridX": 5,
+    "gridY": 2
+  },
+  {
+    "placementId": "P285",
+    "emotionId": "218",
+    "label": "사랑하는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.7925,
+    "y": -0.11499999999999999,
+    "gridX": 6,
+    "gridY": 3
+  },
+  {
+    "placementId": "P286",
+    "emotionId": "219",
+    "label": "상쾌한",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.7525,
+    "y": -0.1875,
+    "gridX": 6,
+    "gridY": 3
+  },
+  {
+    "placementId": "P287",
+    "emotionId": "220",
+    "label": "성취감을 느끼는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.665,
+    "y": -0.16500000000000004,
+    "gridX": 6,
+    "gridY": 3
+  },
+  {
+    "placementId": "P288",
+    "emotionId": "226",
+    "label": "애정을 느끼는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.6525000000000001,
+    "y": -0.22750000000000004,
+    "gridX": 6,
+    "gridY": 3
+  },
+  {
+    "placementId": "P289",
+    "emotionId": "273",
+    "label": "열정적인",
+    "quadrant": "highEnergyPositive",
+    "x": 0.5774999999999999,
+    "y": 0.3899999999999999,
+    "gridX": 6,
+    "gridY": 5
+  },
+  {
+    "placementId": "P290",
+    "emotionId": "228",
+    "label": "온정을 느끼는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.665,
+    "y": -0.6625,
+    "gridX": 6,
+    "gridY": 1
+  },
+  {
+    "placementId": "P291",
+    "emotionId": "081",
+    "label": "자괴감을 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5925,
+    "y": 0.1625000000000001,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P292",
+    "emotionId": "229",
+    "label": "자긍심을 느끼는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.6174999999999999,
+    "y": -0.4125,
+    "gridX": 6,
+    "gridY": 2
+  },
+  {
+    "placementId": "P293",
+    "emotionId": "230",
+    "label": "자부심을 느끼는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.5175000000000001,
+    "y": -0.26249999999999996,
+    "gridX": 5,
+    "gridY": 3
+  },
+  {
+    "placementId": "P294",
+    "emotionId": "084",
+    "label": "적개심을 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.5575,
+    "y": 0.42999999999999994,
+    "gridX": 2,
+    "gridY": 5
+  },
+  {
+    "placementId": "P295",
+    "emotionId": "085",
+    "label": "절망한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.7225,
+    "y": 0.3025,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P296",
+    "emotionId": "281",
+    "label": "정열적인",
+    "quadrant": "highEnergyPositive",
+    "x": 0.575,
+    "y": 0.05750000000000011,
+    "gridX": 6,
+    "gridY": 4
+  },
+  {
+    "placementId": "P297",
+    "emotionId": "089",
+    "label": "좌절한",
+    "quadrant": "highEnergyNegative",
+    "x": -0.7,
+    "y": 0.14500000000000002,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P298",
+    "emotionId": "104",
+    "label": "혐오감을 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.76,
+    "y": 0.45500000000000007,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P299",
+    "emotionId": "240",
+    "label": "호감이 드는",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.615,
+    "y": -0.12749999999999995,
+    "gridX": 6,
+    "gridY": 3
+  },
+  {
+    "placementId": "P300",
+    "emotionId": "294",
+    "label": "흥분한",
+    "quadrant": "highEnergyPositive",
+    "x": 0.08000000000000007,
+    "y": 0.8500000000000001,
+    "gridX": 4,
+    "gridY": 6
+  },
+  {
+    "placementId": "P301",
+    "emotionId": "050",
+    "label": "서러운",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.6458333333333334,
+    "y": -0.0625,
+    "gridX": 1,
+    "gridY": 3
+  },
+  {
+    "placementId": "P302",
+    "emotionId": "014",
+    "label": "공포감이 드는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.8541666666666666,
+    "y": 0.5833333333333334,
+    "gridX": 1,
+    "gridY": 6
+  },
+  {
+    "placementId": "P303",
+    "emotionId": "112",
+    "label": "고독감을 느끼는",
+    "quadrant": "lowEnergyNegative",
+    "x": -0.3125,
+    "y": -0.16666666666666666,
+    "gridX": 2,
+    "gridY": 3
+  },
+  {
+    "placementId": "P304",
+    "emotionId": "239",
+    "label": "행복한",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.8333333333333334,
+    "y": -0.2916666666666667,
+    "gridX": 6,
+    "gridY": 2
+  },
+  {
+    "placementId": "P305",
+    "emotionId": "092",
+    "label": "중압감을 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.7291666666666666,
+    "y": 0.5416666666666666,
+    "gridX": 1,
+    "gridY": 5
+  },
+  {
+    "placementId": "P306",
+    "emotionId": "030",
+    "label": "박탈감을 느끼는",
+    "quadrant": "highEnergyNegative",
+    "x": -0.8125,
+    "y": 0.2708333333333333,
+    "gridX": 1,
+    "gridY": 4
+  },
+  {
+    "placementId": "P307",
+    "emotionId": "212",
+    "label": "대견한",
+    "quadrant": "lowEnergyPositive",
+    "x": 0.6458333333333334,
+    "y": -0.16666666666666666,
+    "gridX": 6,
+    "gridY": 3
+  }
+]

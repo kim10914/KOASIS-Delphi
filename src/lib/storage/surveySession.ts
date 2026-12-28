@@ -1,5 +1,6 @@
 import { moodGridSize } from "@/constants/flow";
 import { genderOptions, regionOptions } from "@/constants/info";
+import { prismCustomEmotionMaxLength } from "@/constants/prism";
 import { scaleValues } from "@/constants/test";
 import { convertArousalScale } from "@/lib/survey/arousalScale";
 import type {
@@ -8,6 +9,10 @@ import type {
   MoodCheck,
   MoodPhase,
   Participant,
+  PostMoodValue,
+  PostPrismCheck,
+  PrismAxisScore,
+  PrismSelectionMethod,
   PrivacyConsent,
   SurveyResultSummary,
   SurveySession,
@@ -171,6 +176,74 @@ function isMoodCheck(value: unknown): value is MoodCheck {
   );
 }
 
+const prismSelectionMethods = new Set<PrismSelectionMethod>([
+  "nearby",
+  "more",
+  "search",
+  "custom",
+  "none",
+]);
+
+function isPrismAxisScore(value: unknown): value is PrismAxisScore {
+  return (
+    typeof value === "number" &&
+    Number.isInteger(value) &&
+    value >= 0 &&
+    value <= 7
+  );
+}
+
+const validMoodQuadrants = new Set([
+  "highEnergyNegative",
+  "highEnergyPositive",
+  "lowEnergyNegative",
+  "lowEnergyPositive",
+]);
+
+function isPostPrismCheck(value: unknown): value is PostPrismCheck {
+  if (
+    !isRecord(value) ||
+    typeof value.quadrant !== "string" ||
+    !validMoodQuadrants.has(value.quadrant) ||
+    !isPrismAxisScore(value.valenceScore) ||
+    !isPrismAxisScore(value.energyScore) ||
+    typeof value.selectionMethod !== "string" ||
+    !prismSelectionMethods.has(value.selectionMethod as PrismSelectionMethod) ||
+    typeof value.checkedAt !== "string"
+  ) {
+    return false;
+  }
+  const method = value.selectionMethod as PrismSelectionMethod;
+  if (method === "nearby" || method === "more" || method === "search") {
+    return (
+      typeof value.emotionId === "string" &&
+      /^[0-9]{3}$/.test(value.emotionId) &&
+      typeof value.emotion === "string" &&
+      value.emotion.trim().length > 0 &&
+      value.customEmotion === null
+    );
+  }
+  if (method === "custom") {
+    return (
+      value.emotionId === null &&
+      typeof value.customEmotion === "string" &&
+      value.customEmotion.trim().length >= 1 &&
+      value.customEmotion.trim().length <= prismCustomEmotionMaxLength &&
+      typeof value.emotion === "string" &&
+      value.emotion.trim().length >= 1
+    );
+  }
+  return (
+    value.emotionId === null &&
+    value.customEmotion === null &&
+    value.emotion === null
+  );
+}
+
+function isPostMoodValue(value: unknown): value is PostMoodValue {
+  return isPostPrismCheck(value) || isMoodCheck(value);
+}
+
 // 정상 응답은 두 척도가 모두 1~7이고, 건너뛴 응답(skipped)은 두 척도가 모두 null이다.
 function isScaleOrSkipped(value: Record<string, unknown>) {
   if (value.skipped === true) {
@@ -290,7 +363,7 @@ function parseSession(value: unknown): SurveySession | null {
     currentImageElapsedMs: value.currentImageElapsedMs,
     currentValenceFirstMs: parseElapsedMs(value.currentValenceFirstMs),
     currentArousalFirstMs: parseElapsedMs(value.currentArousalFirstMs),
-    postMood: isMoodCheck(value.postMood) ? value.postMood : null,
+    postMood: isPostMoodValue(value.postMood) ? value.postMood : null,
   };
 }
 
@@ -326,7 +399,7 @@ function parseResult(value: unknown): SurveyResultSummary | null {
     !isRecord(value) ||
     typeof value.sessionId !== "string" ||
     typeof value.participantName !== "string" ||
-    !isMoodCheck(value.postMood)
+    !isPostMoodValue(value.postMood)
   ) {
     return null;
   }
@@ -472,6 +545,10 @@ export function saveMood(phase: MoodPhase, mood: MoodCheck) {
       ? { ...session, preMood: mood }
       : { ...session, postMood: mood },
   );
+}
+
+export function savePostPrism(mood: PostPrismCheck) {
+  updateSession((session) => ({ ...session, postMood: mood }));
 }
 
 // ---- 본조사 ----

@@ -31,9 +31,14 @@
 | `pre_mood_checked_at` | timestamptz | ISO 8601 (UTC) | 사전 무드미터 선택 시각 | 사전 무드미터 행이 없을 때 |
 | `post_mood_emotion` | text | 문자열 | 사후 무드미터 선택 감정명 | 사후 무드미터 행이 없을 때 |
 | `post_mood_quadrant` | text | 문자열 | 사후 무드미터 사분면 | 사후 무드미터 행이 없을 때 |
-| `post_mood_row` | smallint | 1-6 | 사후 무드미터 격자 행(위 1 - 아래 6) | 사후 무드미터 행이 없을 때 |
-| `post_mood_col` | smallint | 1-6 | 사후 무드미터 격자 열(왼쪽 1 - 오른쪽 6) | 사후 무드미터 행이 없을 때 |
-| `post_mood_checked_at` | timestamptz | ISO 8601 (UTC) | 사후 무드미터 선택 시각 | 사후 무드미터 행이 없을 때 |
+| `post_mood_row` | smallint | 1-6 | 사후 무드미터 격자 행(이전 6×6 버전 전용) | 사후 무드미터가 없거나 사후 8×8 프리즘 응답일 때 |
+| `post_mood_col` | smallint | 1-6 | 사후 무드미터 격자 열(이전 6×6 버전 전용) | 사후 무드미터가 없거나 사후 8×8 프리즘 응답일 때 |
+| `post_mood_checked_at` | timestamptz | ISO 8601 (UTC) | 사후 무드미터·프리즘 선택 시각 | 사후 행이 없을 때 |
+| `post_valence_score` | smallint | 0-7 | 사후 레이어드 프리즘 기분 원점수(0 = 매우 불쾌, 7 = 매우 쾌적). 검색·직접입력으로 변경되지 않음 | 이전 6×6 사후 응답이거나 사후 행이 없을 때 |
+| `post_energy_score` | smallint | 0-7 | 사후 레이어드 프리즘 에너지 원점수(0 = 매우 낮음, 7 = 매우 높음). 검색·직접입력으로 변경되지 않음 | 이전 6×6 사후 응답이거나 사후 행이 없을 때 |
+| `post_emotion_id` | text | `001`-`297` | 사용자가 직접 선택한 프리즘 정서 고유 ID | 직접 입력(`custom`), 미선택(`none`), 이전 6×6 응답일 때 |
+| `post_selection_method` | text | `nearby`, `more`, `search`, `custom`, `none` | 사후 정서 선택 경로(주변 8개 / 같은 사분면 더 보기 / 전체 검색 / 직접 입력 / 미선택) | 이전 6×6 사후 응답이거나 사후 행이 없을 때 |
+| `post_custom_emotion` | text | 문자열(1-100자) | `custom` 선택 시 사용자가 직접 입력한 원문(정서 ID 자동 부여 없음) | `post_selection_method <> 'custom'`일 때 |
 
 ---
 
