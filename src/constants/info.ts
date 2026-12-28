@@ -8,6 +8,8 @@ export const infoText = {
   privacyNotice:
     "입력해주신 정보는 연구 조사 진행과 통계 활용 목적으로만 사용됩니다.",
   restoredNotice: "이전에 입력한 정보입니다. 다른 참여자라면 지워주세요.",
+  reconsentNotice:
+    "동의 내용이 바뀌었어요. 저장된 정보를 확인하고 다시 동의해 주세요.",
   clearSaved: "입력 지우기",
   submit: "제출하기",
   formLabel: "참여자 정보 입력",
@@ -84,7 +86,8 @@ export const infoErrors = {
 } as const;
 
 // 발주처(#31) 최종 동의문(교수님 확정본) 수령 전 임시 안내문이다. 확정본 수령 시 이 상수만 교체한다.
-// 문구를 바꾸면 동의 기록 추적을 위해 textVersion 을 함께 올린다.
+// 이 동의문이나 아래 기기 저장 동의문(infoDeviceConsent)의 문구를 바꾸면 textVersion 을 함께 올린다.
+// 버전이 바뀌면 기기 기록이 있는 참여자도 다음 측정 전에 다시 동의한다.
 export const infoPrivacyConsent = {
   textVersion: "v3-temp",
   label: "(필수) 개인정보 수집 및 이용에 동의합니다.",

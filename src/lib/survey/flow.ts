@@ -1,4 +1,5 @@
 import { routes } from "@/constants/routes";
+import { isConsentOutdated } from "@/lib/survey/consent";
 import { validateParticipant } from "@/lib/validation/participant";
 import type { SurveyResultSummary, SurveySession } from "@/types/survey";
 
@@ -16,10 +17,12 @@ const flowOrder: SurveyRouteKey[] = [
   "result",
 ];
 
+// 동의문 버전이 바뀐 뒤 이어서 진행하는 세션은 미완료로 보고 /info 에서 다시 동의를 받는다.
 export function isParticipantComplete(session: SurveySession | null) {
   return (
     session !== null &&
     session.privacyConsent?.agreed === true &&
+    !isConsentOutdated(session.privacyConsent) &&
     Object.keys(validateParticipant(session.participant)).length === 0
   );
 }
@@ -106,8 +109,10 @@ export function resolveRedirect(
   }
   // 본조사를 끝낸 뒤(결과 전)에는 응답을 고칠 수 있는 앞 단계(/info 포함)로 돌아가지 못한다.
   // 스플래시는 세션을 지우므로 제출 전 응답이 사라지지 않도록 현재 진행 단계로 되돌린다.
+  // 다시 동의가 필요한 세션은 /info 에 머물러야 하므로 제외한다.
   if (
     session &&
+    isParticipantComplete(session) &&
     isTestComplete(session) &&
     (route === "info" || route === "moodPre" || route === "ready")
   ) {

@@ -1,15 +1,22 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import AppHeader from "@/components/AppHeader";
 import StepIndicator from "@/components/StepIndicator";
-import { infoPrivacyConsent, infoText } from "@/constants/info";
+import { infoText } from "@/constants/info";
+import {
+  getDeviceProfileServerSnapshot,
+  loadDeviceProfile,
+  needsReconsent,
+  subscribeDeviceProfile,
+} from "@/lib/storage/deviceHistory";
 import {
   clearParticipant,
   getSessionServerSnapshot,
   loadSession,
   subscribeSession,
 } from "@/lib/storage/surveySession";
+import { isConsentOutdated } from "@/lib/survey/consent";
 import InfoForm from "@/views/info/components/InfoForm";
 import type { Participant } from "@/types/survey";
 
@@ -28,13 +35,37 @@ export default function InfoScreen() {
     loadSession,
     getSessionServerSnapshot,
   );
+  const deviceProfile = useSyncExternalStore(
+    subscribeDeviceProfile,
+    loadDeviceProfile,
+    getDeviceProfileServerSnapshot,
+  );
+  const [isPrefillCleared, setIsPrefillCleared] = useState(false);
   const savedParticipant = savedSession?.participant ?? null;
-  const initialValues = savedParticipant ?? emptyParticipant;
+  // 동의문 버전이 바뀐 반복 참여자는 저장된 정보만 채우고, 동의는 다시 받도록 비워 둔다.
+  const reconsentParticipant =
+    !savedParticipant && !isPrefillCleared && needsReconsent(deviceProfile)
+      ? (deviceProfile?.participant ?? null)
+      : null;
+  const initialValues =
+    savedParticipant ?? reconsentParticipant ?? emptyParticipant;
+  const savedConsent = savedSession?.privacyConsent ?? null;
+  const isSessionConsentOutdated =
+    savedConsent !== null && isConsentOutdated(savedConsent);
   const initialPrivacyAgreed =
-    savedSession?.privacyConsent?.agreed === true &&
-    savedSession.privacyConsent.textVersion === infoPrivacyConsent.textVersion;
-  const initialDeviceAgreed = savedSession?.saveToDevice === true;
-  const formKey = savedParticipant ? "restored" : "empty";
+    savedConsent?.agreed === true && !isSessionConsentOutdated;
+  const initialDeviceAgreed =
+    savedSession?.saveToDevice === true && !isSessionConsentOutdated;
+  const formKey = savedParticipant
+    ? "restored"
+    : reconsentParticipant
+      ? "reconsent"
+      : "empty";
+
+  function handleClearSaved() {
+    setIsPrefillCleared(true);
+    clearParticipant();
+  }
 
   return (
     <main className="pageContainer pt-[env(safe-area-inset-top)]">
@@ -49,12 +80,16 @@ export default function InfoScreen() {
             {infoText.privacyNotice}
           </p>
         </div>
-        {savedParticipant ? (
+        {savedParticipant || reconsentParticipant ? (
           <div className="flex items-center justify-between gap-3 rounded-[var(--radius-input)] bg-surface-muted px-4 py-2 text-sm text-text-strong">
-            <span className="break-keep">{infoText.restoredNotice}</span>
+            <span className="break-keep">
+              {reconsentParticipant || isSessionConsentOutdated
+                ? infoText.reconsentNotice
+                : infoText.restoredNotice}
+            </span>
             <button
               type="button"
-              onClick={clearParticipant}
+              onClick={handleClearSaved}
               className="min-h-11 shrink-0 px-1 font-semibold text-text-strong underline underline-offset-4"
             >
               {infoText.clearSaved}

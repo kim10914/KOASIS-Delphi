@@ -25,12 +25,9 @@ import {
   resolveNextSessionType,
   subscribeDeviceProfile,
 } from "@/lib/storage/deviceHistory";
-import {
-  clearResult,
-  clearSession,
-  startRepeatSession,
-} from "@/lib/storage/surveySession";
+import { clearResult, clearSession } from "@/lib/storage/surveySession";
 import { markPush } from "@/lib/survey/historyMark";
+import { startRemeasure } from "@/lib/survey/startRemeasure";
 import type { DeviceHistoryEntry, MoodQuadrant } from "@/types/survey";
 
 const quadrantDotClassName: Record<MoodQuadrant, string> = {
@@ -84,16 +81,9 @@ export default function HistoryScreen() {
     : null;
 
   function handleRemeasure() {
-    if (!deviceProfile) {
-      markPush();
-      router.push(routes.info);
-      return;
-    }
-    startRepeatSession(deviceProfile, nextSessionType);
+    const nextRoute = startRemeasure(deviceProfile);
     markPush();
-    router.push(
-      nextSessionType === "quick_mood" ? routes.moodPost : routes.moodPre,
-    );
+    router.push(nextRoute);
   }
 
   function handleConfirmDelete() {
