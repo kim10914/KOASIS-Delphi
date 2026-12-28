@@ -172,6 +172,54 @@ exception
     null;
 end $$;
 
+-- 4-1) 검사 종류와 맞지 않는 응답 구성 거부 확인 (errcode 22023)
+do $$
+declare
+  v_base jsonb := '{
+    "sessionId": "93100000-0000-4000-8000-000000000098",
+    "startedAt": "2026-12-28T08:00:00Z",
+    "completedAt": "2026-12-28T08:01:00Z",
+    "uiType": "type2",
+    "participant": {"name": "오류", "birthDate": "19980101", "gender": "남성", "job": "학생", "region": "경기도"},
+    "privacyConsent": {"agreed": true, "at": "2026-12-28T08:00:00Z", "textVersion": "v3-temp"}
+  }';
+  v_pre jsonb := '{"preMood": {"quadrant": "lowEnergyPositive", "emotion": "편안한", "row": 5, "col": 5, "checkedAt": "2026-12-28T08:00:10Z"}}';
+  v_no_pre jsonb := '{"preMood": null}';
+  v_responses jsonb := '{"responses": [{"imageId": "I10", "orderIndex": 0, "valence": 5, "arousal": 4, "responseMs": 2300, "valenceFirstMs": 900, "arousalFirstMs": 1700, "respondedAt": "2026-12-28T08:00:25Z"}]}';
+  v_no_responses jsonb := '{"responses": []}';
+  v_post jsonb := '{"postMood": {"quadrant": "lowEnergyPositive", "valenceScore": 4, "energyScore": 2, "selectionMethod": "none", "emotionId": null, "emotion": null, "customEmotion": null, "checkedAt": "2026-12-28T08:00:55Z"}}';
+  v_full jsonb := '{"sessionType": "full"}';
+  v_quick jsonb := '{"sessionType": "quick_mood"}';
+  v_case record;
+  v_rejected boolean;
+begin
+  for v_case in
+    select * from (values
+      ('full: preMood null', v_base || v_full || v_no_pre || v_responses || v_post),
+      ('full: preMood 누락', v_base || v_full || v_responses || v_post),
+      ('full: responses 0건', v_base || v_full || v_pre || v_no_responses || v_post),
+      ('full: responses 누락', v_base || v_full || v_pre || v_post),
+      ('full: postMood 누락', v_base || v_full || v_pre || v_responses),
+      ('sessionType 누락(full 취급): preMood null', v_base || v_no_pre || v_responses || v_post),
+      ('quick_mood: postMood 누락', v_base || v_quick || v_no_pre || v_no_responses),
+      ('quick_mood: postMood null', v_base || v_quick || v_no_pre || v_no_responses || '{"postMood": null}'),
+      ('quick_mood: preMood 있음', v_base || v_quick || v_pre || v_no_responses || v_post),
+      ('quick_mood: responses 있음', v_base || v_quick || v_no_pre || v_responses || v_post)
+    ) as c (label, payload)
+  loop
+    v_rejected := false;
+    begin
+      perform public.save_survey_submission(v_case.payload);
+    exception
+      when invalid_parameter_value then
+        v_rejected := true;
+    end;
+    if not v_rejected then
+      raise exception '잘못된 응답 구성이 허용되었습니다: %', v_case.label;
+    end if;
+  end loop;
+end $$;
+
 -- 5) 클라이언트 역할(authenticated)은 연구용 뷰에 접근 불가 확인
 do $$
 begin

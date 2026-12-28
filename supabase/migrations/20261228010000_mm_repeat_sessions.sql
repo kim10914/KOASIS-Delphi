@@ -58,6 +58,27 @@ begin
     raise exception 'responses must be a json array' using errcode = '22023';
   end if;
 
+  -- 검사 종류별 응답 구성을 검증한다. 알 수 없는 session_type 은 아래 insert 의 check 제약이 거부한다.
+  if jsonb_typeof(p_submission -> 'postMood') is distinct from 'object' then
+    raise exception 'postMood is required' using errcode = '22023';
+  end if;
+
+  if v_session_type = 'full' then
+    if jsonb_typeof(p_submission -> 'preMood') is distinct from 'object' then
+      raise exception 'preMood is required for full session' using errcode = '22023';
+    end if;
+    if jsonb_array_length(v_responses) = 0 then
+      raise exception 'responses are required for full session' using errcode = '22023';
+    end if;
+  elsif v_session_type = 'quick_mood' then
+    if coalesce(jsonb_typeof(p_submission -> 'preMood'), 'null') <> 'null' then
+      raise exception 'preMood must be null for quick_mood session' using errcode = '22023';
+    end if;
+    if jsonb_array_length(v_responses) <> 0 then
+      raise exception 'responses must be empty for quick_mood session' using errcode = '22023';
+    end if;
+  end if;
+
   insert into mm_sessions (
     id, started_at, completed_at, ui_type, image_count,
     participant_name, birth_date, gender, job, region,
