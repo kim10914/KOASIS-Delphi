@@ -1,10 +1,7 @@
 import { repeatConfig } from "@/config/survey";
-import {
-  genderOptions,
-  infoPrivacyConsent,
-  regionOptions,
-} from "@/constants/info";
+import { genderOptions, regionOptions } from "@/constants/info";
 import { prismCustomEmotionMaxLength } from "@/constants/prism";
+import { isConsentOutdated } from "@/lib/survey/consent";
 import type {
   DeviceHistoryEntry,
   DeviceProfile,
@@ -156,10 +153,7 @@ function parseDeviceProfile(value: unknown): DeviceProfile | null {
 
 // 저장된 동의가 현재 동의문 버전과 다르면 다시 동의를 받아야 한다.
 export function needsReconsent(profile: DeviceProfile | null): boolean {
-  return (
-    profile !== null &&
-    profile.privacyConsent.textVersion !== infoPrivacyConsent.textVersion
-  );
+  return profile !== null && isConsentOutdated(profile.privacyConsent);
 }
 
 export function createDeviceId(): string {

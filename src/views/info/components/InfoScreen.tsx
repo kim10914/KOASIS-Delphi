@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import AppHeader from "@/components/AppHeader";
 import StepIndicator from "@/components/StepIndicator";
-import { infoPrivacyConsent, infoText } from "@/constants/info";
+import { infoText } from "@/constants/info";
 import {
   getDeviceProfileServerSnapshot,
   loadDeviceProfile,
@@ -16,6 +16,7 @@ import {
   loadSession,
   subscribeSession,
 } from "@/lib/storage/surveySession";
+import { isConsentOutdated } from "@/lib/survey/consent";
 import InfoForm from "@/views/info/components/InfoForm";
 import type { Participant } from "@/types/survey";
 
@@ -48,10 +49,13 @@ export default function InfoScreen() {
       : null;
   const initialValues =
     savedParticipant ?? reconsentParticipant ?? emptyParticipant;
+  const savedConsent = savedSession?.privacyConsent ?? null;
+  const isSessionConsentOutdated =
+    savedConsent !== null && isConsentOutdated(savedConsent);
   const initialPrivacyAgreed =
-    savedSession?.privacyConsent?.agreed === true &&
-    savedSession.privacyConsent.textVersion === infoPrivacyConsent.textVersion;
-  const initialDeviceAgreed = savedSession?.saveToDevice === true;
+    savedConsent?.agreed === true && !isSessionConsentOutdated;
+  const initialDeviceAgreed =
+    savedSession?.saveToDevice === true && !isSessionConsentOutdated;
   const formKey = savedParticipant
     ? "restored"
     : reconsentParticipant
@@ -79,7 +83,7 @@ export default function InfoScreen() {
         {savedParticipant || reconsentParticipant ? (
           <div className="flex items-center justify-between gap-3 rounded-[var(--radius-input)] bg-surface-muted px-4 py-2 text-sm text-text-strong">
             <span className="break-keep">
-              {reconsentParticipant
+              {reconsentParticipant || isSessionConsentOutdated
                 ? infoText.reconsentNotice
                 : infoText.restoredNotice}
             </span>

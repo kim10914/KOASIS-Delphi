@@ -23,7 +23,7 @@ import {
   needsReconsent,
   resolveNextSessionType,
 } from "@/lib/storage/deviceHistory";
-import { saveParticipant } from "@/lib/storage/surveySession";
+import { loadSession, saveParticipant } from "@/lib/storage/surveySession";
 import { getFirstStepRoute } from "@/lib/survey/startRemeasure";
 import {
   validateParticipant,
@@ -92,8 +92,10 @@ export default function InfoForm({
       ? (deviceProfile?.deviceId ?? createDeviceId())
       : null;
     // 재동의로 들어온 반복 참여자는 하루 분기(전체 검사/정서 기록)를 그대로 따른다.
+    // 이미 전체 검사를 진행 중이면 응답이 버려지지 않도록 전체 검사를 유지한다.
+    const hasFullProgress = Boolean(loadSession()?.preMood);
     const sessionType =
-      isDeviceAgreed && needsReconsent(deviceProfile)
+      isDeviceAgreed && !hasFullProgress && needsReconsent(deviceProfile)
         ? resolveNextSessionType(deviceProfile)
         : "full";
     saveParticipant(
