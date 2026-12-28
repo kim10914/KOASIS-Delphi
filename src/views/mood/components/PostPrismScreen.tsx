@@ -139,13 +139,39 @@ export default function PostPrismScreen() {
     router.push(routes.loading);
   }
 
+  function handleAxisChange(
+    nextValence: PrismAxisScore | null,
+    nextEnergy: PrismAxisScore | null,
+  ) {
+    if (nextValence !== valence || nextEnergy !== energy) {
+      setValence(nextValence);
+      setEnergy(nextEnergy);
+      setSelectedEmotionId(null);
+      setSelectedMethod(null);
+      setShowMore(false);
+    }
+  }
+
   function handleSelectFromList(emotionId: string, method: "nearby" | "more") {
     setSelectedEmotionId(emotionId);
     setSelectedMethod(method);
   }
 
-  function handleConfirmSelected() {
+  const resolvedNearbyMethod: "nearby" | "more" | null = useMemo(() => {
     if (!selectedEmotionId) {
+      return null;
+    }
+    if (nearby.some((item) => item.emotion.id === selectedEmotionId)) {
+      return "nearby";
+    }
+    if (moreInQuadrant.some((item) => item.emotion.id === selectedEmotionId)) {
+      return "more";
+    }
+    return null;
+  }, [selectedEmotionId, nearby, moreInQuadrant]);
+
+  function handleConfirmSelected() {
+    if (!selectedEmotionId || !resolvedNearbyMethod) {
       return;
     }
     const emotion = getEmotionById(selectedEmotionId);
@@ -153,7 +179,7 @@ export default function PostPrismScreen() {
       return;
     }
     commitAndProceed({
-      selectionMethod: selectedMethod === "more" ? "more" : "nearby",
+      selectionMethod: resolvedNearbyMethod,
       emotionId: emotion.id,
       emotion: emotion.label,
       customEmotion: null,
@@ -212,10 +238,7 @@ export default function PostPrismScreen() {
               minLabel={prismText.valenceMin}
               maxLabel={prismText.valenceMax}
               value={valence}
-              onChange={(score) => {
-                setValence(score);
-                setShowMore(false);
-              }}
+              onChange={(score) => handleAxisChange(score, energy)}
             />
 
             <AxisScoreRow
@@ -223,20 +246,13 @@ export default function PostPrismScreen() {
               minLabel={prismText.energyMin}
               maxLabel={prismText.energyMax}
               value={energy}
-              onChange={(score) => {
-                setEnergy(score);
-                setShowMore(false);
-              }}
+              onChange={(score) => handleAxisChange(valence, score)}
             />
 
             <PrismGrid8x8
               valence={valence}
               energy={energy}
-              onSelectCell={(x, y) => {
-                setValence(x);
-                setEnergy(y);
-                setShowMore(false);
-              }}
+              onSelectCell={(x, y) => handleAxisChange(x, y)}
             />
 
             {!hasBothAxes ? (
@@ -342,7 +358,7 @@ export default function PostPrismScreen() {
             ) : null}
 
             <div className="flex flex-col gap-2.5 pt-2">
-              {selectedEmotionObj ? (
+              {selectedEmotionObj && resolvedNearbyMethod ? (
                 <Button onClick={handleConfirmSelected}>
                   {`${selectedEmotionObj.label} · ${prismText.saveSelectedButton}`}
                 </Button>
