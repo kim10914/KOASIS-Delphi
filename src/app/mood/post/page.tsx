@@ -1,10 +1,10 @@
 import SurveyGuard from "@/components/SurveyGuard";
-import MoodScreen from "@/views/mood/components/MoodScreen";
+import PostPrismScreen from "@/views/mood/components/PostPrismScreen";
 
 export default function Page() {
   return (
     <SurveyGuard route="moodPost">
-      <MoodScreen phase="post" />
+      <PostPrismScreen />
     </SurveyGuard>
   );
 }

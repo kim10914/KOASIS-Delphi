@@ -12,7 +12,8 @@
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\"",
     "check:config": "node scripts/check-survey-config.mjs",
     "check:images": "node scripts/check-survey-images.mjs",
-    "check:labels": "node scripts/generate-image-labels-migration.mjs --check"
+    "check:labels": "node scripts/generate-image-labels-migration.mjs --check",
+    "check:prism": "node scripts/check-prism-data.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

@@ -50,11 +50,15 @@ function imageState(
 
 // 사후 무드는 격자의 가장 아래 행(에너지 가장 낮음)이면 지친 날, 아니면 약간의 우울함이다.
 function moodState(summary: SurveyResultSummary): ResultState {
-  const { quadrant, row } = summary.postMood;
+  const { quadrant } = summary.postMood;
   if (quadrant !== "lowEnergyNegative") {
     return resultStates[quadrantResultStates[quadrant]];
   }
-  return resultStates[row === moodGridSize ? "tired" : "melancholy"];
+  const isTired =
+    "row" in summary.postMood
+      ? summary.postMood.row === moodGridSize
+      : summary.postMood.energyScore === 0;
+  return resultStates[isTired ? "tired" : "melancholy"];
 }
 
 /**

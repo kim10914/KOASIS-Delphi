@@ -29,11 +29,17 @@
 | `pre_mood_row` | smallint | 1-6 | 사전 무드미터 격자 행(위 1 - 아래 6) | 사전 무드미터 행이 없을 때 |
 | `pre_mood_col` | smallint | 1-6 | 사전 무드미터 격자 열(왼쪽 1 - 오른쪽 6) | 사전 무드미터 행이 없을 때 |
 | `pre_mood_checked_at` | timestamptz | ISO 8601 (UTC) | 사전 무드미터 선택 시각 | 사전 무드미터 행이 없을 때 |
-| `post_mood_emotion` | text | 문자열 | 사후 무드미터 선택 감정명 | 사후 무드미터 행이 없을 때 |
+| `post_mood_emotion` | text | 문자열 | 사후 무드미터·프리즘 선택 감정명(`custom` 직접 입력 원문은 비식별 보호를 위해 이 열에 노출하지 않음) | 사후 행이 없거나 `selection_method`가 `custom`·`none`일 때 |
 | `post_mood_quadrant` | text | 문자열 | 사후 무드미터 사분면 | 사후 무드미터 행이 없을 때 |
-| `post_mood_row` | smallint | 1-6 | 사후 무드미터 격자 행(위 1 - 아래 6) | 사후 무드미터 행이 없을 때 |
-| `post_mood_col` | smallint | 1-6 | 사후 무드미터 격자 열(왼쪽 1 - 오른쪽 6) | 사후 무드미터 행이 없을 때 |
-| `post_mood_checked_at` | timestamptz | ISO 8601 (UTC) | 사후 무드미터 선택 시각 | 사후 무드미터 행이 없을 때 |
+| `post_mood_row` | smallint | 1-6 | 사후 무드미터 격자 행(이전 6×6 버전 전용) | 사후 무드미터가 없거나 사후 8×8 프리즘 응답일 때 |
+| `post_mood_col` | smallint | 1-6 | 사후 무드미터 격자 열(이전 6×6 버전 전용) | 사후 무드미터가 없거나 사후 8×8 프리즘 응답일 때 |
+| `post_mood_checked_at` | timestamptz | ISO 8601 (UTC) | 사후 무드미터·프리즘 선택 시각 | 사후 행이 없을 때 |
+| `post_valence_score` | smallint | 0-7 | 사후 레이어드 프리즘 기분 원점수(0 = 매우 불쾌, 7 = 매우 쾌적). 검색·직접입력으로 변경되지 않음 | 이전 6×6 사후 응답이거나 사후 행이 없을 때 |
+| `post_energy_score` | smallint | 0-7 | 사후 레이어드 프리즘 에너지 원점수(0 = 매우 낮음, 7 = 매우 높음). 검색·직접입력으로 변경되지 않음 | 이전 6×6 사후 응답이거나 사후 행이 없을 때 |
+| `post_emotion_id` | text | `001`-`297` | 사용자가 직접 선택한 프리즘 정서 고유 ID | 직접 입력(`custom`), 미선택(`none`), 이전 6×6 응답일 때 |
+| `post_selection_method` | text | `nearby`, `more`, `search`, `custom`, `none` | 사후 정서 선택 경로(주변 8개 / 같은 사분면 더 보기 / 전체 검색 / 직접 입력 / 미선택) | 이전 6×6 사후 응답이거나 사후 행이 없을 때 |
+| `post_has_custom_emotion` | boolean | `true` / `false` | 직접 입력 자유 텍스트 존재 여부(원문은 별도 검수 전용 뷰로 분리) | 없음 |
+| `post_custom_emotion_length` | integer | 글자 수(1-100) | 직접 입력 자유 텍스트 길이 | `post_selection_method <> 'custom'`일 때 |
 
 ---
 
@@ -71,3 +77,8 @@
    - 지나치게 짧거나 긴 응답 시간(예: 200ms 미만)이나 건너뛴 행(`skipped = true`)은 DB·뷰에서 임의로 제거하지 않는다. 필터링 기준은 분석 단계에서 연구자가 적용한다.
 4. **엑셀에서 CSV 열기**
    - Supabase Table Editor에서 내려받은 CSV는 UTF-8이다. Windows 엑셀에서 한글이 깨지면 엑셀의 **데이터 → 텍스트/CSV에서** 메뉴로 UTF-8(65001)을 지정해 불러온다.
+5. **직접 입력 자유 텍스트(`custom_emotion`) 검수 및 보관·파기 원칙**
+   - 원본 테이블(`mm_mood_checks.custom_emotion`)에는 1-100자 길이 제한과 공백·제어문자 정리만 거쳐 원문을 보존한다(정서 표현 손상을 막기 위해 자동 정규식 치환을 하지 않음).
+   - 비식별 연구용 뷰(`mm_research_participants`)에는 자유 텍스트 원문을 노출하지 않고 `post_has_custom_emotion`·`post_custom_emotion_length`만 제공한다.
+   - 자유 텍스트 원문은 대시보드·연구책임자 전용 검수 뷰 `public.mm_research_custom_emotions_review`(`participant_id`, `session_started_at`, `consent_text_version`, `post_mood_quadrant`, `post_valence_score`, `post_energy_score`, `post_custom_emotion`, `post_mood_checked_at`)에서만 조회하며, 연구책임자가 이름·연락처·소속 등 개인정보를 직접 마스킹한 뒤 분석용으로 반출한다.
+   - 보관·파기 기한은 `consent_text_version` 동의문에 적힌 기준과 일치시킨다(기한 만료 시 자유 텍스트 컬럼 NULL 처리 또는 원본 행 파기 후 완전 비식별 코드·통계 데이터만 유지).

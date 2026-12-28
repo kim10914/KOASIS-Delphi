@@ -41,7 +41,8 @@ export default function MoodScreen({ phase }: MoodScreenProps) {
   );
   // 제출하면 저장값이 바뀌어 MoodForm이 다시 마운트되므로, 제출 상태는 부모에 둔다.
   const [submitted, setSubmitted] = useState(false);
-  const stored = phase === "pre" ? session?.preMood : session?.postMood;
+  const rawStored = phase === "pre" ? session?.preMood : session?.postMood;
+  const stored = rawStored && "row" in rawStored ? rawStored : null;
   const storedKey = stored ? `${stored.row}-${stored.col}` : "none";
   const initialCell = stored ? findMoodCell(stored.row, stored.col) : undefined;
 
