@@ -14,8 +14,10 @@ import type {
   PrismAxisScore,
   PrismSelectionMethod,
   PrivacyConsent,
+  SessionType,
   SurveyResultSummary,
   SurveySession,
+  DeviceProfile,
 } from "@/types/survey";
 
 // 같은 탭 이어가기에 필요한 최소 상태만 sessionStorage에 둔다. localStorage는 쓰지 않는다.
@@ -347,11 +349,22 @@ function parseSession(value: unknown): SurveySession | null {
   if (!responsesMatchOrder) {
     return null;
   }
+  const sessionType: SessionType =
+    value.sessionType === "quick_mood" ? "quick_mood" : "full";
+  const deviceId =
+    typeof value.deviceId === "string" && uuidPattern.test(value.deviceId)
+      ? value.deviceId
+      : null;
+  const saveToDevice = value.saveToDevice === true;
+
   return {
     schemaVersion: sessionSchemaVersion,
     sessionId: uuidPattern.test(value.sessionId)
       ? value.sessionId
       : createSessionId(),
+    sessionType,
+    deviceId,
+    saveToDevice,
     startedAt: value.startedAt,
     participant: sanitizeParticipant(value.participant),
     privacyConsent: isPrivacyConsent(value.privacyConsent)
@@ -405,6 +418,18 @@ function parseResult(value: unknown): SurveyResultSummary | null {
   }
   return {
     sessionId: value.sessionId,
+    sessionType:
+      value.sessionType === "quick_mood" || value.sessionType === "full"
+        ? value.sessionType
+        : undefined,
+    completedAt:
+      typeof value.completedAt === "string" ? value.completedAt : undefined,
+    durationMs:
+      typeof value.durationMs === "number" &&
+      Number.isFinite(value.durationMs) &&
+      value.durationMs >= 0
+        ? value.durationMs
+        : undefined,
     participantName: value.participantName,
     imageScale: parseImageScale(value.imageScale),
     postMood: value.postMood,
@@ -497,20 +522,63 @@ export function getParticipantServerSnapshot(): Participant | null {
 export function saveParticipant(
   participant: Participant,
   privacyConsent: PrivacyConsent,
+  options?: {
+    saveToDevice?: boolean;
+    deviceId?: string | null;
+    sessionType?: SessionType;
+  },
 ) {
   const sanitized = sanitizeParticipant(participant);
+  const saveToDevice = options?.saveToDevice === true;
+  const deviceId = saveToDevice ? (options?.deviceId ?? null) : null;
+  const sessionType: SessionType = options?.sessionType ?? "full";
   const session = sessionStore.load();
   if (session) {
-    sessionStore.save({ ...session, participant: sanitized, privacyConsent });
+    sessionStore.save({
+      ...session,
+      participant: sanitized,
+      privacyConsent,
+      saveToDevice,
+      deviceId,
+      sessionType,
+    });
     return;
   }
   resultStore.clear();
   sessionStore.save({
     schemaVersion: sessionSchemaVersion,
     sessionId: createSessionId(),
+    sessionType,
+    deviceId,
+    saveToDevice,
     startedAt: new Date().toISOString(),
     participant: sanitized,
     privacyConsent,
+    preMood: null,
+    imageOrder: null,
+    responses: [],
+    currentImageElapsedMs: 0,
+    currentValenceFirstMs: null,
+    currentArousalFirstMs: null,
+    postMood: null,
+  });
+}
+
+// 기기에 저장된 프로필로 정보 입력 없이 반복 측정을 바로 시작한다.
+export function startRepeatSession(
+  profile: DeviceProfile,
+  sessionType: SessionType,
+) {
+  resultStore.clear();
+  sessionStore.save({
+    schemaVersion: sessionSchemaVersion,
+    sessionId: createSessionId(),
+    sessionType,
+    deviceId: profile.deviceId,
+    saveToDevice: true,
+    startedAt: new Date().toISOString(),
+    participant: sanitizeParticipant(profile.participant),
+    privacyConsent: profile.privacyConsent,
     preMood: null,
     imageOrder: null,
     responses: [],
