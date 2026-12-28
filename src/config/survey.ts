@@ -28,8 +28,6 @@ export const splashConfig = {
 
 // 반복 검사 정책 설정값. 교수님 확인 후 변경 시 이 객체만 수정한다.
 export const repeatConfig = {
-  // 하루 권장 측정 횟수 (초과 측정도 허용)
-  dailyRecommendedCount: 3,
   // 하루 첫 1회만 전체 검사(사진 20장 포함), 같은 날 2회차부터 정서 기록만 진행
   quickMoodAfterFirstDailyFull: true,
   // 하루 경계 기준 타임존

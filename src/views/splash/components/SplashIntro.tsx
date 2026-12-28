@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore, type MouseEvent } from "react";
 import { primaryButtonClassName } from "@/components/Button";
-import { repeatConfig } from "@/config/survey";
 import { repeatSplashText } from "@/constants/history";
 import { howToUseText } from "@/constants/prism";
 import { routes } from "@/constants/routes";
@@ -66,10 +65,7 @@ export default function SplashIntro() {
         <>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
             <span className="rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs font-semibold text-white">
-              {repeatSplashText.todayCountLabel(
-                todayCount,
-                repeatConfig.dailyRecommendedCount,
-              )}
+              {repeatSplashText.todayCountLabel(todayCount)}
             </span>
             <span className="text-xs text-white/80">
               {repeatSplashText.nextTypeHint[nextSessionType]}

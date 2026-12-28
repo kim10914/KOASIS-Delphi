@@ -3,8 +3,7 @@ import type { SessionType } from "@/types/survey";
 export const repeatSplashText = {
   remeasureLabel: "다시 측정하기",
   historyLabel: "내 마음 기록",
-  todayCountLabel: (count: number, recommended: number) =>
-    `오늘 ${count}/${recommended}회`,
+  todayCountLabel: (count: number) => `오늘 ${count}회`,
   nextTypeHint: {
     full: "오늘 첫 측정 · 전체 검사",
     quick_mood: "오늘 추가 측정 · 정서 기록",
